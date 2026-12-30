@@ -1,0 +1,505 @@
+{% extends "bookingEngine/booking-base.html" %}{% block content %}{% load static %} {% block extra_csslink %}
+{% load mathfilters %}
+
+<link rel="stylesheet" href="{% static 'BookingEngine/css/form.css'%}">
+<link rel="stylesheet" href="{% static 'BookingEngine/css/smart_cart.min.css'%}"> {% endblock extra_csslink %}
+<style>
+    .dropdown-btn-guest {
+        cursor: pointer;
+        display: block;
+        width: 100%;
+        transition: all .3s;
+        position: relative;
+        padding: 5px 15px;
+        font-size: 14px;
+        color: #727070;
+        border: 1px solid #727070;
+        border-radius: 5px;
+    }
+
+    #guest_info {
+        display: inline-block;
+        width: 100%;
+    }
+    .notFoundMessage{margin: 40px;}
+    .notFoundMessage .messageBox{border: 2px solid #000;
+    padding: 20px 10px;}
+    .paxCountErrorBox{display: none;}
+</style>
+<main>
+    <section class="inner_banner" style="background: url({{hotelData.hotel_property_details.0.banner_image}}) no-repeat center center;">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <h2><span>{% for hotel in hotelData.hotel %} {{hotel.hotel_name}} {% endfor %}</span></h2>
+                    <p> <i class="fas fa-map-marker-alt me-1"></i>: {% for hotel in hotelData.hotel %}
+                        {{hotel.address_line1}} {{hotel.address_line2}}, {{hotel.city}}, {{hotel.state}} -
+                        {{hotel.zipcode}} {{ hotel.country}} {% endfor %}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="banner_book" id="inner-page-title">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-lg-12 col-xl-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="banner_book_1">
+                        <ul class="row justify-content-center">
+                            <li class="col-12 col-sm-4 col-md-4 col-lg-3">Check-In Date : {{checkin_date_format}}</li>
+                            <li class="col-12 col-sm-4 col-md-4 col-lg-3">Check-Out Date : {{checkout_date_format}}</li>
+                            <li class="col-12 col-sm-4 col-md-4  col-lg-3">Number Of Nights : <span class="noOfNights"></span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% if createNoOfRoomsJson|length > 0 %}
+    <section>
+        <div class="container">
+            <div class="row ima-room-main">
+                <div class="col-12 col-xl-8 col-lg-8 col-md-8 col-sm-12 col-xs-12">
+                    {% for room in roomDetails.room_type %}
+                    {% for noOfRoom in createNoOfRoomsJson %}
+                    {% if noOfRoom.room_type == room.id %}
+                    {% if noOfRoom.no_of_rooms_categories > 0 %}
+                    <div class="hot-page2-alp-r-list mb-3">
+                        <div class="tour_left ima-roomBox-border">
+                            <div class="row">
+                                <div class="col-12 col-xl-4 col-lg-4 col-md-4 col-sm-12 col-xs-12 tr-room-type">
+                                    <div class="tr-room-type-list-1">
+                                        <div class="card text-white">
+                                            <img class="card-img" src="{{room.room_image_url}}"
+                                                alt="" />
+                                            <div class="ima-overlay">
+                                                <h6 class="card-title">{{room.room_type_name}}</h6>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-xl-5 col-lg-5 col-md-5 col-sm-12 col-xs-12 ima-border">
+                                    <div class="tr-room-type-list-2">
+                                        <h4 class="ima-room-head" data-name="room_name">{{room.room_type_name}}</h4>
+                                        <div class="room-capacity">
+                                            <b>Room Capacity : </b>
+                                            <span
+                                                class="text-danger fw-bold">{% for room in room.roomtypedetail %}{{room.max_adults}}{% endfor %}
+                                                Adults,</span>
+                                            <span
+                                                class="text-danger fw-bold">{% for room in room.roomtypedetail %}{{room.max_children}}{% endfor %}
+                                                Child</span>
+                                        </div>
+                                        <div class="ima-roominfo" style="height: 100px;">
+                                            <p class="mb-0 align-bottom">
+                                                <a data-bs-toggle="modal" data-bs-target="#roomDetailsModal{{room.id}}">
+                                                    <i class="fas fa-info-circle"></i> <b>Room Info </b>
+                                                </a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% for best_rate_plan in bestAvailableRatesPlan.rate_plan %}
+                                {% if room.room_type_name == best_rate_plan.room_type_name %}
+                                {% if best_rate_plan.meal_plan_name == 'CP' %}
+                                <div class="col-12 col-xl-3 col-lg-3 col-md-3 col-sm-12 col-xs-12">
+                                    <div class="tr-room-type-list-3 ima-priceBox">
+                                        {% with taxes=best_rate_plan.double|mul:bestAvailableRatesPlan.taxes.0.taxes|div:100 %}
+                                        {% with best_Available_Rates=best_rate_plan.double|addition:taxes %}
+                                        <div class="hot-list-p3-2 mb-1 text-end bestAvailable_rates"><i
+                                                class="fas fa-rupee-sign"></i>
+                                            {{ best_Available_Rates|mul:num_of_nights|floatformat:'1' }}/-</div>
+                                        <div class="hot-list-p3-1 mb-0 text-end">Price for {{ num_of_nights }} Night
+                                        </div>
+                                        <div class="hot-list-p3-1 mb-1 text-end">
+<!--                                            <span class="adult">{% for room in room.roomtypedetail %}{{room.max_adults}}{% endfor %} Adult,</span>-->
+                                            <span class="adult">2 Adult,</span>
+<!--                                            <span class="child">{% for room in room.roomtypedetail %}{{room.max_children}}{% endfor %} Child,</span>-->
+                                            <span class="child">0 Child,</span>
+                                            <span class="room">1 Room </span>
+                                            <input name="room_price" value="{{best_Available_Rates|mul:num_of_nights|floatformat:'1'}}" type="hidden" />
+                                            <input name="room_id" value="{{room.id}}" type="hidden" />
+                                            <input name="no_of_nights" value="" type="hidden" id="no_of_nights"
+                                                data-name="no_of_nights" />
+                                            <input name="checkin_date" value="" type="hidden" id="checkin_date"
+                                                data-name="checkin_date" />
+                                            <input name="checkout_date" value="" type="hidden" id="checkout_date"
+                                                data-name="checkout_date" />
+                                        </div>
+                                        {% for noOfRoom in createNoOfRoomsJson %}
+                                        {% if noOfRoom.room_type == room.id %}
+                                        {% if noOfRoom.no_of_rooms_categories > 1 %}
+                                        <div class="hot-list-p3-1 mb-2 text-end" style="color: #2f7131;">{{ noOfRoom.no_of_rooms_categories }} Room Left</div>
+                                        {% elif noOfRoom.no_of_rooms_categories == 0 %}
+                                        {% else %}
+                                        <div class="hot-list-p3-1 mb-2 text-end" style="color: #e01a1a;">Only {{ noOfRoom.no_of_rooms_categories }} Room Left</div>
+                                        {% endif %}
+                                        {% endif %}
+                                        {% endfor %}
+                                        <input class="sc-cart-item-qty" name="room_quantity" min="1" value="1"
+                                            type="hidden">
+
+                                        <button class="ima_btn btn_ima ima_add_btn" name="submit" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#roomReqModel{{room.id}}">
+                                            <span class="booking-text addToCard">Select Room</span>
+                                            <!-- <span class="total-price-text">For <i class="fas fa-rupee-sign"></i>[ Room Price ]</span> -->
+                                            <span class="total-price-text addToCard">Select Room</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="collapse mt-4" id="roomReqModel{{room.id}}">
+                                <div class="card card-body">
+                                    <div class="ima-check-availability"
+                                        style="border-bottom: unset; box-shadow: none; padding:10px 0px 15px">
+                                        <div class="container">
+                                            <div class="search-fields-container">
+                                                <div class="contact-form-action">
+                                                    <form action="#" method="POST" class="contact__form_{{room.id}} v2-search-form">
+
+                                                        <div class="row mb-2">
+                                                            <div class="col-12 col-lg-12 col-xl-12 col-md-12 col-sm-12 col-xs-12 input-box gx-1">
+                                                                <div class="form-group">
+                                                                    <span class="fw-bold">Check-In Date : </span><span class="check_in_date"></span><br />
+                                                                    <span class="fw-bold">Check-Out Date : </span><span class="check_out_date"></span><br />
+                                                                    <span class="fw-bold">Number Of Nights :</span><span class="noOfNights"></span><br />
+                                                                    <span class="fw-bold">Room Price : </span> <i class="fas fa-rupee-sign"></i>
+                                                                    <span class="changeRate" name="changeRate">{{best_Available_Rates|mul:num_of_nights|floatformat:'1'}}</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mb-2 paxCountErrorBox" id="paxCountError_{{room.id}}">                                                            
+                                                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                                                <span class="paxCountError_{{room.id}}">You should check in on some of those fields below.</span>
+                                                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                                            </div>                                                          
+                                                       </div>
+                                                        <div class="row mb-2">
+                                                            <div class="col-12 col-lg-12 col-xl-12 col-md-12 col-sm-12 col-xs-12 input-box gx-1">
+                                                                <label for="no_of_rooms_{{room.id}}">Rooms:</label>
+                                                                {% for noOfRoom in createNoOfRoomsJson %}
+                                                                {% if noOfRoom.room_type == room.id %}
+                                                                <select class="dropdown-btn no_of_rooms" name="no_of_rooms" id="no_of_rooms_{{room.id}}" onchange="setRoomInfo('{{room.id}}',this)">
+                                                                    {% for _ in ''|center:noOfRoom.no_of_rooms_categories %}
+                                                                    <option value="{{ forloop.counter }}">{{ forloop.counter }}</option>
+                                                                    {% endfor %}
+                                                                </select>
+                                                                {% endif %}
+                                                                {% endfor %}
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        <div id="guest_info_{{room.id}}">
+                                                            <div class="row mb-2 guest_adult_child_infant_{{room.id}}">
+                                                                <div
+                                                                    class="col-12 col-lg-4 col-xl-4 col-md-4 col-sm-12 col-xs-12 gx-1">
+                                                                    <label for="adult_{{room.id}}">Adult:</label>
+                                                                    {% with maxAdult=room.roomtypedetail.0.max_adults %}
+                                                                    <select class="dropdown-btn-guest adult adult_{{room.id}}"
+                                                                        name="adult[]" id="adult_{{room.id}}">
+                                                                        {% for _ in ''|center:maxAdult %}
+                                                                        <option value="{{ forloop.counter }}">
+                                                                            {{ forloop.counter }}</option>
+                                                                        {% endfor %}
+                                                                        {% endwith %}
+                                                                    </select>
+                                                                </div>
+                                                                <div
+                                                                    class="col-12 col-lg-4 col-xl-4 col-md-4 col-sm-12 col-xs-12 gx-1">
+                                                                    <label for="children_{{room.id}}">Child (6-12
+                                                                        Yrs.):</label>
+                                                                    {% with maxChildren=room.roomtypedetail.0.max_children %}
+                                                                    <select class="dropdown-btn-guest children children_{{room.id}}"
+                                                                        name="children[]" id="children_{{room.id}}">
+                                                                        <option value="0">0</option>
+                                                                        {% for _ in ''|center:maxChildren %}
+                                                                        <option value="{{ forloop.counter }}">
+                                                                            {{ forloop.counter }}</option>
+                                                                        {% endfor %}
+                                                                        {% endwith %}
+                                                                    </select>
+                                                                </div>
+                                                                <div
+                                                                    class="col-12 col-lg-4 col-xl-4 col-md-4 col-sm-12 col-xs-12 gx-1">
+                                                                    <label for="infant_{{room.id}}">Infant (0-5 Yrs.):</label>
+                                                                    {% with defaultNumber_of_child=room.roomtypedetail.0.default_number_of_child %}
+                                                                    <select class="dropdown-btn-guest infant infant_{{room.id}}" name="infant[]" id="infant_{{room.id}}"><option value="0">0</option>
+                                                                        {% for _ in ''|center:defaultNumber_of_child %}
+                                                                        <option value="{{ forloop.counter }}">
+                                                                            {{ forloop.counter }}</option>
+                                                                        {% endfor %}
+                                                                        {% endwith %}
+                                                                    </select>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <input type="hidden" name="ratePrice" class="ratePrice" id="ratePrice_{{room.id}}" value="{{best_Available_Rates|mul:num_of_nights|floatformat:'1'}}" />
+                                                            <input type="hidden" name="max_adult_count" class="max_adult_count" value="2" />
+                                                            <input type="hidden" name="ex_person" class="ex_person" value="{{ best_rate_plan.extra_person }}" />
+                                                            <input type="hidden" name="ex_child" class="ex_child" value="{{ best_rate_plan.extra_child }}" />
+                                                            <input type="hidden" name="taxes" class="taxes" id="taxes_{{room.id}}" value="{{ bestAvailableRatesPlan.taxes.0.taxes }}" />
+                                                            <input type="hidden" name="no_of_night" class="no_of_night" id="no_of_night_{{room.id}}" value="{{ num_of_nights }}" />
+                                                            <input type="hidden" name="final_rate" class="final_rate" id="final_rate_{{room.id}}" value="{{best_Available_Rates|mul:num_of_nights|floatformat:'1'}}">
+                                                            <input type="hidden" name="group_id" id="group_id" data-name="group_id" />
+                                                            <input type="hidden" name="property_id" id="property_id" data-name="property_id" />
+                                                            <input name="checkin_date" type="hidden" class="checkin_date" id="checkin_date_{{room.id}}" />
+                                                            <input name="checkout_date" type="hidden" class="checkout_date" id="checkout_date_{{room.id}}" />
+                                                            <input name="room_type_name" type="hidden" class="room_type_name" id="room_type_name_{{room.id}}" value="{{room.room_type_name}}"/>
+                                                            <input name="default_room_price" type="hidden" class="default_room_price" id="default_room_price_{{room.id}}" value="{{best_rate_plan.double}}"/>
+                                                            <input name="max_pax" type="hidden" class="max_pax" id="max_pax_{{room.id}}" value="{{room.roomtypedetail.0.max_adults}}"/>
+                                                            <div class="col-12 col-lg-12 col-xl-12 col-md-12 col-sm-12 col-xs-12 gx-1 text-end">
+<!--                                                                <button type="button" class="btn btn-success addToCart"-->
+<!--                                                                    data-toggle="collapse"-->
+<!--                                                                    href="#roomReqModel{{room.id}}">-->
+<!--                                                                    ADD TO CART-->
+<!--                                                                </button>-->
+                                                                <button type="button" class="btn btn-success addToCart" onclick="closeCollapes('roomReqModel{{room.id}}')">ADD TO CART</button>
+                                                            </div>
+                                                        </div>
+                                                    </form> {% endwith %} {% endwith %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Room information modal -->
+                    <div class="modal fade" id="roomDetailsModal{{room.id}}" tabindex="-1"
+                        aria-labelledby="roomDetailsModal{{room.id}}-label" role="dialog" aria-hidden="true">
+                        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+                            <div class="modal-content">
+                                <div class="modal-header bg-dark text-light">
+                                    <h6 class="modal-title mt-0" id="RoomLabel{{room.id}}">Room Information</h6>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-hidden="true">&#10006;</button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="container">
+                                        <div class="row">
+                                            <div
+                                                class="col-12 col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12 px-0 mb-3">
+
+                                                <div class="tour_head">
+                                                    <h2>{{room.room_type_name}}
+                                                        <span class="tour_rat">(Size
+                                                            {% for room in room.roomtypedetail %}{{room.room_size}}{% endfor %})</span>
+                                                    </h2>
+                                                </div>
+
+                                                <div class="tour_head1 hotel-com-color">
+                                                    <p>{{room.room_type_description | safe}}</p>
+                                                </div>
+
+                                                {% if room.roomtypeinclusion %}
+                                                <div class="tour_head1 hot-ameni">
+                                                    <h3>Inclusion</h3>
+                                                    <p> {% for room in room.roomtypeinclusion %}{{room.inclusions_details | safe}}{% endfor %}
+                                                    </p>
+                                                </div>
+                                                {% endif %}
+
+                                                <div class="tour_head1 hot-ameni">
+                                                    <h3>Amenities</h3>
+                                                    <ul>
+                                                        {% for room in room.room_amenities %}
+                                                        <li><i class="fas fa-arrow-right text-danger me-1"></i>
+                                                            {{room.amenities_name}}</li>
+                                                        {% endfor %}
+                                                    </ul>
+                                                </div>
+
+                                                {% if room.room_terms_condition %}
+                                                <div class="tour_head1 hot-ameni">
+                                                    <h3>Terms & Conditions</h3>
+                                                    <div class="">
+                                                        {% for room in room.room_terms_condition %}{{room.terms_conditions_details | safe}}{% endfor %}
+                                                    </div>
+                                                </div>
+                                                {% endif %}
+
+                                                <div class="tour_head1 hot-ameni">
+                                                    <div class="row">
+                                                        <div
+                                                            class="col-12 col-lg-6 col-xl-6 col-md-6 col-sm-12 col-xs-12">
+                                                            <h3>Smoke-Friendly : {{room.smoke_friendly}}</h3>
+                                                        </div>
+                                                        <div
+                                                            class="col-12 col-lg-6 col-xl-6 col-md-6 col-sm-12 col-xs-12">
+                                                            <h3>Pet-friendly : {{room.pet_friendly}}</h3>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% endif %}
+                    {% endfor %}
+                    {% endif %}
+                    {% endif %}
+                    {% endfor %}
+
+                    {% endfor %}
+                </div>
+
+                <div class="col-12 col-xl-4 col-lg-4 col-md-4 col-sm-12 col-xs-12 ">
+
+                    <form action="{% url 'bookingForm' %}" method="POST">
+                        {% csrf_token %}
+                        <div id="smartcart"></div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    {% else %}
+
+    <section class="notFoundMessage" id="">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-lg-12 col-xl-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="messageBox text-center">
+                        <p style="color:#f4364f">We have no rooms available for the selected dates. Please select another date</p>
+                        <p style="color:#000">You can check the date-wise availability of rooms here.</p>
+                        <button type="submit" onclick="location.href='{% url 'indexpackdetail' %}?group_id={{group_id}}&property_id={{property_id}}'" class="btn btn-danger" name="availability_calendar" id="availability_calendar">Availability Calendar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+</main>
+{% endblock content %} {% block extra_scripts %}
+<script src="{% static 'BookingEngine/js/main.js' %}"></script>
+<script src="{% static 'BookingEngine/js/jquery.smartCart.min.js' %}"></script>
+<script>
+    $(document).ready(function () {
+        var group_id = (new URL(location.href)).searchParams.get('group_id');
+        var property_id = (new URL(location.href)).searchParams.get('property_id');
+        var checkin = (new URL(location.href)).searchParams.get('checkin');
+        var checkout = (new URL(location.href)).searchParams.get('checkout');
+
+        $('#group_id').val(group_id);
+        $('#property_id').val(property_id);
+        $('#checkin_date').val(checkin);
+        $('#checkout_date').val(checkout);
+        var difference = 0;
+        var oneDay = 1000 * 60 * 60 * 24;
+        var difference = Math.ceil((new Date(checkout).getTime() - new Date(checkin).getTime()) / oneDay);
+        $('#no_of_nights').val(difference);
+
+        $('.check_in_date').append(checkin);
+        $('.check_out_date').append(checkout);
+        $('.noOfNights').append(difference);
+    });
+
+    $(document).on("change", ".adult,.children,.infant", function() {
+        ids = $(this).attr("id");
+        ids = ids.split("_");
+        //checkMaxGeustCount(ids[1],this)
+        ///setPrice(ids[1], $("#no_of_rooms_" + ids[1]).val());
+        if(checkMaxGeustCount(ids[1],this)){
+           setPrice(ids[1], $("#no_of_rooms_" + ids[1]).val());
+        }else{
+
+        }
+    });
+
+    function setPrice(id, onOfRoom) {
+        var data = $('.contact__form_' + id).serialize();
+        $.ajax({
+            type: "POST",
+            url: "{% url 'findTotalPrice' %}",
+            headers: {
+                'X-CSRFToken': '{{csrf_token}}'
+            },
+            data: data,
+            success: function (response) {
+                //console.log(response);
+                $('span.changeRate').html("");
+                $('span.changeRate').html(response);
+                $('.final_rate').val(response);
+            },
+            error: function () {
+                console.log("error");
+            }
+        });
+
+    }
+   
+    function checkMaxGeustCount(id,elem){
+         //console.log($(elem).val());
+         
+         var maxCount=parseInt($("#max_pax_"+id).val());
+         var adult=parseInt($(elem).parents('.guest_adult_child_infant_' + id).find(".adult_" + id).val());
+         var child=parseInt($(elem).parents('.guest_adult_child_infant_' + id).find(".children_"+id).val());
+         var infont=parseInt($(elem).parents('.guest_adult_child_infant_' + id).find(".infant_"+id).val());
+         var total=adult+child+infont;
+         console.log(total+" "+maxCount);
+         if(maxCount >= total){
+            $("#paxCountError_"+id).css("display","none");
+            return true;
+         }else{
+            console.log("MAXIMUM GUEST ALLOWED IN ONE ROOM IS "+maxCount);
+             $(elem).prop("selectedIndex",0);
+             $("#paxCountError_"+id).css("display","block");
+             $(".paxCountError_"+id).html("");
+             $(".paxCountError_"+id).html("MAXIMUM GUEST ALLOWED IN ONE ROOM IS "+maxCount);
+             $(".alert").fadeTo(4000, 500).slideUp(500, function() {
+               $(".alert").slideUp(500);
+             });
+             return false;
+         }         
+    }
+
+    function setRoomInfo(id, elem) {
+        var rooms = elem.value;
+        var eleLength = $('.guest_adult_child_infant_' + id).length;
+        var guest_table = '<div class="row mb-2 guest_adult_child_infant_' + id + '">' + $(
+            '.guest_adult_child_infant_' + id).html() + '</div>';
+        //console.log(guest_table);
+        if (rooms > 1) {
+            if (eleLength > rooms) {
+                for (var j = 0; j < eleLength - rooms; j++) {
+                    $(".guest_adult_child_infant_" + id + ":last").remove();
+                }
+            } else if (eleLength < rooms) {
+                for (var k = 0; k < rooms - eleLength; k++) {
+                    $("#guest_info_" + id).append(guest_table);
+                }
+            } else {
+                /*  Pass  */
+            }
+        } else {
+            if (eleLength > rooms) {
+                for (var j = 0; j < eleLength - rooms; j++) {
+                    $(".guest_adult_child_infant_" + id + ":last").remove();
+                }
+            }
+        }
+        setPrice(id, rooms);
+    }
+
+
+
+function closeCollapes(id) {
+        $("#" + id).removeClass('show');
+}
+</script>
+
+<script>
+    $(document).ready(function () {
+        // Initialize Smart Cart    	
+        $('#smartcart').smartCart();
+    })
+</script>
+{% endblock extra_scripts %}

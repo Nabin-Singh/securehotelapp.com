@@ -1,0 +1,1191 @@
+{% extends "dashboard/dashboard-base.html" %} {% block content %}{% load static %}
+<main class="content">
+    <div class="container-fluid p-0">
+        <div class="row mb-2">
+            <div class="col-md-6 text-start">
+                <h1 class="h3">Accommodation Types</h1>
+            </div>
+        </div>
+
+        {% if messages %}
+        <div class="row mt-3">
+            <div class="col-md-12">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible" role="alert">
+                    <h5 class="text-{{ message.tags }} p-3 mb-0">{{ message }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="row" id="accommodationType">
+            <div class="col-md-12 mt-1">
+                <div class="card">
+                    <div class="card-body">
+                        <ul class="nav nav-pills" role="tablist">
+                            <li class="nav-item waves-effect waves-light">
+                                <a class="nav-link active" data-bs-toggle="tab" href="#rooms-category" role="tab" aria-selected="true">
+                                    <span></span>Rooms Category</span>
+                                </a>
+                            </li>
+                            <li class="nav-item waves-effect waves-light">
+                                <a class="nav-link" data-bs-toggle="tab" href="#rooms-under-category" role="tab" aria-selected="false">
+                                    <span>Rooms Under Category</span>
+                                </a>
+                            </li>
+                            <li class="nav-item waves-effect waves-light">
+                                <a class="nav-link" data-bs-toggle="tab" href="#rooms-category-img" role="tab" aria-selected="false">
+                                    <span>Rooms Category Images</span>
+                                </a>
+                            </li>
+                        </ul>
+                        <!-- Tab panes -->
+
+                        <div class="tab-content">
+                            <div class="tab-pane py-3 px-0 active" id="rooms-category" role="tabpanel">
+                                <div class="card">
+                                    <div class="card-body">
+
+                                        <div class="categoryDetails" style="width:75%;">
+                                            <div class="row" style="border-top: 1px solid black; border-bottom: 1px solid black;">
+                                                <div class="col-md-9 text-start mt-1 mb-1">
+                                                    <h6 class="mt-1"><strong>Category details</strong></h6>
+                                                </div>
+                                                <div class="col-md-3 text-end mt-1 mb-1">
+                                                    <b>
+                                                        <a id="categoryDetailsBtn" class="text-danger" type="button" data-toggle="modal" data-target="#categoryDetailsModel">
+                                                            <i class="align-middle" data-feather="edit"></i>
+                                                        </a>
+                                                    </b>
+                                                </div>
+                                            </div>
+                                            <div class="row" style="border-bottom: 1px solid black;">
+                                                <div class="col-md-12">
+                                                    <table class="table mt-1">
+                                                        <tr>
+                                                            <th style="width: 30%;">Name :</th>
+                                                            <td colspan="3">
+                                                                <span id="catName"></span>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th style="width: 30%;">Description :</th>
+                                                            <td colspan="3">
+                                                                <span id="catDescription" class="text-center"></span>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th style="width: 30%;">Abbreviation :</th>
+                                                            <td style="width: 20%;">
+                                                                <span id="catAbbreviation"></span>
+                                                            </td>
+                                                            <th style="width: 30%;">Cost :</th>
+                                                            <td style="width: 20%;">
+                                                                <span id="catCost"></span>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th style="width: 30%;">Smoke Friendly :</th>
+                                                            <td style="width: 20%;">
+                                                                <span id="catSmokeFriendly"></span>
+                                                            </td>
+                                                            <th style="width: 30%;">Pet Friendly :</th>
+                                                            <td style="width: 20%;">
+                                                                <span id="catPetFriendly"></span>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="categoryInclusion" style="width:75%;">
+                                            <div class="row" style="border-bottom: 1px solid black;">
+                                                <div class="col-md-9 text-start mt-1 mb-1">
+                                                    <h6 class="mt-1"><strong>Inclusion Details</strong></h6>
+                                                </div>
+                                                <div class="col-md-3 text-end mt-1 mb-1">
+                                                    <b>
+                                                        <a id="categoryInclusionBtn" class="text-danger" type="button" data-toggle="modal" data-target="#categoryInclusionModel">
+                                                            <i class="align-middle" data-feather="edit"></i>
+                                                        </a>
+                                                    </b>
+                                                </div>
+                                            </div>
+
+                                            <div class="row" style="border-bottom: 1px solid black;">
+                                                <div class="col-md-12">
+                                                    <table class="table mt-2">
+                                                        <tr>
+                                                            <th style="width: 30%;">Inclusion Details :</th>
+                                                            <td style="width: 70%;">
+                                                                <span id="catInclusion"></span>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="categoryOccupancy" style="width:75%;">
+                                            <div class="row" style="border-bottom: 1px solid black;">
+                                                <div class="col-md-9 text-start mt-1 mb-1">
+                                                    <h6 class="mt-1"><strong>Occupancy Details</strong></h6>
+                                                </div>
+                                                <div class="col-md-3 text-end mt-1 mb-1">
+                                                    <b>
+                                                        <a id="categoryOccupancyDetailsBtn" class="text-danger" type="button" data-toggle="modal" data-target="#categoryOccupancyDetailsModel">
+                                                            <i class="align-middle" data-feather="edit"></i>
+                                                        </a>
+                                                    </b>
+                                                </div>
+                                            </div>
+
+                                            <div class="row" style="border-bottom: 1px solid black;">
+                                                <div class="col-md-12">
+                                                    <table class="table mt-1">
+                                                        <tr>
+                                                            <th style="width: 30%;">Room Size :</th>
+                                                            <td style="width: 20%;">
+                                                                <span id="catRoomSize"></span>
+                                                            </td>
+                                                            <th style="width: 30%;">Base Occupancy (Minimum occupancy at which room sells) :</th>
+                                                            <td style="width: 20%;">
+                                                                <span id="catBaseOccupancy"></span>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th style="width: 30%;">Ideal Occupancy (Generally total number of beds in room) :</th>
+                                                            <td style="width: 20%;">
+                                                                <span id="catIdealOccupancy"></span>
+                                                            </td>
+                                                            <th style="width: 30%;">Max Adults :</th>
+                                                            <td style="width: 20%;">
+                                                                <span id="catMaxAdults"></span>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th style="width: 30%;">Max Children :</th>
+                                                            <td style="width: 20%;">
+                                                                <span id="catMaxChild"></span>
+                                                            </td>
+                                                            <th style="width: 30%;">Max Pax :</th>
+                                                            <td style="width: 20%;">
+                                                                <span id="catMaxPax"></span>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th style="width: 30%;">Default Number of Children :</th>
+                                                            <td style="width: 20%;">
+                                                                <span id="catDefaultNoChild"></span>
+                                                            </td>
+                                                            <th style="width: 30%;">Total Number of Guests :</th>
+                                                            <td style="width: 20%;">
+                                                                <span id="catTotalNoGuests"></span>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th style="width: 30%;">Sync Category on OTA :</th>
+                                                            <td style="width: 20%;">
+                                                                <span id="catSycnCatgoryOTA"></span>
+                                                            </td>
+                                                            <th style="width: 30%;">Exclude From Revenue :</th>
+                                                            <td style="width: 20%;">
+                                                                <span id="catExcludeRevenue"></span>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th style="width: 30%;">Exclude From Occupancy :</th>
+                                                            <td style="width: 20%;">
+                                                                <span id="catExcludeOccupancy"></span>
+                                                            </td>
+                                                            <th style="width: 30%;">Exclude From Upgrade :</th>
+                                                            <td style="width: 20%;">
+                                                                <span id="catExcludeUpgrade"></span>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="categoryMealPlans" style="width:75%;">
+                                            <div class="row" style="border-bottom: 1px solid black;">
+                                                <div class="col-md-9 text-start mt-1 mb-1">
+                                                    <h6 class="mt-1"><strong>Meal Plan(s)</strong></h6>
+                                                </div>
+                                                <div class="col-md-3 text-end mt-1 mb-1">
+                                                    <b>
+                                                        <a id="categoryMealPlansBtn" class="text-danger" type="button" data-toggle="modal" data-target="#categoryMealPlansModel">
+                                                            <i class="align-middle" data-feather="plus-square"></i>
+                                                        </a>
+                                                    </b>
+                                                </div>
+                                            </div>
+
+                                            <div class="row" style="border-bottom: 1px solid black;">
+                                                <div class="col-md-12 mt-3">
+                                                    <ul id="mealType" class="fw-bold"></ul>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="categoryAmenities" style="width:75%;">
+                                            <div class="row" style="border-bottom: 1px solid black;">
+                                                <div class="col-md-9 text-start mt-1 mb-1">
+                                                    <h6 class="mt-1"><strong>Category Amenities Details</strong></h6>
+                                                </div>
+                                                <div class="col-md-3 text-end mt-1 mb-1">
+                                                    <b>
+                                                        <a id="categoryAmenitiesBtn" class="text-danger" type="button" data-toggle="modal" data-target="#categoryAmenitiesModel">
+                                                            <i class="align-middle" data-feather="plus-square"></i>
+                                                        </a>
+                                                    </b>
+                                                </div>
+                                            </div>
+                                            <div class="row" style="border-bottom: 1px solid black;">
+                                                <div class="col-md-12 tableFixHead mt-2 mb-3">
+                                                    <ul id="tbodyContent"></ul>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="categoryTerms" style="width:75%;">
+                                            <div class="row" style="border-bottom: 1px solid black;">
+                                                <div class="col-md-9 text-start mt-1 mb-1">
+                                                    <h6 class="mt-1"><strong>Terms & Conditions</strong></h6>
+                                                </div>
+                                                <div class="col-md-3 text-end mt-1 mb-1">
+                                                    <b>
+                                                        <a id="categoryTermsBtn" class="text-danger" type="button" data-toggle="modal" data-target="#categoryTermsModel">
+                                                            <i class="align-middle" data-feather="plus-square"></i>
+                                                        </a>
+                                                    </b>
+                                                </div>
+                                            </div>
+                                            <div class="row" style="border-bottom: 1px solid black;">
+                                                <div class="col-md-12 tableFixHead mt-2 mb-2" style="height: 280px;">
+                                                    <table class="table">
+                                                        <tbody>
+                                                            {% if termDetails %} {% for term in termDetails %}
+                                                            <tr>
+                                                                <td>{{ term.terms_conditions_details|safe }}</td>
+                                                                <td style="width: 5%; vertical-align: bottom;">
+                                                                    <a class="btn btn-primary editTerms mb-2" id="ima-btn" onclick="editTermFunction('{{ term.id }}')">
+                                                                        <i class="align-middle" data-feather="edit"></i>
+                                                                    </a>
+                                                                    <a class="btn btn-danger deleteTerm" id="ima-btn" onclick="deleteTermFunction('{{ term.id }}')">
+                                                                        <i class="align-middle" data-feather="trash-2"></i>
+                                                                    </a>
+                                                                </td>
+                                                            </tr>
+                                                            {% endfor %} {% else %}
+                                                            <tr>
+                                                                <td colspan="5">
+                                                                    <span class="text-danger">There is no Record Found.</span>
+                                                                </td>
+                                                            </tr>
+                                                            {% endif %}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="hiddenElements">
+                                            <input type="hidden" name="hotel_id" id="hotel_id" value="{{ hotelID }}">
+                                            <input type="hidden" name="category_id" id="category_id" value="{{ categoryID }}">
+                                            <input type="hidden" name="inclusion_id" id="inclusion_id" value="">
+                                            <input type="hidden" name="occupancy_id" id="occupancy_id" value="">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane py-3 px-0" id="rooms-under-category" role="tabpanel">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="roomUnderCategoryDetails" style="width:75%;">
+                                            <div class="row" style="border-top: 1px solid black; border-bottom: 1px solid black;">
+                                                <div class="col-md-9 text-start mt-1 mb-1">
+                                                    <h6 class="mt-1"><strong>Rooms</strong></h6>
+                                                </div>
+                                                <div class="col-md-3 text-end mt-1 mb-1">
+                                                    <b>
+                                                        <a id="roomUnderCategoryDetailsBtn" class="text-danger" type="button" data-toggle="modal" data-target="#addRoomUnderCategoryModel">
+                                                            <i class="align-middle" data-feather="plus-square"></i>
+                                                        </a>
+                                                    </b>
+                                                </div>
+                                            </div>
+                                            <div class="row" style="border-bottom: 1px solid black;">
+                                                <div class="col-md-12">
+                                                    <table class="table table-bordered mt-2 mb-2">
+                                                        <thead>
+                                                            <th style="width: 5%;">S.No</th>
+                                                            <th>Room Number</th>
+                                                            <!-- <th style="width: 5%;">Action</th> -->
+                                                        </thead>
+                                                        <tbody>
+
+                                                            {% if roomNumber %} {% for roomData in roomNumber %}
+                                                            <tr>
+                                                                <td>{{ forloop.counter }}</td>
+                                                                <td>{{ roomData.room_number }}</td>
+                                                                <!-- <td>
+                                                                    <a href="#" class="btn btn-primary">
+                                                                        <i class="align-middle" data-feather="edit"></i>
+                                                                    </a>
+                                                                </td> -->
+                                                            </tr>
+                                                            {% endfor %} {% else %}
+                                                            <tr>
+                                                                <td colspan="3">There is Now Rooms Data Found.</td>
+                                                            </tr>
+                                                            {% endif %}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane py-3 px-0" id="rooms-category-img" role="tabpanel">
+                                <div class="card">
+                                    <div class="card-body">
+
+                                        <div class="roomUploadImageDetails" style="width:75%;">
+                                            <div class="row" style="border-top: 1px solid black; border-bottom: 1px solid black;">
+                                                <div class="col-md-9 text-start mt-1 mb-1">
+                                                    <h6 class="mt-1"><strong>Upload Image</strong></h6>
+                                                </div>
+                                            </div>
+                                            <div class="row" style="border-bottom: 1px solid black;">
+                                                <div class="imageUploadForm pt-3 pb-3">
+                                                    <form action="{% url 'uploadCategoryImg' %}" method="POST" id="uploadDocument" name="uploadDocument" enctype="multipart/form-data">
+                                                        {% csrf_token %}
+                                                        <div class="row">
+                                                            <div class="col-md-5 me-0 pe-0 text-end">
+                                                                <input type="file" class="form-control" id="room_image_url" name="room_image_url" accept="image/*" required="">
+
+                                                                <input type="hidden" name="hotel_id" id="hotel_id" value="{{ hotelID }}">
+                                                                <input type="hidden" name="category_id" id="category_id" value="{{ categoryID }}">
+                                                                <input class="btn btn-primary mt-2" type="submit" value="Upload Image">
+                                                            </div>
+
+                                                            <div class="col-md-5">
+                                                                <div id="thumb-output"></div>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="roomUploadedImageDetails" style="width:75%;">
+                                            <div class="row" style="border-bottom: 1px solid black;">
+                                                <div class="col-md-9 text-start mt-1 mb-1">
+                                                    <h6 class="mt-1"><strong>Uploaded Image</strong></h6>
+                                                </div>
+                                            </div>
+                                            <div id="categoryThumbImg" class="row py-3" style="border-bottom: 1px solid black;">
+                                                <h6>There is no uploaded image Found</h6>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Details Modal -->
+            <div class="modal fade" id="categoryDetailsModel" tabindex="-1" aria-labelledby="categoryDetailsModelLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title">
+                                <strong>Category details</strong>
+                            </h4>
+                            <a class="text-dark closeModel" id="categoryDetailsCloseBtn">
+                                <h2 class="mb-0"><strong>&times;</strong></h2>
+                            </a>
+                        </div>
+                        <div class="modal-body">
+                            <form action="../../saveRoomCategory/" method="POST">
+                                {% csrf_token %}
+                                <div class="row">
+                                    <div class="mb-3 col-md-6">
+                                        <label class="form-label" for="room_type_name">Category Name:</label>
+                                        <input type="text" class="form-control" id="room_type_name" name="room_type_name" placeholder="Enter Category Name" required="">
+                                    </div>
+                                    <div class="mb-3 col-md-6">
+                                        <label class="form-label" for="room_type_abbreviation">Category Abbreviation:</label>
+                                        <input type="text" class="form-control" id="room_type_abbreviation" name="room_type_abbreviation" placeholder="Enter Category Abbreviation" required="">
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="mb-3 col-md-12">
+                                        <label class="form-label" for="room_cost">Category Cost:</label>
+                                        <input type="text" class="form-control" id="room_cost" name="room_cost" placeholder="Enter Category Cost" required="">
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="mb-3 col-md-12">
+                                        <label class="form-label" for="room_type_description">Description:</label>
+                                        <textarea class="editor" id="room_type_description" name="room_type_description" placeholder="Type Description...."></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="mb-3 col-md-6">
+                                        <label class="form-label" for="smoke_friendly">Smoke Friendly:</label>
+                                        <select class="form-control" id="smoke_friendly" name="smoke_friendly" required="">
+                                        <option value="">Select Smoke Friendly Type</option>
+                                        <option value="NO">NO</option>
+                                        <option value="YES">YES</option>
+                                    </select>
+                                    </div>
+                                    <div class="mb-3 col-md-6">
+                                        <label class="form-label" for="pet_friendly">Pet Friendly:</label>
+                                        <select class="form-control" id="pet_friendly" name="pet_friendly" required="">
+                                        <option value="">Select Pet Friendly Type</option>
+                                        <option value="NO">NO</option>
+                                        <option value="YES">YES</option>
+                                    </select>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-2">
+                                    <div class="col-md-12">
+                                        <input type="hidden" name="hotel_id" id="hotel_id" value="{{ hotelID }}">
+                                        <input type="hidden" name="category_id" id="category_id" value="{{ categoryID }}">
+                                        <input class="btn btn-primary" type="submit" value="Save Category Details">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Inclusion Details Modal -->
+            <div class="modal fade" id="categoryInclusionModel" tabindex="-1" aria-labelledby="categoryInclusionModelLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title">
+                                <strong>Inclusion Details</strong>
+                            </h4>
+                            <a class="text-dark closeModel" id="closeModel">
+                                <h2 class="mb-0"><strong>&times;</strong></h2>
+                            </a>
+                        </div>
+                        <div class="modal-body">
+                            <form action="../../saveRoomCategoryInclusion/" method="POST">
+                                {% csrf_token %}
+
+                                <div class="row">
+                                    <div class="mb-3 col-md-12">
+                                        <textarea class="editor" id="inclusions_details" name="inclusions_details" placeholder="Type Category Inclusion Details...."></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-2">
+                                    <div class="col-md-12">
+                                        <input type="hidden" name="hotel_id" id="hotel_id" value="{{ hotelID }}">
+                                        <input type="hidden" name="category_id" id="category_id" value="{{ categoryID }}">
+                                        <input type="hidden" name="categoryInclusionModel_id" id="categoryInclusionModel_id" value="">
+                                        <input class="btn btn-primary" type="submit" value="Save Inclusion Details">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Occupancy Details Modal -->
+            <div class="modal fade" id="categoryOccupancyDetailsModel" tabindex="-1" aria-labelledby="categoryOccupancyDetailsModelLabel" aria-hidden="true">
+                <div class="modal-dialog modal-sm">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title">
+                                <strong>Occupancy Details</strong>
+                            </h4>
+                            <a class="text-dark closeModel" id="closeModel">
+                                <h2 class="mb-0"><strong>&times;</strong></h2>
+                            </a>
+                        </div>
+                        <div class="modal-body">
+                            <form action="../../saveRoomCategoryOccupancy/" method="POST">
+                                {% csrf_token %}
+
+                                <table class="table">
+                                    <tr>
+                                        <th style="width: 50%;">Room Size :</th>
+                                        <td style="width: 50%;">
+                                            <input type="text" class="form-control" id="room_size" name="room_size" placeholder="" required="">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="width: 50%;">Base Occupancy :</th>
+                                        <td style="width: 50%;">
+                                            <input type="number" class="form-control" id="base_occupancy" name="base_occupancy" placeholder="" required="">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="width: 50%;">Ideal Occupancy :</th>
+                                        <td style="width: 50%;">
+                                            <input type="number" class="form-control" id="ideal_occupancy" name="ideal_occupancy" placeholder="" required="">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="width: 50%;">Max Adults :</th>
+                                        <td style="width: 50%;">
+                                            <input type="number" class="form-control" id="max_adults" name="max_adults" placeholder="" required="">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="width: 50%;">Max Children :</th>
+                                        <td style="width: 50%;">
+                                            <input type="number" class="form-control" id="max_children" name="max_children" placeholder="" required="">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="width: 50%;">Max Pax :</th>
+                                        <td style="width: 50%;">
+                                            <input type="number" class="form-control" id="max_pax" name="max_pax" placeholder="" required="">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="width: 50%;">Default Number of Children :</th>
+                                        <td style="width: 50%;">
+                                            <input type="number" class="form-control" id="default_number_of_child" name="default_number_of_child" placeholder="" required="">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="width: 50%;">Total Number of Guests :</th>
+                                        <td style="width: 50%;">
+                                            <input type="number" class="form-control" id="total_number_of_guests" name="total_number_of_guests" placeholder="" required="">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="width: 50%;">Sync Category on OTA :</th>
+                                        <td style="width: 50%;">
+                                            <select class="form-control" name="sync_room_type_on_ota" id="sync_room_type_on_ota">
+                                            <option value=""></option>
+                                            <option value="NO">NO</option>
+                                            <option value="YES">YES</option>
+                                        </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="width: 50%;">Exclude From Revenue :</th>
+                                        <td style="width: 50%;">
+                                            <select class="form-control" name="exclude_from_revenue" id="exclude_from_revenue">
+                                            <option value=""></option>
+                                            <option value="NO">NO</option>
+                                            <option value="YES">YES</option>
+                                        </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="width: 50%;">Exclude From Occupancy :</th>
+                                        <td style="width: 50%;">
+                                            <select class="form-control" name="exclude_from_occupancy" id="exclude_from_occupancy">
+                                            <option value=""></option>
+                                            <option value="NO">NO</option>
+                                            <option value="YES">YES</option>
+                                        </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th style="width: 50%;">Exclude From Upgrade :</th>
+                                        <td style="width: 50%;">
+                                            <select class="form-control" name="exclude_from_upgrade" id="exclude_from_upgrade">
+                                            <option value=""></option>
+                                            <option value="NO">NO</option>
+                                            <option value="YES">YES</option>
+                                        </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2">
+                                            <div class="text-end mt-1 mb-1">
+                                                <input type="hidden" name="hotel_id" id="hotel_id" value="{{ hotelID }}">
+                                                <input type="hidden" name="category_id" id="category_id" value="{{ categoryID }}">
+                                                <input type="hidden" name="categoryOccupancyModel_id" id="categoryOccupancyModel_id" value="">
+                                                <input class="btn btn-primary w-100" type="submit" value="Save Occupancy Details">
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Rooms Under Category Modal -->
+            <div class="modal fade" id="addRoomUnderCategoryModel" tabindex="-1" aria-labelledby="addRoomUnderCategoryModelLabel" aria-hidden="true">
+                <div class="modal-dialog modal-sm">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title">
+                                <strong>Add Rooms Under Category</strong>
+                            </h4>
+                            <a class="text-dark closeModel" id="closeModel">
+                                <h2 class="mb-0"><strong>&times;</strong></h2>
+                            </a>
+                        </div>
+                        <div class="modal-body">
+                            <form action="../../saveRoomUnderCategory/" method="POST">
+                                {% csrf_token %}
+
+                                <div class="row">
+                                    <div class="mb-3 col-md-12">
+                                        <label class="form-label" for="roomUnderCategory_room_type_name">Room Category :</label>
+                                        <input class="form-control" type="text" name="roomUnderCategory_room_type_name" id="roomUnderCategory_room_type_name" placeholder="Enter Category Name" value="" readonly="">
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="mb-3 col-md-12">
+                                        <label class="form-label" for="room_number">Room Number :</label>
+                                        <input class="form-control" type="text" name="room_number" id="room_number" placeholder="Enter Room Number" required="">
+                                    </div>
+                                </div>
+
+                                <div class="row mb-2">
+                                    <div class="col-md-12">
+                                        <input type="hidden" name="hotel_id" id="hotel_id" value="{{ hotelID }}">
+                                        <input type="hidden" name="category_id" id="category_id" value="{{ categoryID }}">
+                                        <input class="btn btn-primary w-100" type="submit" value="Save Rooms Under Category">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Meal Plan Details Modal -->
+            <div class="modal fade" id="categoryMealPlansModel" tabindex="-1" aria-labelledby="categoryMealPlansModelLabel" aria-hidden="true">
+                <div class="modal-dialog modal-sm" style="max-width: 300px">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title">
+                                <strong>Meal Plan(s)</strong>
+                            </h4>
+                            <a class="text-dark closeModel" id="closeModel">
+                                <h2 class="mb-0"><strong>&times;</strong></h2>
+                            </a>
+                        </div>
+                        <div class="modal-body">
+                            <form action="../../saveMealPlan/" method="POST" name="saveMealPlanDetails" id="saveMealPlanDetails">
+                                {% csrf_token %}
+
+                                <div class="row mb-2">
+                                    <div class="col-12 col-md-12">
+                                        <table class="table border-0 table-hover">
+                                            <tbody>
+                                                {% for mealPlanData in mealPlans %}
+                                                <tr class="border-0">
+                                                    <td>
+                                                        <h5 class="mb-0 fw-bold">{{mealPlanData.constant_name}}</h5>
+                                                    </td>
+                                                    <td style="width: 10%;">
+                                                        <input type="checkbox" name="meal_plan" class="meal_plan" value="{{ mealPlanData.id }}" style="width:15px; height:15px;">
+                                                    </td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="hidden" name="meal_hotel_id" id="meal_hotel_id" value="{{ hotelID }}">
+                                        <input type="hidden" name="meal_category_id" id="meal_category_id" value="{{ categoryID }}">
+                                        <input type="hidden" name="meal_meal_id" id="meal_meal_id" value="">
+                                        <input class="btn btn-primary w-100" type="button" value="Save Meal Plans" name="saveMealPlan" id="saveMealPlan">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Amenities model -->
+            <div id="categoryAmenitiesModel" class="modal fade" tabindex="-1" aria-labelledby="categoryAmenitiesModelLabel" aria-hidden="true">
+                <div class="modal-dialog modal-sm">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title">
+                                <strong>Add Category Amenities</strong>
+                            </h4>
+                            <a class="text-dark closeModel">
+                                <h2 class="mb-0"><strong>&times;</strong></h2>
+                            </a>
+                        </div>
+                        <div class="modal-body">
+                            <form action="{% url 'SaveCategoryAmenities' %}" method="POST" id="addAmenities" name="addAmenities">
+                                {% csrf_token %}
+
+                                <div class="row mb-4">
+                                    <div class="col-12 col-md-12">
+                                        <div class="tableFixHead" style="height: 400px;">
+                                            <table class="table border-0 table-hover">
+                                                <tbody>
+                                                    {% for amenities in amenitiesData %}
+                                                    <tr>
+                                                        <td class="ps-0">
+                                                            <h6 class="mb-0 fw-bold">{{forloop.counter}}. {{ amenities.amenities_name }}</h6>
+                                                        </td>
+                                                        <td style="width: 5%;">
+                                                            <input type="checkbox" name="amenities_id" class="amenities_id mb-0" value="{{ amenities.id }}" style="width:15px; height:15px;">
+                                                        </td>
+                                                    </tr>
+                                                    {% endfor %}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-2">
+                                    <div class="col-md-12">
+                                        <input type="hidden" name="amenities_final_id" id="amenities_final_id">
+                                        <input type="hidden" name="amenities_hotel_id" id="amenities_hotel_id" value="{{ hotelID }}">
+                                        <input type="hidden" name="amenities_category_id" id="amenities_category_id" value="{{ categoryID }}">
+                                        <input class="btn btn-success w-100" type="button" name="saveAmenities" id="saveAmenities" value="Save Amenities">
+                                    </div>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Terms & Conditions Details Modal -->
+            <div id="categoryTermsModel" class="modal fade" tabindex="-1" aria-labelledby="categoryTermsModelLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title">
+                                <strong>Terms & Conditions</strong>
+                            </h4>
+                            <a class="text-dark closeModel" id="closeModel">
+                                <h2 class="mb-0"><strong>&times;</strong></h2>
+                            </a>
+                        </div>
+                        <div class="modal-body">
+                            <form action="../../saveRoomCategoryTerms/" method="POST">
+                                {% csrf_token %}
+
+                                <div class="row">
+                                    <div class="mb-3 col-md-12">
+                                        <textarea class="editor" id="terms_details" name="terms_details" placeholder="Type Category Terms & Conditions Details...."></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-2">
+                                    <div class="col-md-12">
+                                        <input type="hidden" name="terms_hotel_id" id="terms_hotel_id" value="{{ hotelID }}">
+                                        <input type="hidden" name="terms_category_id" id="terms_category_id" value="{{ categoryID }}">
+                                        <input type="hidden" name="terms_id" id="terms_id" value="">
+                                        <input class="btn btn-primary" type="submit" value="Save Terms & Conditions">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Terms & Conditions delete confirmation model -->
+            <div id="deleteTermModal" class="modal fade show" aria-modal="true">
+                <div class="modal-dialog modal-confirm">
+                    <div class="modal-content">
+                        <div class="modal-header flex-column">
+                            <div class="icon-box">
+                                <span class="material-icons" data-feather="x" style="height:46px; width: 46px; margin-top: 12px; color: #f15e5e;"></span>
+                            </div>
+                            <h4 class="modal-title w-100">Are you sure?</h4>
+                        </div>
+                        <div class="modal-body">
+                            <p>Do you really want to delete these records? This process cannot be revert back.</p>
+                        </div>
+                        <div class="modal-footer justify-content-center">
+                            <form action="{% url 'deleteTerms' %}" method="POST">
+                                {% csrf_token %}
+                                <input type="hidden" name="deleteTermId" id="deleteTermId" value="">
+                                <input type="hidden" name="deleteTerm_hotel_id" id="deleteTerm_hotel_id" value="{{ hotelID }}">
+                                <input type="hidden" name="deleteTerm_category_id" id="deleteTerm_category_id" value="{{ categoryID }}">
+                                <button type="button" class="btn btn-secondary closeModel">Cancel</button>
+                                <button type="submit" class="btn btn-danger">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Terms & Conditions edit details model -->
+            <div id="editTermModal" class="modal fade" tabindex="-1" aria-labelledby="editTermModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title">
+                                <strong>Edit Term & Condition</strong>
+                            </h4>
+                            <a class="text-dark closeModel">
+                                <h2 class="mb-0"><strong>&times;</strong></h2>
+                            </a>
+                        </div>
+                        <div class="modal-body">
+                            <form action="{% url 'updateTermDetails' %}" method="POST">
+                                {% csrf_token %}
+
+                                <div class="row">
+                                    <div class="mb-3 col-md-12">
+                                        <textarea class="editor" id="edit_term_details" name="edit_term_details" placeholder="Type Category Terms & Conditions Details...."></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-2">
+                                    <div class="col-md-12">
+                                        <input type="hidden" name="editTerm_hotel_id" id="editTerm_hotel_id" value="{{ hotelID }}">
+                                        <input type="hidden" name="editTerm_category_id" id="editTerm_category_id" value="{{ categoryID }}">
+                                        <input type="hidden" name="editTerm_id" id="editTerm_id" value="">
+                                        <input class="btn btn-success w-100" type="submit" value="Update Details">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</main>
+{% endblock content %} {% block extra_scripts %}
+
+<script src="https://mozilla.github.io/pdf.js/build/pdf.js"></script>
+<script src="{% static 'dashboard/js/img.js' %}"></script>
+
+<script>
+    $(document).ready(function() {
+        var hotel_id = $('#hotel_id').val();
+        var category_id = $('#category_id').val();
+
+        if (category_id != "" && category_id != 0) {
+
+            $.ajax({
+                type: "POST",
+                url: "{% url 'getCategoryDetailsByID' %}",
+                headers: {
+                    'X-CSRFToken': '{{csrf_token}}'
+                },
+                data: {
+                    "hotel_id": hotel_id,
+                    "category_id": category_id
+                },
+                success: function(data) {
+                    console.log(data);
+                    var categoryRetData = JSON.stringify(data);
+                    var obj = JSON.parse(categoryRetData);
+
+                    if (obj.categoryDetails[0] != "" && obj.categoryDetails[0] != undefined) {
+
+                        $('#room_type_name').val(obj.categoryDetails[0].room_type_name);
+                        $('#room_type_abbreviation').val(obj.categoryDetails[0].room_type_abbreviation);
+                        $('#room_cost').val(obj.categoryDetails[0].room_cost);
+                        $('#room_type_description').val(obj.categoryDetails[0].room_type_description);
+                        $("#smoke_friendly option[value='" + obj.categoryDetails[0].smoke_friendly + "']").prop("selected", true);
+                        $("#pet_friendly option[value='" + obj.categoryDetails[0].pet_friendly + "']").prop("selected", true);
+                        $("#category_id").val(obj.categoryDetails[0].id);
+
+                        $('#catName').html(obj.categoryDetails[0].room_type_name);
+                        $('#catDescription').html(obj.categoryDetails[0].room_type_description);
+                        $('#catAbbreviation').html(obj.categoryDetails[0].room_type_abbreviation);
+                        $('#catCost').html("₹" + obj.categoryDetails[0].room_cost + " Per Night");
+                        $('#catSmokeFriendly').html(obj.categoryDetails[0].smoke_friendly);
+                        $('#catPetFriendly').html(obj.categoryDetails[0].pet_friendly);
+
+                        $('#meal_room_type_name').val(obj.categoryDetails[0].room_type_name);
+                        $('#meal_room_type_abbreviation').val(obj.categoryDetails[0].room_type_abbreviation);
+                        $('#meal_room_cost').val(obj.categoryDetails[0].room_cost);
+                        $('#meal_room_type_description').val(obj.categoryDetails[0].room_type_description);
+                        $("#meal_smoke_friendly").val(obj.categoryDetails[0].smoke_friendly);
+                        $("#meal_pet_friendly").val(obj.categoryDetails[0].pet_friendly);
+                        $("#category_id").val(obj.categoryDetails[0].id);
+
+                        $('#roomUnderCategory_room_type_name').val(obj.categoryDetails[0].room_type_name);
+
+                        //console.log(obj.categoryDetails[0].room_type_name);
+
+                        if (obj.categoryDetails[0].meal_plan != '' && obj.categoryDetails[0].meal_plan != undefined) {
+                            var data = "";
+                            for (var i = 0; i < obj.categoryDetails[0].meal_plan.length; i++) {
+                                data += '<li>' + obj.categoryDetails[0].meal_plan[i].constant_name + '</li>';
+                            }
+                            $('#mealType').append(data);
+                        } else {
+                            $("#mealType").html("");
+                        }
+
+                        if (obj.categoryDetails[0].room_amenities != '' && obj.categoryDetails[0].room_amenities != undefined) {
+                            var tableData = "";
+                            for (var i = 0; i < obj.categoryDetails[0].room_amenities.length; i++) {
+                                tableData += '<li>' + obj.categoryDetails[0].room_amenities[i].amenities_name + '</li>';
+                            }
+                            $("#tbodyContent").append(tableData);
+                        } else {
+                            tableData = '<li> Amenities Data Not Found. </li>';
+                            $("#tbodyContent").append(tableData);
+                        }
+
+                        if(obj.categoryDetails[0].room_image_url!=""){
+                            $("#categoryThumbImg").html("<img src='"+obj.categoryDetails[0].room_image_url+"' style='width:200px;height:auto' />");
+                        }else{
+                            $("#categoryThumbImg").html("<h6>There is no uploaded image Found</h6>");
+                        }
+
+                    } else {
+                        //
+                    }
+
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                    console.log(textStatus);
+                    console.log(errorThrown);
+                }
+            });
+
+            $.ajax({
+                method: "GET",
+                url: "{% url 'getCategoryInclusionDetailsByID' %}",
+                data: {
+                    "hotel_id": hotel_id,
+                    "category_id": category_id
+                },
+                success: function(data) {
+                    var retData = JSON.stringify(data);
+                    var incObj = JSON.parse(retData);
+
+                    if (incObj.inclusionDetails[0] != '') {
+                        $('#catInclusion').html(incObj.inclusionDetails[0].inclusions_details);
+                        $("#inclusions_details").html(incObj.inclusionDetails[0].inclusions_details);
+                        $('#inclusion_id, #categoryInclusionModel_id').val(incObj.inclusionDetails[0].id);
+                    } else {
+                        //
+                    }
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                    console.log(textStatus);
+                    console.log(errorThrown);
+                }
+            });
+
+            $.ajax({
+                method: "GET",
+                url: "{% url 'getCategoryOccupancyDetailsByID' %}",
+                data: {
+                    "hotel_id": hotel_id,
+                    "category_id": category_id
+                },
+                success: function(data) {
+                    var retData = JSON.stringify(data);
+                    var obj = JSON.parse(retData);
+
+                    if (obj.occupancyDetails[0] != '' && obj.occupancyDetails[0] != undefined) {
+
+                        $('#catRoomSize').html(obj.occupancyDetails[0].room_size);
+                        $('#catBaseOccupancy').html(obj.occupancyDetails[0].base_occupancy);
+                        $('#catIdealOccupancy').html(obj.occupancyDetails[0].ideal_occupancy);
+                        $('#catMaxAdults').html(obj.occupancyDetails[0].max_adults);
+                        $('#catMaxChild').html(obj.occupancyDetails[0].max_children);
+                        $('#catMaxPax').html(obj.occupancyDetails[0].max_pax);
+                        $('#catDefaultNoChild').html(obj.occupancyDetails[0].default_number_of_child);
+                        $('#catTotalNoGuests').html(obj.occupancyDetails[0].total_number_of_guests);
+                        $('#catSycnCatgoryOTA').html(obj.occupancyDetails[0].sync_room_type_on_ota);
+                        $('#catExcludeRevenue').html(obj.occupancyDetails[0].exclude_from_revenue);
+                        $('#catExcludeOccupancy').html(obj.occupancyDetails[0].exclude_from_occupancy);
+                        $('#catExcludeUpgrade').html(obj.occupancyDetails[0].exclude_from_upgrade);
+
+                        $('#room_size').val(obj.occupancyDetails[0].room_size);
+                        $('#base_occupancy').val(obj.occupancyDetails[0].base_occupancy);
+                        $('#ideal_occupancy').val(obj.occupancyDetails[0].ideal_occupancy);
+                        $('#max_adults').val(obj.occupancyDetails[0].max_adults);
+                        $('#max_children').val(obj.occupancyDetails[0].max_children);
+                        $('#max_pax').val(obj.occupancyDetails[0].max_pax);
+                        $('#default_number_of_child').val(obj.occupancyDetails[0].default_number_of_child);
+                        $('#total_number_of_guests').val(obj.occupancyDetails[0].total_number_of_guests);
+                        $("#sync_room_type_on_ota option[value='" + obj.occupancyDetails[0].sync_room_type_on_ota + "']").prop("selected", true);
+                        $("#exclude_from_revenue option[value='" + obj.occupancyDetails[0].exclude_from_revenue + "']").prop("selected", true);
+                        $("#exclude_from_occupancy option[value='" + obj.occupancyDetails[0].exclude_from_occupancy + "']").prop("selected", true);
+                        $("#exclude_from_upgrade option[value='" + obj.occupancyDetails[0].exclude_from_upgrade + "']").prop("selected", true);
+                        $('#occupancy_id, #categoryOccupancyModel_id').val(obj.occupancyDetails[0].id);
+
+                    } else {
+                        //
+                    }
+
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                    console.log(textStatus);
+                    console.log(errorThrown);
+                }
+            });
+
+            $('#categoryDetailsBtn').on('click', function() {
+                $('#categoryDetailsModel').modal('show');
+            });
+
+            $('#categoryInclusionBtn').on('click', function() {
+                $('#categoryInclusionModel').modal('show');
+            });
+
+            $('#categoryOccupancyDetailsBtn').on('click', function() {
+                $('#categoryOccupancyDetailsModel').modal('show');
+            });
+
+            $('#roomUnderCategoryDetailsBtn').on('click', function() {
+                $('#addRoomUnderCategoryModel').modal('show');
+            });
+
+            $('#categoryMealPlansBtn').on('click', function() {
+                $('#categoryMealPlansModel').modal('show');
+            });
+
+            $('#categoryAmenitiesBtn').on('click', function() {
+                $('#categoryAmenitiesModel').modal('show');
+            });
+
+            $('#categoryTermsBtn').on('click', function() {
+                $('#categoryTermsModel').modal('show');
+            });
+
+        } else {
+
+            $('#categoryDetailsBtn').on('click', function() {
+                $('#categoryDetailsModel').modal('show');
+            });
+
+            $('#categoryInclusionBtn').on('click', function() {
+                $('#categoryInclusionModel').modal('hide');
+            });
+
+            $('#categoryOccupancyDetailsBtn').on('click', function() {
+                $('#categoryOccupancyDetailsModel').modal('hide');
+            });
+
+            $('#roomUnderCategoryDetailsBtn').on('click', function() {
+                $('#addRoomUnderCategoryModel').modal('hide');
+            });
+
+            $('#categoryMealPlansBtn').on('click', function() {
+                $('#categoryMealPlansModel').modal('hide');
+            });
+
+            $('#categoryAmenitiesBtn').on('click', function() {
+                $('#categoryAmenitiesModel').modal('hide');
+            });
+
+            $('#categoryTermsBtn').on('click', function() {
+                $('#categoryTermsModel').modal('hide');
+            })
+        }
+
+    });
+
+    $('#saveMealPlan').on('click', function(e) {
+        var id = [];
+        $.each($("input[name='meal_plan']:checked"), function() {
+            id.push($(this).val());
+        });
+
+        if ($("#saveMealPlanDetails").valid()) {
+            $('#meal_meal_id').val(id);
+            $("#saveMealPlanDetails").submit();
+            $("#saveMealPlan").attr("disabled", true);
+        } else {
+            $("#saveMealPlan").attr("disabled", false);
+        }
+    });
+
+    $('#saveAmenities').on('click', function(e) {
+        var id = [];
+        $.each($("input[name='amenities_id']:checked"), function() {
+            id.push($(this).val());
+        });
+
+        if ($("#addAmenities").valid()) {
+
+            $('#amenities_final_id').val(id);
+            $("#addAmenities").submit();
+            $("#saveAmenities").attr("disabled", true);
+
+        } else {
+            $("#saveAmenities").attr("disabled", false);
+        }
+    });
+
+    function deleteTermFunction(id) {
+        $('#deleteTermId').val(id);
+        $('#deleteTermModal').modal('show');
+    }
+
+    function editTermFunction(id) {
+        $('#editTerm_id').val(id);
+        $.ajax({
+            type: "GET",
+            url: "{% url 'getTermDetailsByID' %}",
+            data: {
+                "term_id": id
+            },
+            success: function(response) {
+                var retData = JSON.stringify(response);
+                var incObj = JSON.parse(retData);
+
+                // $('#edit_term_details').html(incObj.details['0'].terms_conditions_details);
+                tinyMCE.activeEditor.setContent(incObj.details['0'].terms_conditions_details);
+                $('#editTermModal').modal('show');
+            },
+            error: function(response) {
+                console.log(response);
+            }
+        });
+
+    }
+
+    $('.closeModel').on('click', function() {
+        $('#categoryDetailsModel').modal('hide');
+        $('#categoryInclusionModel').modal('hide');
+        $('#categoryOccupancyDetailsModel').modal('hide');
+        $('#addRoomUnderCategoryModel').modal('hide');
+        $('#categoryMealPlansModel').modal('hide');
+        $('#categoryAmenitiesModel').modal('hide');
+        $('#categoryTermsModel').modal('hide');
+        $('#deleteTermModal').modal('hide');
+        $('#editTermModal').modal('hide');
+    });
+</script>
+
+{% endblock extra_scripts %}

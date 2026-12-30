@@ -1,0 +1,52 @@
+{% extends "dashboard/dashboard-base.html" %} {% block content %} {% if request.session.AuthToken %}{% load static %}
+<main class="content">
+    <div class="container-fluid p-0">
+        <div class="row mb-2">
+            <div class="col-md-12 text-start">
+                <h1 class="h3">Property Amenities</h1>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 mt-1">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-category mb-3">
+                        {% if msg %}
+                        <span class="text-danger">{{ msg | safe }}</span> {% else %} Select Property Amenities {% endif %}
+                    </h6>
+                    <form action="#" method="POST">
+                        {% csrf_token %}
+
+                        <div class="row">
+                            <!-- <div class="mb-3 col-md-6">
+                                <label class="form-label" for="hotel_id">Property:</label>
+                                <select name="hotel_id" id="hotel_id" class="form-control hotel_id" required="">
+                                    <option value="">Select Your Hotel Property</option>
+                                </select>
+                            </div> -->
+                            <div class="mb-3 col-md-12">
+                                <label class="form-label" for="hotel_id">Property:</label>
+                                <select name="hotel_id" id="hotel_id" class="form-control" required="">
+                                    <option value="">Select Your Property</option>
+                                    {% for dropdown in propertyData %}
+                                    <option value="{{ dropdown.hotel_id}}">{{ dropdown.hotel_name}}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-12">
+                                <input class="btn btn-primary" type="submit" value="Save Property Amenities">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% else %}
+<h2>Invalid Token Please <a href="/login/">login</a></h2>
+<h3>To Access your Account</h3> {% endif %} {% endblock content %}

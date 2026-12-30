@@ -1,0 +1,85 @@
+{% load static %}
+<!-- {#{% if request.session.AuthToken %}#} -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{% static 'assets/images/favicon.ico' %}" rel="icon">
+    <title>IMA HOTEL | Property Management System</title>
+    <link href="{% static 'dashboard/css/model.css'%}" rel="stylesheet">
+    <link href="{% static 'dashboard/css/light.css' %}" rel="stylesheet">
+    <link href="{% static 'dashboard/css/app.css' %}" rel="stylesheet">
+    <link href="{% static 'dashboard/css/jquery-ui.css' %}" rel="stylesheet">
+    <link href="{% static 'dashboard/css/select2.min.css' %}" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        .thumb {
+            width: 150px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- header starts -->
+    {% include "dashboard/include/header.html" %}
+    <!-- header ends -->
+    <div class="wrapper">
+
+        <!-- sidebar Start -->
+        {% include "dashboard/include/sidebar.html" %}
+        <!-- sidebar ends -->
+        <div class="main">
+            {% block content %} {% endblock content %} {% block extra_body %} {% endblock %}
+
+            <!-- footer Start -->
+            {% include "dashboard/include/footer.html" %}
+            <!-- footer end -->
+
+            <!-- js scripts Start -->
+            <script src="{% static 'dashboard/js/app.js' %}"></script>
+            <script src="{% static 'assets/js/jquery-3.6.0.min.js' %}"></script>
+            <script src="{% static 'dashboard/js/jquery.validate.min.js' %}"></script>
+            <script src="{% static 'dashboard/js/select2.full.min.js' %}"></script>
+            <script src="{% static 'dashboard/js/form-select2.min.js' %}"></script>
+            <script src="{% static 'tinymce/tinymce.min.js' %}"></script>
+            <!-- js scripts ends -->
+            <script>
+                $(".alert").fadeTo(20000, 1000).slideUp(1000, function() {
+                    $(".alert").slideUp(1000);
+                })
+
+                tinymce.init({
+                    selector: '.editor',
+                    height: 300,
+                    menubar: false,
+                    plugins: [
+                        'advlist autolink lists link image charmap print preview anchor',
+                        'searchreplace visualblocks code fullscreen',
+                        'insertdatetime media table paste code help wordcount'
+                    ],
+                    toolbar: [
+                        'formatselect | fontselect | fontsizeselect | blockquote | bold italic underline strikethrough superscript subscript | forecolor',
+                        'backcolor | alignleft aligncenter alignright alignjustify | bullist numlist | outdent indent | lineheight removeformat | help | code'
+                    ],
+                    skin: 'oxide',
+                    theme: 'silver',
+                    icon: 'default',
+                    content_css: 'default',
+                    content_style: 'body {font-size:14px }',
+                    resize: false,
+                    branding: false
+                });
+            </script>
+            {% block extra_scripts %}{% endblock extra_scripts %}
+
+        </div>
+    </div>
+</body>
+
+</html>
+<!-- {#{% else %}#}
+<h2>Invalid Token Please <a href="/login/">login</a></h2>
+<h3>To Access your Account</h3> {#{% endif %}#} -->

@@ -1,0 +1,299 @@
+{% extends "dashboard/dashboard-base.html" %} {% block content %} {% load static %}
+<main class="content">
+    <div class="container-fluid p-0">
+
+        {% if messages %}
+        <div class="row mt-3">
+            <div class="col-md-12">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible" role="alert">
+                    <h5 class="text-{{ message.tags }} p-3 mb-0">{{ message }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="row mb-2">
+            <div class="col-12 col-md-10 text-start">
+                <h2>Meal Plan Settings</h2>
+            </div>
+
+            <div class="col-12 col-md-2 text-end">
+                <a id="addMealplanBtn" class="btn btn-success" type="button" data-toggle="modal"
+                   data-target="#addMealplanSettingModel">
+                    <strong>Add Meal Plan Details</strong>
+                </a>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 mt-1">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered border-dark mb-0">
+                                <thead>
+                                <tr>
+                                    <th rowspan="3">Display Order</th>
+                                    <th rowspan="3">Constant Name</th>
+                                    <th rowspan="3">Display Name</th>
+                                    <th rowspan="3">Short Display Name</th>
+                                    <th colspan="3" class="text-center">Action</th>
+                                </tr>
+                                <tr>
+                                    <th style="width: 5%;">Edit</th>
+                                    <th style="width: 5%;">Delete</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {% if get_meal_plan %}{% for data0 in get_meal_plan %}
+                                <tr>
+                                    <td class="fw-bold">{{data0.id}}</td>
+                                    <td class="fw-bold">{{data0.constant_name}}</td>
+                                    <td class="fw-bold">{{data0.display_name}}</td>
+                                    <td class="fw-bold">{{data0.short_display_name}}</td>
+
+                                    <td>
+                                        <a class="btn btn-primary editMealPlanDetails"
+                                           onclick="editMealPlanFunction('{{data0.id}}','{{data0.hotel}}')"
+                                           style="padding: .25rem .5rem;">
+                                            <i class="align-middle" data-feather="edit"></i>
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <a class="btn btn-danger deleteMealPlanDetails"
+                                           onclick="deleteMealPlanSettingFunction('{{data0.id}}','{{data0.hotel}}')"
+                                           style="padding: .25rem .5rem;">
+                                            <i class="align-middle" data-feather="trash-2"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}{% else %}
+                                <tr>
+                                    <td colspan="8">No Data Found</td>
+                                </tr>
+                                {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- add Meal plan Meal details -->
+        <div id="addMealplanSettingModel" class="modal fade" tabindex="-1" aria-labelledby="addMealplanSettingLabel"
+             aria-hidden="true">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">
+                            <strong>Add Meal Plan Setting</strong>
+                        </h4>
+                        <a class="text-dark closeModel">
+                            <h2 class="mb-0"><strong>&times;</strong></h2>
+                        </a>
+                    </div>
+                    <div class="modal-body">
+                        <form action="{% url 'addMealPlanSetting' %}" method="POST">
+                            {% csrf_token %}
+
+<!--                            <div class="row mb-3">-->
+<!--                                <div class="col-md-12">-->
+<!--                                    <label class="form-label" for="display_order">Display Order :</label>-->
+<!--                                    <input type="text" class="form-control" name="display_order" id="display_order"-->
+<!--                                           placeholder="Enter display order" required="">-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="constant_name">Constant Name :</label>
+                                    <input type="text" class="form-control" name="constant_name" id="constant_name"
+                                           placeholder="Enter constant name" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="display_name">Display Name :</label>
+                                    <input type="text" class="form-control" name="display_name" id="display_name"
+                                           placeholder="Enter display name" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="short_display_name">Short Display Name :</label>
+                                    <input type="text" class="form-control" name="short_display_name" id="short_display_name"
+                                           placeholder="Enter short display name" required="">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <input type="hidden" name="hotel_id" id="hotel_id" value="{{ hotel_id }}"/>
+                                    <input class="btn btn-success w-100" type="submit" value="Submit Meal Plan Setting">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Update Meal plan Meal details -->
+        <div id="updateMealPlanSettingModel" class="modal fade" tabindex="-1" aria-labelledby="updateMealPlanSettingModelLabel"
+             aria-hidden="true">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">
+                            <strong>Update Meal Plan Setting</strong>
+                        </h4>
+                        <a class="text-dark closeModel">
+                            <h2 class="mb-0"><strong>&times;</strong></h2>
+                        </a>
+                    </div>
+                    <div class="modal-body">
+                        <form action="{% url 'updateMealPlanSetting' %}" method="POST">
+                            {% csrf_token %}
+
+<!--                            <div class="row mb-3">-->
+<!--                                <div class="col-md-12">-->
+<!--                                    <label class="form-label" for="update_display_order">Display Order :</label>-->
+<!--                                    <input type="text" class="form-control" name="update_display_order" id="update_display_order"-->
+<!--                                           placeholder="Enter display order" required="">-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_constant_name">Constant Name :</label>
+                                    <input type="text" class="form-control" name="update_constant_name" id="update_constant_name"
+                                           placeholder="Enter constant name" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_display_name">Display Name :</label>
+                                    <input type="text" class="form-control" name="update_display_name" id="update_display_name"
+                                           placeholder="Enter display name" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_short_display_name">Short Display Name :</label>
+                                    <input type="text" class="form-control" name="update_short_display_name" id="update_short_display_name"
+                                           placeholder="Enter short display name" required="">
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    {% for data0 in get_meal_plan %}
+                                    <input type="hidden" name="update_hotel_id" id="update_hotel_id" value="{{ data0.hotel }}">
+                                    <input type="hidden" name="update_meal_plan_id" id="update_meal_plan_id" value="{{ data0.id }}">
+                                    {% endfor %}
+                                    <input class="btn btn-success w-100" type="submit" value="Update Meal Plan Setting">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="deleteMealPalnModal" class="modal fade show" aria-modal="true">
+            <div class="modal-dialog modal-confirm">
+                <div class="modal-content">
+                    <div class="modal-header flex-column">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round" class="feather feather-x material-icons"
+                                 style="height:46px; width: 46px; margin-top: 12px; color: #f15e5e;">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h4 class="modal-title w-100">Are you sure?</h4>
+                    </div>
+                    <div class="modal-body">
+                        <p>Do you really want to delete these records? This process cannot be revert back.</p>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <form action="{% url 'deleteMealPlanById' %}" method="POST">
+                            {% csrf_token %}
+<!--                            <input type="hidden" name="csrfmiddlewaretoken" value="DB659vY5rq0S0pRnZSs8KiCeTzgIPnYLZDjOla229tVpzDUyNfssJ5tTH8UadPxZ">-->
+                            {% for data0 in get_meal_plan %}
+                            <input type="hidden" name="del_hotel_id" id="del_hotel_id" value="{{ data0.hotel }}">
+                            <input type="hidden" name="del_meal_plan_id" id="del_meal_plan_id" value="{{ data0.id }}">
+                            {% endfor %}
+                            <button type="button" class="btn btn-secondary closeModel">Cancel</button>
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</main>
+{% endblock content %} {% block extra_scripts %}
+<script>
+    $('#addMealplanBtn').on('click', function() {
+        $('#addMealplanSettingModel').modal('show');
+    });
+
+    $('.closeModel').on('click', function() {
+        $('#addMealplanSettingModel').modal('hide');
+        $('#addMealplanSettingModel').modal('hide');
+        $('#updateMealPlanSettingModel').modal('hide');
+        $('#deleteMealPalnModal').modal('hide');
+    });
+
+    function editMealPlanFunction(meal_plan_ID, hotels_ID) {
+        $.ajax({
+            type: "POST",
+            url: "{% url 'getSingleMealPlanByMealPlanID' %}",
+            headers: {
+                'X-CSRFToken': '{{csrf_token}}'
+            },
+            data: {
+                'meal_plan_id': meal_plan_ID,
+                'hotels_id': hotels_ID
+            },
+            success: function(response) {
+                //console.log(response.details[0]);
+                //$('#update_display_order').val(response.details[0].id);
+                $('#update_constant_name').val(response.details[0].constant_name);
+                $('#update_display_name').val(response.details[0].display_name);
+                $('#update_short_display_name').val(response.details[0].short_display_name);
+
+                $('#update_hotel_id').val(hotels_ID);
+                $('#update_meal_plan_id').val(meal_plan_ID);
+                $('#updateMealPlanSettingModel').modal('show');
+            },
+            error: function () {
+                console.log("error");
+            }
+        });
+
+    }
+
+    function deleteMealPlanSettingFunction(meal_plan_ID, hotels_ID) {
+        $('#del_meal_plan_id').val(meal_plan_ID);
+        $('#deleteMealPalnModal').modal('show');
+    }
+
+</script>
+
+{% endblock extra_scripts %}

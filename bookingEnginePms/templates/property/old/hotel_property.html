@@ -1,0 +1,118 @@
+{% extends "dashboard/dashboard-base.html" %} {% block content %} {% if request.session.AuthToken %}{% load static %}
+<main class="content">
+    <div class="container-fluid p-0">
+        <div class="row mb-2">
+            <div class="col-md-12 text-start">
+                <h1 class="h3">Property Details</h1>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 mt-1">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-category mb-3">
+                        {% if msg %}
+                        <span class="text-danger">{{ msg | safe }}</span> {% else %} Set Your Property Details {% endif %}
+                    </h6>
+                    <form action="/create_hotel_profile/" method="POST">
+                        {% csrf_token %}
+
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="hotel_chain_id">Hotel Chain:</label>
+                                <select name="hotel_chain_id" id="hotel_chain_id" class="form-control chainID" required="">
+                                    <option value="">Select Hotel Chain</option>
+                                    {% for hotelChain in dropDown %}
+                                        <option value="{{hotelChain.chain_id}}">{{hotelChain.chain_name}}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="hotel_id">Property:</label>
+                                <select name="hotel_id" id="hotel_id" class="form-control hotel_id" required="">
+                                    <option value="">Select Your Hotel Property</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="property_legal_name">Property Legal Name:</label>
+                                <input type="text" class="form-control" id="property_legal_name" name="property_legal_name" placeholder="Enter Property Legal Name" required="" value="">
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="property_segment">Property Segment:</label>
+                                <input type="text" class="form-control" id="property_segment" name="property_segment" placeholder="Enter Property Segment" required="" value="">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="location_map_url">Property Location Map Url:</label>
+                                <input type="text" class="form-control" id="location_map_url" name="location_map_url" placeholder="Enter Property Location Map Url" required="" value="">
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="location_code">Property Location Code:</label>
+                                <input type="text" class="form-control" id="location_code" name="location_code" placeholder="Enter Property Location Code" required="" value="">
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="latitude"> Property Latitude:</label>
+                                <input type="text" class="form-control" id="latitude" name="latitude" placeholder="Enter Property Latitude" required="" value="">
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="longitude">Property Longitude:</label>
+                                <input type="text" class="form-control" id="longitude" name="longitude" placeholder="Enter Property Longitude" required="" value="">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-12">
+                                <input type="hidden" name="user_id" id="user_id" value="">
+                                <input type="hidden" name="AuthToken" id="AuthToken" value="{{request.session.AuthToken}}">
+                                <input class="btn btn-primary" type="submit" value="Save Property Details">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% else %}
+<h2>Invalid Token Please <a href="/login/">login</a></h2>
+<h3>To Access your Account</h3> {% endif %} {% endblock content %} {% block extra_scripts %}
+<script>
+    $('.chainID').on('change', function(e) {
+
+        var chainID = $('.chainID').val();
+        var AuthToken = $('#AuthToken').val();
+        $.ajax({
+            method: "GET",
+            url: "{% url 'HotelsByChainId' %}",
+            data: {
+                "chainID": chainID,
+            },
+            success: function(data) {
+                var hotelData = JSON.stringify(data.hoteData);
+                var jsonObject = JSON.parse(hotelData);
+                var opData = "";
+                opData = '<option value=""> Select Your Hotel Property</option>';
+                for (var i = 0; i < jsonObject.length; i++) {
+                    opData += '<option value="' + jsonObject[i].hotel_id + '">' + jsonObject[i].hotel_name + '</option>';
+                }
+                $('.hotel_id').html(opData);
+            },
+            error: function(XMLHttpRequest, textStatus, errorThrown) {
+                console.log(XMLHttpRequest);
+                console.log(textStatus);
+                console.log(errorThrown);
+            }
+        })
+    });
+</script>
+{% endblock extra_scripts %}

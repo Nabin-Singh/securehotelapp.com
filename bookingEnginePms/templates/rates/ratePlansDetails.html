@@ -1,0 +1,122 @@
+{% extends "dashboard/dashboard-base.html" %} {% block content %} {% load static %}
+<main class="content">
+    <div class="container-fluid p-0">
+        <div class="row mb-2">
+            <div class="col-md-6 text-start">
+                <h1 class="h3">Rate Plan</h1>
+            </div>
+
+            <div class="col-md-6 text-end">
+                <a id="addNewRatePlanBtn" class="btn btn-success" type="button" data-toggle="modal" data-target="#addNewRatePlanModel">
+                    <strong>New Rate Plan</strong>
+                </a>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 mt-1">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered border-primary mb-0">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 5%;">S.No</th>
+                                        <th style="width: 90%;">Name</th>
+                                        <th style="width: 5%;" colspan="2">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% if ratePlan %} {% for planDetails in ratePlan %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>{{ planDetails.rate_plan_name }}</td>
+                                        <td>
+                                            <a class="btn btn-primary editService" id="ima-btn" href="../rate-plans/{{hotelId}}/{{planDetails.id}}">
+                                                <i class="align-middle" data-feather="edit"></i>
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <a class="btn btn-danger deleteService" id="ima-btn" href="">
+                                                <i class="align-middle" data-feather="trash-2"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %} {% else %}
+                                    <tr>
+                                        <td colspan="4">No Data Found.</td>
+                                    </tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add New Rate Plan model -->
+        <div id="addNewRatePlanModel" class="modal fade" tabindex="-1" aria-labelledby="addNewRatePlanModelLabel" aria-hidden="true">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">
+                            <strong>Add New Rate Plan</strong>
+                        </h4>
+                        <a class="text-dark closeModel">
+                            <h2 class="mb-0"><strong>&times;</strong></h2>
+                        </a>
+                    </div>
+                    <div class="modal-body">
+                        <form action="{% url 'saveRatesPlansDetails' %}" method="POST">
+                            {% csrf_token %}
+
+                            <div class="row">
+                                <div class="mb-3 col-md-12">
+                                    <h5 class="text-capitalize">Please enter new rate plan details here</h5>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="mb-3 col-md-12">
+                                    <label class="form-label" for="rate_plan_name">Name:</label>
+                                    <input type="text" class="form-control" name="rate_plan_name" id="rate_plan_name" placeholder="Enter Rate Plan Name">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="mb-3 col-md-12">
+                                    <label class="form-label" for="rate_plan_status">Status:</label>
+                                    <select class="form-control" id="rate_plan_status" name="rate_plan_status">
+                                        <option selected>select Rate Plan status</option>
+                                        <option value="True">True</option>
+                                        <option value="False">False</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-md-12">
+                                    <input type="hidden" name="hotel_id" id="hotel_id" value="{{ hotelId }}">
+                                    <input class="btn btn-success w-100" type="submit" value="Add Rate Plan Details">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock content %} {% block extra_scripts %}
+<script>
+    $('#addNewRatePlanBtn').on('click', function() {
+        $('#addNewRatePlanModel').modal('show');
+    });
+
+    $('.closeModel').on('click', function() {
+        $('#addNewRatePlanModel').modal('hide');
+    });
+</script>
+
+{% endblock extra_scripts %}

@@ -1,0 +1,506 @@
+{% extends "dashboard/dashboard-base.html" %} {% block content %} {% load static %}
+<main class="content">
+    <div class="container-fluid p-0">
+
+        {% if messages %}
+        <div class="row mt-3">
+            <div class="col-md-12">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible" role="alert">
+                    <h5 class="text-{{ message.tags }} p-3 mb-0">{{ message }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="row mb-2">
+            <div class="col-12 col-md-10 text-start">
+                <ul class="list-group list-group-horizontal headUL">
+                    <li class="list-group-item" style="width: 25px;">
+                        <div style="background-color: #000; width:100%; height: 16px; margin-top: 5px;"></div>
+                    </li>
+                    <li class="list-group-item">
+                        <h1 class="h3">{% for ratePlanDetails in ratePlan %}{{ ratePlanDetails.rate_plan_name }} {% endfor %}</h1>
+                    </li>
+                    <li class="list-group-item">
+                        <a class="editRatePlanBtn" id="editRatePlanBtn" type="button" data-toggle="modal" data-target="#editRatePlanModel">
+                            <i class="align-middle" data-feather="edit"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-md-2 text-end">
+                <!-- <a id="backBtn" type="button" class="text-dark fw-bold" onclick="history.back()">
+                    <i class="align-middle fw-bold me-1" data-feather="arrow-left"></i>Back
+                </a> -->
+                <a id="addRateDetailsBtn" class="btn btn-success" type="button" data-toggle="modal" data-target="#addRateDetailsModel">
+                    <strong>Add Rate Details</strong>
+                </a>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 mt-1">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered border-dark mb-0">
+                                <thead>
+                                    <tr>
+                                        <th rowspan="2">Category</th>
+                                        <th rowspan="2">Weekday</th>
+                                        <th rowspan="2" style="width: 12%;">Meal Plan</th>
+                                        <th colspan="4" class="text-center">Occupancy Type(s)</th>
+                                        <th colspan="2" class="text-center">Action</th>
+                                    </tr>
+                                    <tr>
+                                        <th style="width: 12%;">Single</th>
+                                        <th style="width: 12%;">Double</th>
+                                        <th style="width: 12%;">Extra Person</th>
+                                        <th style="width: 12%;">Extra Child</th>
+                                        <th style="width: 5%;">Edit</th>
+                                        <th style="width: 5%;">Delete</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% if rateDetails %}{% for data0 in rateDetails %}
+                                    <tr>
+                                        <td class="fw-bold">{{data0.room_type_name}}</td>
+                                        <td class="fw-bold">{{data0.weekday}}</td>
+                                        <td class="fw-bold">{{data0.meal_plan_name}}</td>
+                                        <td>{{data0.single}}</td>
+                                        <td>{{data0.double}}</td>
+                                        <td>{{data0.extra_person}}</td>
+                                        <td>{{data0.extra_child}}</td>
+                                        <td>
+                                            <a class="btn btn-primary editRateDetails" onclick="editRateDetailFunction('{{data0.id}}','{{data0.hotel}}')" style="padding: .25rem .5rem;">
+                                                <i class="align-middle" data-feather="edit"></i>
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <a class="btn btn-danger deleteRateDetails" onclick="deleteRateDetailsFunction('{{data0.id}}','{{data0.hotel}}')" style="padding: .25rem .5rem;">
+                                                <i class="align-middle" data-feather="trash-2"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}{% else %}
+                                    <tr>
+                                        <td colspan="8">No Data Found</td>
+                                    </tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+        <!-- Edit Rate Plan model -->
+        <div id="editRatePlanModel" class="modal fade" tabindex="-1" aria-labelledby="editRatePlanModelLabel" aria-hidden="true">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">
+                            <strong>{% for ratePlanDetails in ratePlan %}{{ ratePlanDetails.rate_plan_name }} {% endfor %}</strong>
+                        </h4>
+                        <a class="text-dark closeModel">
+                            <h2 class="mb-0"><strong>&times;</strong></h2>
+                        </a>
+                    </div>
+                    <div class="modal-body">
+                        <form action="{% url 'updateRatesPlansDetails' %}" method="POST">
+                            {% csrf_token %}
+
+                            <div class="row">
+                                <div class="mb-3 col-md-12">
+                                    <h5 class="text-capitalize">Please enter rate plan details here</h5>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="mb-3 col-md-12">
+                                    <label class="form-label" for="rate_plan_name">Name:</label>
+                                    <input type="text" class="form-control" name="rate_plan_name" id="rate_plan_name" placeholder="Enter Rate Plan Name" value="{% for ratePlanDetails in ratePlan %}{{ ratePlanDetails.rate_plan_name }} {% endfor %}">
+                                </div>
+                            </div>
+                            <!-- <div class="row">
+                                <div class="mb-3 col-md-12">
+                                    <label class="form-label" for="rate_plan_color_code">Color:</label>
+                                    <input type="color" class="form-control form-control-color" id="rate_plan_color_code" name="rate_plan_color_code">
+                                </div>
+                            </div> -->
+
+                            <div class="row mb-2">
+                                <div class="col-md-12">
+<!--                                    <input type="hidden" name="hotel_id" id="hotel_id" value="{{ hotelId }}">-->
+<!--                                    <input type="hidden" name="rate_plan_id" id="rate_plan_id" value="{% for ratePlanDetails in ratePlan %}{{ ratePlanDetails.id }}{% endfor %}">-->
+                                    <input class="btn btn-success w-100" type="submit" value="Update Rate Plan Details">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- add rate plan rate details -->
+        <div id="addRateDetailsModel" class="modal fade" tabindex="-1" aria-labelledby="addRateDetailsModelLabel" aria-hidden="true">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">
+                            <strong>Add Rate Details</strong>
+                        </h4>
+                        <a class="text-dark closeModel">
+                            <h2 class="mb-0"><strong>&times;</strong></h2>
+                        </a>
+                    </div>
+                    <div class="modal-body">
+                        <form action="{% url 'addRateDetails' %}" method="POST">
+                            {% csrf_token %}
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="room_type_id">Category :</label>
+                                    <select class="form-control" name="room_type_id" id="room_type_id" required="">
+                                        <option value="">Select Category</option>
+                                        {% for data in categoryData %}
+                                        <option value="{{ data.id }}">{{ data.room_type_name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="weekday">Weekday :</label>
+                                    <select class="form-control" name="weekday" id="weekday" required="">
+                                        <option value="">Select Category</option>
+                                        <option value="Monday">Monday</option>
+                                        <option value="Tuesday">Tuesday</option>
+                                        <option value="Wednesday">Wednesday</option>
+                                        <option value="Thursday">Thursday</option>
+                                        <option value="Friday">Friday</option>
+                                        <option value="Saturday">Saturday</option>
+                                        <option value="Sunday">Sunday</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="mealplan_name">Meal Plan :</label>
+                                    <select class="form-control" name="mealplan_name" id="mealplan_name" required="">
+                                        <option value="">Select Meal Plan</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!--<div class="row">
+                                <div class="mb-3 col-md-12">
+                                    <label class="form-label" for="occupancy_type">Occupancy :</label>
+                                    <select class="form-control" name="occupancy_type" id="occupancy_type" required="">
+                                        <option value="">Select Occupancy Type</option>
+                                        <option value="">Single</option>
+                                        <option value="">Double</option>
+                                        <option value="">Extra Person</option>
+                                        <option value="">Extra Child</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="mb-3 col-md-12">
+                                    <label class="form-label" for="mon">Monday :</label>
+                                    <input type="text" class="form-control" name="mon" id="mon" placeholder="Enter Rate" required="">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="mb-3 col-md-12">
+                                    <label class="form-label" for="tue">Tuesday :</label>
+                                    <input type="text" class="form-control" name="tue" id="tue" placeholder="Enter Rate" required="">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="mb-3 col-md-12">
+                                    <label class="form-label" for="wed">Wednesday :</label>
+                                    <input type="text" class="form-control" name="wed" id="wed" placeholder="Enter Rate" required="">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="mb-3 col-md-12">
+                                    <label class="form-label" for="thu">Thursday :</label>
+                                    <input type="text" class="form-control" name="thu" id="thu" placeholder="Enter Rate" required="">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="mb-3 col-md-12">
+                                    <label class="form-label" for="fri">Friday :</label>
+                                    <input type="text" class="form-control" name="fri" id="fri" placeholder="Enter Rate" required="">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="mb-3 col-md-12">
+                                    <label class="form-label" for="sat">Saturday :</label>
+                                    <input type="text" class="form-control" name="sat" id="sat" placeholder="Enter Rate" required="">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="mb-3 col-md-12">
+                                    <label class="form-label" for="sun">Sunday :</label>
+                                    <input type="text" class="form-control" name="sun" id="sun" placeholder="Enter Rate" required="">
+                                </div>
+                            </div> -->
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="single_occupancy">Single Occupancy Price :</label>
+                                    <input type="text" class="form-control" name="single_occupancy" id="single_occupancy" placeholder="Enter Single Occupancy Price" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="double_occupancy">Double Occupancy Price :</label>
+                                    <input type="text" class="form-control" name="double_occupancy" id="double_occupancy" placeholder="Enter Double Occupancy Price" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="extra_person">Extra Person Price :</label>
+                                    <input type="text" class="form-control" name="extra_person" id="extra_person" placeholder="Enter Extra Person Price" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="extra_child">Extra Child Price :</label>
+                                    <input type="text" class="form-control" name="extra_child" id="extra_child" placeholder="Enter Extra Child Price" required="">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <input type="hidden" name="hotel_id" id="hotel_id" value="{{ hotelId }}">
+                                    <input type="hidden" name="room_type_name" id="room_type_name" value="">
+                                    <input type="hidden" name="rate_plan_id" id="rate_plan_id" value="{% for ratePlanDetails in ratePlan %}{{ ratePlanDetails.id }}{% endfor %}">
+                                    <input class="btn btn-success w-100" type="submit" value="Submit Rate Details">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Update rate plan rate details -->
+        <div id="updateRateDetailsModel" class="modal fade" tabindex="-1" aria-labelledby="updateRateDetailsModelLabel" aria-hidden="true">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">
+                            <strong>Update Rate Details</strong>
+                        </h4>
+                        <a class="text-dark closeModel">
+                            <h2 class="mb-0"><strong>&times;</strong></h2>
+                        </a>
+                    </div>
+                    <div class="modal-body">
+                        <form action="{% url 'updateRateDetails' %}" method="POST">
+                            {% csrf_token %}
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="room_type_id">Category :</label>
+                                    <input type="text" class="form-control" name="update_room_type_name" id="update_room_type_name" value="" readonly="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_weekday">Weekday :</label>
+                                    <input type="text" class="form-control" name="update_weekday" id="update_weekday" value="" readonly="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="mealplan_name">Meal Plan :</label>
+                                    <input type="text" class="form-control" name="update_mealplan_name" id="update_mealplan_name" value="" readonly="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_single_occupancy">Single Occupancy Price :</label>
+                                    <input type="text" class="form-control" name="update_single_occupancy" id="update_single_occupancy" placeholder="Enter Single Occupancy Price" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_double_occupancy">Double Occupancy Price :</label>
+                                    <input type="text" class="form-control" name="update_double_occupancy" id="update_double_occupancy" placeholder="Enter Double Occupancy Price" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_extra_person">Extra Person Price :</label>
+                                    <input type="text" class="form-control" name="update_extra_person" id="update_extra_person" placeholder="Enter Extra Person Price" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_extra_child">Extra Child Price :</label>
+                                    <input type="text" class="form-control" name="update_extra_child" id="update_extra_child" placeholder="Enter Extra Child Price" required="">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <input type="hidden" name="update_room_type_id" id="update_room_type_id" value="">
+                                    <input type="hidden" name="update_rateMapping_id" id="update_rateMapping_id" value="">
+                                    <input type="hidden" name="update_hotel_id" id="update_hotel_id" value="{{ hotelId }}">
+                                    <input type="hidden" name="update_rate_plan_id" id="update_rate_plan_id" value="{% for ratePlanDetails in ratePlan %}{{ ratePlanDetails.id }}{% endfor %}">
+                                    <input class="btn btn-success w-100" type="submit" value="Update Rate Details">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="deleteRatePalnModal" class="modal fade show" aria-modal="true">
+        <div class="modal-dialog modal-confirm">
+            <div class="modal-content">
+                <div class="modal-header flex-column">
+                    <div class="icon-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x material-icons" style="height:46px; width: 46px; margin-top: 12px; color: #f15e5e;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </div>
+                    <h4 class="modal-title w-100">Are you sure?</h4>
+                </div>
+                <div class="modal-body">
+                    <p>Do you really want to delete these records? This process cannot be revert back.</p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <form action="{% url 'deleteRateDetailsById' %}" method="POST">
+                        <input type="hidden" name="csrfmiddlewaretoken" value="DB659vY5rq0S0pRnZSs8KiCeTzgIPnYLZDjOla229tVpzDUyNfssJ5tTH8UadPxZ">
+                        <input type="hidden" name="del_rateMapping_id" id="del_rateMapping_id" value="">
+                        <input type="hidden" name="del_hotel_id" id="del_hotel_id" value="{{ hotelId }}">
+                        <input type="hidden" name="del_rate_plan_id" id="del_rate_plan_id" value="{% for ratePlanDetails in ratePlan %}{{ ratePlanDetails.id }}{% endfor %}">
+                        <button type="button" class="btn btn-secondary closeModel">Cancel</button>
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    </div>
+</main>
+{% endblock content %} {% block extra_scripts %}
+<script>
+    $('#room_type_id').on('change', function() {
+        var category_id = $('#room_type_id').val();
+        $.ajax({
+            type: "POST",
+            url: "{% url 'getCategoryDetailsByID' %}",
+            headers: {
+                'X-CSRFToken': '{{csrf_token}}'
+            },
+            data: {
+                'category_id': category_id
+            },
+            success: function(response) {
+                console.log(response);
+                var listData = '<option value="">Select Meal Plan</option>';
+                var mealDetails = response.categoryDetails[0].meal_plan;
+<!--                console.log(mealDetails);-->
+
+                for ($i = 0; $i < mealDetails.length; $i++) {
+                    listData += '<option value=' + mealDetails[$i].constant_name + '>' + mealDetails[$i].constant_name + '</option>';
+                }
+                $('#mealplan_name').html(listData);
+                $('#room_type_name').val(response.categoryDetails[0].room_type_name);
+            },
+            error: function() {
+                console.log("error");
+            }
+        });
+    });
+
+    $('#editRatePlanBtn').on('click', function() {
+        $('#editRatePlanModel').modal('show');
+    });
+
+    $('#addRateDetailsBtn').on('click', function() {
+        $('#addRateDetailsModel').modal('show');
+    });
+
+    $('.closeModel').on('click', function() {
+        $('#editRatePlanModel').modal('hide');
+        $('#addRateDetailsModel').modal('hide');
+        $('#addRateDetailsModel').modal('hide');
+        $('#updateRateDetailsModel').modal('hide');
+        $('#deleteRatePalnModal').modal('hide');
+    });
+
+    function editRateDetailFunction(ratemapping_ID, hotel_ID) {
+        $.ajax({
+            type: "POST",
+            url: "{% url 'getRateDetailsById' %}",
+            headers: {
+                'X-CSRFToken': '{{csrf_token}}'
+            },
+            data: {
+                'rate_mapping_id': ratemapping_ID,
+                'hotel_id': hotel_ID
+            },
+            success: function(response) {
+                // console.log(response.details[0]);
+                $('#update_single_occupancy').val(response.details[0].single);
+                $('#update_double_occupancy').val(response.details[0].double);
+                $('#update_extra_person').val(response.details[0].extra_person);
+                $('#update_extra_child').val(response.details[0].extra_child);
+                $('#update_room_type_id').val(response.details[0].room_type_id);
+                $('#update_mealplan_name').val(response.details[0].meal_plan_name);
+                $('#update_room_type_name').val(response.details[0].room_type_name);
+                $('#update_weekday').val(response.details[0].weekday);
+
+                $('#update_hotel_id').val(hotel_ID);
+                $('#update_rateMapping_id').val(ratemapping_ID);
+                $('#updateRateDetailsModel').modal('show');
+            },
+            error: function () {
+                console.log("error");
+            }
+        });
+
+    }
+
+    function deleteRateDetailsFunction(ratemapping_ID, hotel_ID) {
+        $('#del_rateMapping_id').val(ratemapping_ID);
+        $('#deleteRatePalnModal').modal('show');
+    }
+</script>
+
+{% endblock extra_scripts %}

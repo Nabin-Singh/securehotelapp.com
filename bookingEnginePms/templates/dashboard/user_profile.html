@@ -1,0 +1,91 @@
+{% extends "dashboard/dashboard-base.html" %} {% block content %} {% load static %}
+<main class="content">
+    <div class="container-fluid p-0">
+        <div class="row mb-2">
+            <div class="col-md-12 text-start">
+                <h1 class="h3">Profile Details</h1>
+            </div>
+        </div>
+    </div>
+
+    {% if messages %}
+    <div class="row mt-2">
+        <div class="col-12 col-md-12">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible" role="alert">
+                <h5 class="text-{{ message.tags }} p-3 mb-0">{{ message }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="row">
+        <div class="col-12 col-xl-8 col-lg-8 col-md-8 col-sm-12 mt-1">
+            <div class="card p-3">
+                <div class="card-body">
+                    <form action="{% url 'create_update_profile' %}" method="POST">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-12 col-xl-6 col-lg-6 col-md-6 col-sm-12 mb-3">
+                                <label class="form-label" for="first_name">First Name:</label>
+                                <input type="text" class="form-control" id="first_name" name="first_name" placeholder="Enter Your First Name" required="" value="{% for profileData in context %}{{profileData.first_name}}{% endfor %}">
+                            </div>
+                            <div class="col-12 col-xl-6 col-lg-6 col-md-6 col-sm-12 mb-3">
+                                <label class="form-label" for="last_name">Last Name:</label>
+                                <input type="text" class="form-control" id="last_name" name="last_name" placeholder="Enter Your Last Name" required="" value="{% for profileData in context %}{{profileData.last_name}}{% endfor %}">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12 col-xl-6 col-lg-6 col-md-6 col-sm-12 mb-3">
+                                <label class="form-label" for="phone_number">Contact Number:</label>
+                                <input type="text" class="form-control" id="phone_number" name="phone_number" placeholder="Enter Your Contact Number" required="" value="{% for profileData in context %}{{profileData.phone_number}}{% endfor %}" maxlength="10">
+                            </div>
+                            <div class="col-12 col-xl-6 col-lg-6 col-md-6 col-sm-12 mb-3">
+                                <label class="form-label" for="age">Age:</label>
+                                <input type="text" class="form-control" id="age" name="age" placeholder="Enter Your Age" required="" value="{% for profileData in context %}{{profileData.age}}{% endfor %}">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12 col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-3">
+                                <label class="form-label" for="gender">Gender:</label>
+                                <select class="form-control" name="gender" id="gender" required="">
+                                    <option value="">Select Your Gender</option>
+                                    <option value="M" {% for profileData in context %} {% if profileData.gender == 'M' %} selected {% endif %} {% endfor %}>Male</option>
+                                    <option value="F" {% for profileData in context %} {% if profileData.gender == 'F' %} selected {% endif %} {% endfor %}>Female</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12 col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                                <input type="hidden" name="user_id" id="user_id" value="{% for profileData in context %}{{profileData.id}}{% endfor %}">
+                                <input class="btn btn-primary w-100" type="submit" value="Save Profile Details">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-xl-4 col-lg-4 col-md-4 col-sm-12 mt-1">
+            <div class="card p-3">
+                <div class="card-body text-center">
+                    <img src="{% static 'dashboard/img/avatar-sign.png' %}" alt="Christina Mason" class="img-fluid rounded-circle mb-2" width="128" height="128">
+                    <h4 class="mb-0 mt-1"><strong>{% for profileData in context %}{{profileData.first_name|capfirst}} {{profileData.last_name|capfirst}}{% endfor %}</strong></h4>
+                </div>
+                <hr class="my-0">
+                <div class="card-body">
+                    <h5 class="h6"><strong>Number :-</strong> {% for profileData in context %}{{profileData.phone_number}}{% endfor %}</h5>
+                    <h5 class="h6"><strong>Age :-</strong> {% for profileData in context %}{{profileData.age}}{% endfor %}</h5>
+                    <h5 class="h6"><strong>Gender :-</strong> {% for profileData in context %}{% if profileData.gender == 'M' %}Male{% else %} Female{% endif %}{% endfor %}</h5>
+                </div>
+                <hr class="my-0">
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock content %}

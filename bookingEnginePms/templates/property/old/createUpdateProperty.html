@@ -1,0 +1,506 @@
+{% extends "dashboard/dashboard-base.html" %} {% block content %}{% load static %}
+<main class="content">
+    <div class="container-fluid p-0">
+        <div class="row mb-2">
+            <div class="col-md-12 text-start">
+                <h1 class="h3">Create New Property</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 col-xl-12 col-md-12 col-sm-12 p-3">
+            <div class="card px-3">
+                <div class="tab-content">
+                    <div class="tab-pane py-0 px-0 active" id="Property-Details-1" role="tabpanel">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="propertyDetails" style="width:75%;">
+                                    <div class="row" style="border-top: 1px solid black; border-bottom: 1px solid black;">
+                                        <div class="col-md-9 text-start mt-1 mb-1">
+                                            <h6 class="mt-1"><strong>Property Details</strong></h6>
+                                        </div>
+                                        <div class="col-md-3 text-end mt-1 mb-1">
+                                            <b>
+                                                <a id="propertyDetailsBtn" class="text-danger" type="button" data-toggle="modal" data-target="#propertyDetailsModel">
+                                                    <i class="align-middle" data-feather="edit"></i>
+                                                </a>
+                                            </b>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="border-bottom: 1px solid black;">
+                                        <div class="col-md-12">
+                                            <table class="table mt-1">
+                                                <tr>
+                                                    <th style="width: 20%;">Name :</th>
+                                                    <td colspan="3">
+                                                        <span id="propertyName"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th style="width: 20%;">Description :</th>
+                                                    <td colspan="3" style="text-align: justify;">
+                                                        <span id="propertyDescription"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th style="width: 20%;">Contact Number :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="propertyContact"></span>
+                                                    </td>
+                                                    <th style="width: 20%;">Email Address :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="propertyEmail"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th style="width: 20%;">Website Url :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="propertyWebsite"></span>
+                                                    </td>
+                                                    <th style="width: 20%;">Total Number Of Floor :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="propertyFloorCount"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th style="width: 20%;">Room Capacity :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="propertyRoomCapacity"></span>
+                                                    </td>
+                                                    <th style="width: 20%;">Star Rating :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="propertyStarRating"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th style="width: 20%;">Check-In Time :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="propertyCheckIn"></span>
+                                                    </td>
+                                                    <th style="width: 20%;">Check-Out Time :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="propertyCheckOut"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th style="width: 20%;">Time Zone :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="propertyTimezone"></span>
+                                                    </td>
+                                                    <th style="width: 20%;">Language :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="propertyLanguage"></span>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="propertyAddressDetails" style="width:75%;">
+                                    <div class="row" style="border-bottom: 1px solid black;">
+                                        <div class="col-md-12 text-start mt-1 mb-1">
+                                            <h6 class="mt-1"><strong>Property Address details</strong></h6>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="border-bottom: 1px solid black;">
+                                        <div class="col-md-12">
+                                            <table class="table mt-1">
+                                                <tr>
+                                                    <th style="width: 20%;">Address Line 1 :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="propertyAddressLine1"></span>
+                                                    </td>
+                                                    <th style="width: 20%;">Address Line 2 :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="propertyAddressLine2"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th style="width: 20%;">City :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="propertyCity"></span>
+                                                    </td>
+                                                    <th style="width: 20%;">State :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="propertyState"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th style="width: 20%;">Country :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="propertyCountry"></span>
+                                                    </td>
+                                                    <th style="width: 20%;">Zipcode:</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="propertyZipcode"></span>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="propertyProfileDetails" style="width:75%;">
+                                    <div class="row" style="border-bottom: 1px solid black;">
+                                        <div class="col-md-9 text-start mt-1 mb-1">
+                                            <h6 class="mt-1"><strong>Property Profile Details</strong></h6>
+                                        </div>
+                                        <div class="col-md-3 text-end mt-1 mb-1">
+                                            <b>
+                                                <a id="propertyProfileDetailsBtn" class="text-danger" type="button" data-toggle="modal" data-target="#propertyProfileDetailsModel">
+                                                    <i class="align-middle" data-feather="edit"></i>
+                                                </a>
+                                            </b>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="border-bottom: 1px solid black;">
+                                        <div class="col-md-12">
+                                            <table class="table mt-1">
+                                                <tr>
+                                                    <th style="width: 20%;">Property Legal Name :</th>
+                                                    <td colspan="3">
+                                                        <span id="propertyLegalName"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th style="width: 20%;">Property Segment :</th>
+                                                    <td colspan="3">
+                                                        <span id="propertySegment"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th style="width: 20%;">Location Map Url :</th>
+                                                    <td colspan="3" class="text-break" style="text-align: justify;">
+                                                        <span id="propertyLocationMapUrl"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th style="width: 20%;">Location Code :</th>
+                                                    <td colspan="3">
+                                                        <span id="propertyLocationCode"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th style="width: 20%;">Longitude :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="propertyLongitude"></span>
+                                                    </td>
+                                                    <th style="width: 20%;">Latitude :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="propertyLatitude"></span>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="hiddenElements">
+                                    <input type="hidden" name="hotel_chain_id" id="hotel_chain_id" value="{{ chainID }}">
+                                    <input type="hidden" name="hotel_id" id="hotel_id" value="{{ hotelID }}">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Property Details Modal -->
+    <div class="modal fade" id="propertyDetailsModel" tabindex="-1" aria-labelledby="propertyDetailsModelLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <strong>Property Details</strong>
+                    </h4>
+                    <a class="text-dark closeModel">
+                        <h2 class="mb-0"><strong>&times;</strong></h2>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form action="{% url 'savePropertyDetails' %}" method="POST">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="mb-3 col-md-12">
+                                <label class="form-label" for="hotel_name">Name:</label>
+                                <input type="text" class="form-control" id="hotel_name" name="hotel_name" placeholder="Enter Hotel Name" required="">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="hotel_contact_number">Contact Number:</label>
+                                <input type="text" class="form-control" id="hotel_contact_number" name="hotel_contact_number" placeholder="Enter Hotel Contact Number" required="" maxlength="10">
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="hotel_email_address">Email Address:</label>
+                                <input type="text" class="form-control" id="hotel_email_address" name="hotel_email_address" placeholder="Enter Hotel Email Address" required="">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="hotel_website">Website:</label>
+                                <input type="text" class="form-control" id="hotel_website" name="hotel_website" placeholder="Enter Hotel Website" required="">
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="hotel_floor_count">Number of Floors:</label>
+                                <input type="text" class="form-control" id="hotel_floor_count" name="hotel_floor_count" placeholder="Enter Number of Floors" required="">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-12">
+                                <label class="form-label" for="hotel_description">Description:</label>
+                                <textarea class="form-control" id="hotel_description" name="hotel_description" placeholder="Type Description...." required="" rows="6"></textarea>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="hotel_room_capacity">Room Capacity:</label>
+                                <input type="text" class="form-control" id="hotel_room_capacity" name="hotel_room_capacity" placeholder="Enter Room Capacity" required="">
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="timezone">Time Zone:</label>
+                                <input type="text" class="form-control" id="timezone" name="timezone" placeholder="Enter Time Zone" required="">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="check_in_time">Check In Time:</label>
+                                <input type="text" class="form-control" id="check_in_time" name="check_in_time" placeholder="Enter Check In Time" required="">
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="check_out_time">Check Out Time:</label>
+                                <input type="text" class="form-control" id="check_out_time" name="check_out_time" placeholder="Enter Check Out Time" required="">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="address_line1">Property Address Line 1:</label>
+                                <input type="text" class="form-control" id="address_line1" name="address_line1" placeholder="Enter Property Address Line 1" required="">
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="address_line2">Property Address Line 2:</label>
+                                <input type="text" class="form-control" id="address_line2" name="address_line2" placeholder="Enter Property Address Line 2" required="">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="city">City:</label>
+                                <input type="text" class="form-control" id="city" name="city" placeholder="Enter City" required="">
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="state">State:</label>
+                                <input type="text" class="form-control" id="state" name="state" placeholder="Enter State" required="">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="country">Country:</label>
+                                <input type="text" class="form-control" id="country" name="country" placeholder="Enter Country" required="">
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="zipcode">Pincode / Zipcode</label>
+                                <input type="text" class="form-control" id="zipcode" name="zipcode" placeholder="Enter Pincode / Zipcode" required="">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="language">Language:</label>
+                                <input type="text" class="form-control" id="language" name="language" placeholder="Enter language" required="">
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="star_ratings_star_rating">Star Ratings:</label>
+                                <input type="text" class="form-control" id="star_ratings_star_rating" name="star_ratings_star_rating" placeholder="Enter Star Ratings" required="">
+                            </div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-md-12">
+                                <input type="hidden" name="Property_hotel_chain_id" id="Property_hotel_chain_id" value="{{ chainID }}">
+                                <input type="hidden" name="Property_hotel_id" id="Property_hotel_id" value="{{ hotelID }}">
+                                <input class="btn btn-primary" type="submit" value="Save Property Details">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Property Profile Details Modal -->
+    <div class="modal fade" id="propertyProfileDetailsModel" tabindex="-1" aria-labelledby="propertyProfileDetailsModelLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <strong>Property Profile Details</strong>
+                    </h4>
+                    <a class="text-dark closeModel">
+                        <h2 class="mb-0"><strong>&times;</strong></h2>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form action="{% url 'savePropertyProfileDetails' %}" method="POST">
+                        {% csrf_token %}
+
+                        <div class="row">
+                            <div class="mb-3 col-md-12">
+                                <label class="form-label" for="property_legal_name">Property Legal Name:</label>
+                                <input type="text" class="form-control" id="property_legal_name" name="property_legal_name" placeholder="Enter Property Legal Name" required="">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-12">
+                                <label class="form-label" for="property_segment">Property Segment:</label>
+                                <input type="text" class="form-control" id="property_segment" name="property_segment" placeholder="Enter Property Segment" required="">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-12">
+                                <label class="form-label" for="location_map_url">Property Location Map Url:</label>
+                                <textarea class="form-control" id="location_map_url" name="location_map_url" placeholder="Enter Property Location Map Url" required="" rows="6"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-12">
+                                <label class="form-label" for="location_code">Property Location Code:</label>
+                                <input type="text" class="form-control" id="location_code" name="location_code" placeholder="Enter Property Location Code" required="">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-12">
+                                <label class="form-label" for="latitude"> Property Latitude:</label>
+                                <input type="text" class="form-control" id="latitude" name="latitude" placeholder="Enter Property Latitude" required="">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-12">
+                                <label class="form-label" for="longitude">Property Longitude:</label>
+                                <input type="text" class="form-control" id="longitude" name="longitude" placeholder="Enter Property Longitude" required="">
+                            </div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-md-12">
+                                <input type="hidden" name="PropertyProfile_hotel_chain_id" id="PropertyProfile_hotel_chain_id" value="{{ chainID }}">
+                                <input type="hidden" name="PropertyProfile_hotel_id" id="PropertyProfile_hotel_id" value="{{ hotelID }}">
+                                <input type="hidden" name="PropertyProfile_profile_id" id="PropertyProfile_profile_id" value="">
+                                <input class="btn btn-primary w-100" type="submit" value="Save Property Profile Details">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+{% endblock content %}{% block extra_scripts %}
+<script>
+    $(document).ready(function() {
+        var chain_id = $('#hotel_chain_id').val();
+        var hotel_id = $('#hotel_id').val();
+
+        if (hotel_id !== "" && hotel_id !== 0) {
+
+            $.ajax({
+                method: "GET",
+                url: "{% url 'getPropertyDetailsByHotelID' %}",
+                data: {
+                    "hotel_id": hotel_id,
+                    "chain_id": chain_id
+                },
+                success: function(data) {
+                    var details = JSON.stringify(data);
+                    var obj = JSON.parse(details);
+
+                    console.log(obj.details)
+
+                    // if (obj.details != '') {
+
+                    //     $('#propertyName').html(propertyJsonObject['PropertyDetails'][0]['hotel_name'])
+                    //     $('#propertyDescription').html(propertyJsonObject['PropertyDetails'][0]['hotel_description'])
+                    //     $('#propertyContact').html(propertyJsonObject['PropertyDetails'][0]['hotel_contact_number'])
+                    //     $('#propertyEmail').html(propertyJsonObject['PropertyDetails'][0]['hotel_email_address'])
+                    //     $('#propertyWebsite').html(propertyJsonObject['PropertyDetails'][0]['hotel_website'])
+                    //     $('#propertyFloorCount').html(propertyJsonObject['PropertyDetails'][0]['hotel_floor_count'])
+                    //     $('#propertyRoomCapacity').html(propertyJsonObject['PropertyDetails'][0]['hotel_room_capacity'])
+                    //     $('#propertyStarRating').html(propertyJsonObject['PropertyDetails'][0]['star_ratings_star_rating'])
+                    //     $('#propertyCheckIn').html(propertyJsonObject['PropertyDetails'][0]['check_in_time'])
+                    //     $('#propertyCheckOut').html(propertyJsonObject['PropertyDetails'][0]['check_out_time'])
+                    //     $('#propertyAddressLine1').html(propertyJsonObject['PropertyDetails'][0]['address_line1'])
+                    //     $('#propertyAddressLine2').html(propertyJsonObject['PropertyDetails'][0]['address_line2'])
+                    //     $('#propertyCity').html(propertyJsonObject['PropertyDetails'][0]['city'])
+                    //     $('#propertyState').html(propertyJsonObject['PropertyDetails'][0]['state'])
+                    //     $('#propertyCountry').html(propertyJsonObject['PropertyDetails'][0]['country'])
+                    //     $('#propertyZipcode').html(propertyJsonObject['PropertyDetails'][0]['zipcode'])
+                    //     $('#propertyTimezone').html(propertyJsonObject['PropertyDetails'][0]['timezone'])
+                    //     $('#propertyLanguage').html(propertyJsonObject['PropertyDetails'][0]['language'])
+
+                    //     $('#hotel_name').val(propertyJsonObject['PropertyDetails'][0]['hotel_name'])
+                    //     $('#hotel_description').val(propertyJsonObject['PropertyDetails'][0]['hotel_description'])
+                    //     $('#hotel_contact_number').val(propertyJsonObject['PropertyDetails'][0]['hotel_contact_number'])
+                    //     $('#hotel_email_address').val(propertyJsonObject['PropertyDetails'][0]['hotel_email_address'])
+                    //     $('#hotel_website').val(propertyJsonObject['PropertyDetails'][0]['hotel_website'])
+                    //     $('#hotel_floor_count').val(propertyJsonObject['PropertyDetails'][0]['hotel_floor_count'])
+                    //     $('#hotel_room_capacity').val(propertyJsonObject['PropertyDetails'][0]['hotel_room_capacity'])
+                    //     $('#star_ratings_star_rating').val(propertyJsonObject['PropertyDetails'][0]['star_ratings_star_rating'])
+                    //     $('#check_in_time').val(propertyJsonObject['PropertyDetails'][0]['check_in_time'])
+                    //     $('#check_out_time').val(propertyJsonObject['PropertyDetails'][0]['check_out_time'])
+                    //     $('#address_line1').val(propertyJsonObject['PropertyDetails'][0]['address_line1'])
+                    //     $('#address_line2').val(propertyJsonObject['PropertyDetails'][0]['address_line2'])
+                    //     $('#city').val(propertyJsonObject['PropertyDetails'][0]['city'])
+                    //     $('#state').val(propertyJsonObject['PropertyDetails'][0]['state'])
+                    //     $('#country').val(propertyJsonObject['PropertyDetails'][0]['country'])
+                    //     $('#zipcode').val(propertyJsonObject['PropertyDetails'][0]['zipcode'])
+                    //     $('#timezone').val(propertyJsonObject['PropertyDetails'][0]['timezone'])
+                    //     $('#language').val(propertyJsonObject['PropertyDetails'][0]['language'])
+                    // } else {
+                    //     //
+                    // }
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                    console.log(textStatus);
+                    console.log(errorThrown);
+                }
+            });
+
+        } else {
+            //
+        }
+
+    });
+
+
+    $('#propertyDetailsBtn').on('click', function() {
+        $('#propertyDetailsModel').modal('show');
+    });
+
+    $('#propertyProfileDetailsBtn').on('click', function() {
+        $('#propertyProfileDetailsModel').modal('show');
+    });
+
+    $('.closeModel').on('click', function() {
+        $('#propertyDetailsModel').modal('hide');
+        $('#propertyProfileDetailsModel').modal('hide');
+    });
+</script>
+{% endblock extra_scripts %}

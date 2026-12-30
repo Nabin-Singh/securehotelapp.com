@@ -1,0 +1,38 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en-US" class="no-js no-svg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="{% static 'assets/images/favicon.ico' %}" rel="icon">
+    <title>IMA HOTEL | Booking Engine</title>
+    {% include 'bookingEngine/include/css.html' %}
+</head>
+
+<body data-rsssl=1 class="page-template-default page page-id-910 wide ima_page wpb-js-composer js-comp-ver-6.6.0 vc_responsive">
+
+    <div class="wrapper">
+        <!-- top_menu start -->
+        {#{% include 'bookingEngine/include/top-nav.html' %}#} {% include 'bookingEngine/include/header.html' %}
+        <!-- top_menu end -->
+
+        <!-- header start -->
+        {#{% include 'bookingEngine/include/header.html' %}#}
+        <!-- header end -->
+
+        {% block content %} {% endblock content %}
+
+        <!-- footer start -->
+        {% include 'bookingEngine/include/footer.html' %}
+        <!-- footer end -->
+
+        <!-- js start -->
+        {% include 'bookingEngine/include/js.html' %}
+        <!-- js end -->
+
+    </div>
+</body>
+
+</html>

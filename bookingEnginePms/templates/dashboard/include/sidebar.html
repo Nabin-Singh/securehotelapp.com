@@ -1,0 +1,119 @@
+<nav id="sidebar" class="sidebar js-sidebar">
+    <div class="sidebar-content js-simplebar">
+        <ul class="sidebar-nav mt-2">
+
+            <li class="sidebar-item">
+                <a data-bs-target="#hotels" data-bs-toggle="collapse" class="sidebar-link collapsed" aria-expanded="false">
+                    <i class="align-middle" data-feather="map"></i><span class="align-middle">Property Chain</span>
+                </a>
+                <ul id="hotels" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'chainDetails' %}">Create/View</a>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="dropdown-divider bg-light"></li>
+
+            <li class="sidebar-item">
+                <a data-bs-target="#propertySettings" data-bs-toggle="collapse" class="sidebar-link collapsed" aria-expanded="false">
+                    <i class="align-middle" data-feather="activity"></i><span class="align-middle">Property Details</span>
+                </a>
+                <ul id="propertySettings" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'propertyChainDetails' %}">Create/View Property</a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'amenitiesSettingsPropertyChainDetails' %}">Amenities Settings</a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'propertyAmenities' %}">Property Amenities</a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'mealPlanSettingsPropertyChainDetails' %}">Meal Plan Settings</a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a class="sidebar-link" href="{% url 'accommodationPropertyChainDetails' %}">Accommodation Types</a>
+                    </li>
+                </ul>
+            </li>
+
+
+
+            <li class="dropdown-divider bg-light"></li>
+
+            <li class="sidebar-item">
+                <li class="sidebar-item">
+                    <a data-bs-target="#rateSetup" data-bs-toggle="collapse" class="sidebar-link collapsed" aria-expanded="false">
+                        <i class="align-middle" data-feather="dollar-sign"></i><span class="align-middle">Rate Setup</span>
+                    </a>
+                    <ul id="rateSetup" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="{% url 'ratesPropertyChainDetails' %}">Best Available Rates</a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="#">Rate Planner</a>
+                        </li>
+                    </ul>
+                </li>
+            </li>
+
+            <li class="dropdown-divider bg-light"></li>
+
+            <li class="sidebar-item">
+                <li class="sidebar-item">
+                    <a data-bs-target="#taxSetup" data-bs-toggle="collapse" class="sidebar-link collapsed" aria-expanded="false">
+                        <i class="align-middle" data-feather="bar-chart"></i><span class="align-middle">Tax Setup</span>
+                    </a>
+                    <ul id="taxSetup" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="{% url 'taxPropertyChainDetails' %}">Taxes</a>
+                        </li>
+                    </ul>
+                </li>
+            </li>
+
+
+            <li class="dropdown-divider bg-light"></li>
+
+            <li class="sidebar-item">
+                <li class="sidebar-item">
+                    <a data-bs-target="#bookingDetails" data-bs-toggle="collapse" class="sidebar-link collapsed" aria-expanded="false">
+                        <i class="align-middle" data-feather="smartphone"></i><span class="align-middle">Booking Details</span>
+                    </a>
+                    <ul id="bookingDetails" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="{% url 'bookingDetailsPropertyChainDetails' %}">Booking</a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="{% url 'guestDetailsPropertyChainDetails' %}">Guest</a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="{% url 'paymentDetailsPropertyChainDetails' %}">Payment</a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="{% url 'invoiceDetailsPropertyChainDetails' %}">Invoices</a>
+                        </li>
+                    </ul>
+                </li>
+            </li>
+
+            <li class="dropdown-divider bg-light"></li>
+
+            <li class="sidebar-item">
+                <li class="sidebar-item">
+                    <a data-bs-target="#emailConfig" data-bs-toggle="collapse" class="sidebar-link collapsed" aria-expanded="false">
+                        <i class="align-middle" data-feather="mail"></i><span class="align-middle">Email Configuration</span>
+                    </a>
+                    <ul id="emailConfig" class="sidebar-dropdown list-unstyled collapse" data-bs-parent="#sidebar">
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="#">Configuration Email</a>
+                        </li>
+                    </ul>
+                </li>
+            </li>
+
+            <li class="dropdown-divider bg-light"></li>
+        </ul>
+    </div>
+</nav>

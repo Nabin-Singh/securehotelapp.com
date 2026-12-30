@@ -1,0 +1,67 @@
+{% extends "bookingEngine/booking-base.html" %}{% block content %}{% load static %} {% block extra_csslink %}
+<link rel="stylesheet" href="{% static 'BookingEngine/css/form.css'%}"> {% endblock extra_csslink %}
+<main>
+    <section class="custom-bg" style="background: url({{hotelData.hotel_property_details.0.banner_image}}) no-repeat center center;">
+        <div class="v2-hom-search d-flex align-items-center" style="min-height:57vh;">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 col-lg-12 col-xl-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="ima-check-availability">
+                            <div class="search-fields-container">
+                                <div class="contact-form-action">
+                                    <form action="{% url 'AvailableRooms' %}" method="GET" class="contact__form v2-search-form">
+                                        {% csrf_token %}
+                                        <div class="row">
+                                            <div class="col-12 col-lg-5 col-xl-5 col-md-5 col-sm-12 col-xs-12 input-box">
+                                                <label class="label-text">Check-In</label>
+                                                <div class="form-group">
+                                                    <input type="text" id="from" name="checkin" readonly placeholder="Enter Check In Date">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12 col-lg-5 col-xl-5 col-md-5 col-sm-12 col-xs-12 input-box">
+                                                <label class="label-text">Check-Out</label>
+                                                <div class="form-group">
+                                                    <input type="text" id="to" name="checkout" readonly placeholder="Enter Check-Out Date">
+                                                    <input type="hidden" name="group_id" id="group_id">
+                                                    <input type="hidden" name="property_id" id="property_id">
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12 col-lg-2 col-xl-2 col-md-2 col-sm-12 col-xs-12 input-box">
+                                                <label class="label-text"><br/></label>
+                                                <div class="form-group">
+                                                    <button type="submit" class="btn btn-danger w-100" name="availability_check" id="availability_check">Check Availability</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock content %} {% block extra_scripts %}
+<script src="{% static 'BookingEngine/js/main.js' %}"></script>
+<script>
+    $('#datepicker').datepicker({
+        changeMonth: false,
+        numberOfMonths: 2,
+        dateFormat: 'yy-mm-dd',
+        buttonImage: '',
+        buttonImageOnly: true,
+        maxDate: '+2Y',
+    });
+
+    $(document).ready(function() {
+        var group_id = (new URL(location.href)).searchParams.get('group_id')
+        var property_id = (new URL(location.href)).searchParams.get('property_id')
+        $('#group_id').val(group_id);
+        $('#property_id').val(property_id);
+    });
+</script>
+{% endblock extra_scripts %}

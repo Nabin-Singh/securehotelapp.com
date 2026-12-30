@@ -1,0 +1,328 @@
+{% block content %} {% load static %}
+<link href="{% static 'dashboard/css/app.css' %}" rel="stylesheet" xmlns="http://www.w3.org/1999/html">
+<link href="{% static 'dashboard/css/jquery-ui.css' %}" rel="stylesheet">
+<link href="{% static 'dashboard/css/select2.min.css' %}" rel="stylesheet">
+<style>
+    .folio-sec {
+        border-bottom: 1px dashed #c6c6c6;
+        padding-bottom: 10px;
+        margin: 0 0 10px;
+    }
+.left-box {
+    background-color: #fff;
+    width: 100%;
+    float: left;
+    margin: 0;
+    padding: 0;
+    border-radius: 5px;
+    box-shadow: 0 5px 5px 0 #999;
+    }
+
+    .middle-box {
+    background-color: #fff;
+    width: 100%;
+    float: left;
+    margin: 0;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 5px 5px 0 #999;
+    }
+
+
+
+</style>
+
+<div class="container-fluid">
+
+    <div class="row">
+        <div class="col-3 col-md-3">
+            <div class="left-box sticky-top">
+                <h3 CLASS="text-center" style="background: #82d12b; padding: 10px;">#{{guest_id}}</h3>
+                <div class="row">
+                    <div class="col-4" style="text-align: left;">{{check_in_date}}</div>
+                    <div class="col-4">........{{list_booking_details.0.no_of_rooms}}........</div>
+                    <div class="col-4" style="text-align: right;">{{check_out_date}}</div>
+                </div>
+                <div class="row folio-sec">
+                    <div class="col-12 text-center">
+                        <span style="font-size: 11px;">-- {{list_room_categories|join:", "}} --</span>
+                    </div>
+                </div>
+                <div class="row folio-sec">
+                    <div class="col-6 text-center">
+                        <span>{{guest_first_name}} {{guest_last_name}}</span>
+                        <p>--</p>
+                    </div>
+                    <div class="col-6 text-center">
+                        <img src="{% static 'invoice/images/cfm.png' %}" alt="conformed">
+                    </div>
+                </div>
+                <div class="row folio-sec">
+                    <div class="col-6">
+                        <p style="text-align: left;">TOTAL BILL</p>
+                    </div>
+                    <div class="col-6">
+                        <p style="text-align: right;"><strong>{{list_booking_details.0.total}}</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-6">
+            <a href="https://securehotelapp.com/invoices_details/invoices/" type="button" class="btn btn-secondary" style="background: #b7aeae!important;">Go Back</a>
+<!--            <a href="http://127.0.0.1:9000/invoices_details/invoices/" type="button" class="btn btn-secondary" style="background: #b7aeae!important;">Go Back</a>-->
+            <div class="middle-box">
+                <form action="" method="POST">
+                    <div class="row">
+                        <div class="col-12 col-md-12 folio-sec">
+                            <table class="table table-bordered">
+                                <thead>
+                                <tr>
+                                    <td colspan="2" class="text-center" style="background: #f7f7f7;">Booking Details
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Booking source</td>
+                                    <td>Type</td>
+                                </tr>
+
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <td class="fw-bold">{{list_booking_details.0.booking_payment_type}}</td>
+                                    <td class="fw-bold">{{allInvoice.check_in_date}}</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-12 col-md-12 folio-sec">
+                            <table class="table table-bordered">
+                                <thead>
+                                <tr>
+                                    <td>Date</td>
+                                    <td>Pay At Hotel</td>
+                                </tr>
+
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <td class="fw-bold">{{check_in_date}} -- {{check_out_date}}</td>
+                                    <td class="fw-bold">No</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-12 col-md-12 folio-sec">
+                            <table class="table table-bordered">
+                                <thead>
+                                <tr>
+                                    <td colspan="1">Check-in Time</td>
+                                    <td colspan="1">Check-out Time</td>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <td class="fw-bold">{{list_booking_details.0.check_in_time}}</td>
+                                    <td class="fw-bold">{{list_booking_details.0.check_out_time}}</td>
+                                </tr>
+                                </tbody>
+
+                                <thead>
+                                <tr>
+                                    <td>Rooms</td>
+                                    <td>Meal Plan</td>
+                                    <td>Rate Plan</td>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <td class="fw-bold">{{list_booking_details.0.no_of_rooms}}</td>
+                                    <td class="fw-bold">{{list_booking_details.0.meal_plan}}</td>
+                                    <td class="fw-bold">Best Available Rates</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-12 col-md-12 folio-sec">
+                            <table class="table table-bordered">
+                                <thead>
+                                <tr>
+                                    <td colspan="5" class="text-center" style="background: #f7f7f7;">Requirements</td>
+
+                                </tr>
+                                </thead>
+
+                                {% for requirementDetails in requirement%}
+
+                                <tbody>
+                                <tr>
+                                    <td colspan="5">Rooms {{ forloop.counter }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Category</td>
+                                    <td>Adults</td>
+                                    <td>Children</td>
+                                    <td>Infant</td>
+                                    <td>Room No.</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">{{requirementDetails.room_categories}}</td>
+                                    <td class="fw-bold">{{requirementDetails.adults}}</td>
+                                    <td class="fw-bold">{{requirementDetails.children}}</td>
+                                    <td class="fw-bold">{{requirementDetails.infants}}</td>
+                                    <td class="fw-bold">{{requirementDetails.room_number}}</td>
+                                </tr>
+                                </tbody>
+                                {% endfor %}
+                            </table>
+
+                        </div>
+
+                        <div class="col-9 col-md-9" style="text-align: right;">
+                            <span>Room Total</span>
+                        </div>
+                        <div class="col-3 col-md-3" style="text-align: right;">
+                            <span>{{list_booking_details.0.room_total}}</span>
+                        </div>
+                        <div class="col-9 col-md-9" style="text-align: right;">
+                            <span>Discount</span>
+                        </div>
+                        <div class="col-3 col-md-3" style="text-align: right;">
+                            <span>(0.00)</span>
+                        </div>
+                        <div class="col-9 col-md-9" style="text-align: right;">
+                            <span>Taxes</span>
+                        </div>
+                        <div class="col-3 col-md-3" style="text-align: right;">
+                            <span>{{list_booking_details.0.tax}}</span>
+                        </div>
+                        <div class="folio-sec"></div>
+                        <div class="col-9 col-md-9" style="text-align: right;">
+                            <span>Total</span>
+                        </div>
+                        <div class="col-3 col-md-3" style="text-align: right;">
+                            <span>{{list_booking_details.0.total}}</span>
+                        </div>
+                        <div class="folio-sec"></div>
+
+                        <div class="col-12 col-md-12">
+                            <table class="table table-bordered">
+                                <thead>
+                                <tr>
+                                    <th colspan="5" class="text-center" style="background: #f7f7f7;">Billing Preferences
+                                    </th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <td>Room Bill</td>
+                                    <td>Extras</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">To Guest</td>
+                                    <td class="fw-bold">To Guest</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="col-12 col-md-12">
+                            <table class="table table-bordered">
+                                <thead>
+                                <tr>
+                                    <th colspan="5" class="text-center" style="background: #f7f7f7;">Guest Details</th>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="col-8 col-md-8" style="text-align: left;">
+                            <span>{{guest_first_name}} {{guest_last_name}}</span>
+                        </div>
+                        <div class="col-4 col-md-4" style="text-align: right;">
+                            <span>{{list_booking_details.0.list_room_number|join:", "}}</span>
+                        </div>
+                        <div class="col-12 col-md-12" style="text-align: left;">
+                            <span>{{guest_email_address}}  |  +91 {{guest_contact_number}}</span>
+                        </div>
+
+                        <div class="col-12 col-md-12">
+                            <table class="table table-bordered">
+                                <thead>
+                                <tr>
+                                    <td colspan="5" class="text-center" style="background: #f7f7f7;">Bill Summary</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-9 col-md-9" style="text-align: left;">
+                            <span>Room Rent</span>
+                        </div>
+                        <div class="col-3 col-md-3" style="text-align: right;">
+                            <span>{{list_booking_details.0.room_total}}</span>
+                        </div>
+                        <div class="col-9 col-md-9" style="text-align: left;">
+                            <span>Addons</span>
+                        </div>
+                        <div class="col-3 col-md-3" style="text-align: right;">
+                            <span>0.00</span>
+                        </div>
+                        <div class="col-9 col-md-9" style="text-align: left;">
+                            <span>Discount</span>
+                        </div>
+                        <div class="col-3 col-md-3" style="text-align: right;">
+                            <span>(0.00)</span>
+                        </div>
+                        <div class="folio-sec"></div>
+                        <div class="col-9 col-md-9" style="text-align: left;">
+                            <span>Sub Total</span>
+                        </div>
+                        <div class="col-3 col-md-3" style="text-align: right;">
+                            <span>{{list_booking_details.0.room_total}}</span>
+                        </div>
+                        <div class="folio-sec"></div>
+                        <div class="col-9 col-md-9" style="text-align: left;">
+                            <span>Taxes</span>
+                        </div>
+                        <div class="col-3 col-md-3" style="text-align: right;">
+                            <span>{{list_booking_details.0.tax}}</span>
+                        </div>
+                        <div class="col-9 col-md-9" style="text-align: left;">
+                            <span>Payments</span>
+                        </div>
+                        <div class="col-3 col-md-3" style="text-align: right;">
+                            <span>{{list_booking_details.0.total}}</span>
+                        </div>
+                        <div class="col-9 col-md-9" style="text-align: left;">
+                            <span>Net Payable by Guest</span>
+                        </div>
+                        <div class="col-3 col-md-3" style="text-align: right;">
+                            <span>0.00</span>
+                        </div>
+                        <div class="col-9 col-md-9" style="text-align: left;">
+                            <span>Net Payable at Hotel</span>
+                        </div>
+                        <div class="col-3 col-md-3" style="text-align: right;">
+                            <span>0.00</span>
+                        </div>
+                        <div class="folio-sec"></div>
+                    </div>
+                    <!--                <a type="button" class="btn btn-secondary" style="background: #914a30!important;" onclick="roomInvoiceFunction()">Print</a>-->
+                    <a href="{% url 'roomInvoice' %}?hotel_id={{hotel_id}}&guest_id={{guest_id}}" type="button"
+                       class="btn btn-secondary roomInvoiceBtn" style="background: #914a30!important;">Print</a>
+                    <a href="{% url 'invoice_pdf' %}?hotel_id={{hotel_id}}&guest_id={{guest_id}}" type="button"
+                       class="btn btn-secondary roomInvoiceBtn" style="background: #914a30!important;">Download PDF</a>
+                    <a href="{% url 'send_invoice_email' %}?hotel_id={{hotel_id}}&guest_id={{guest_id}}" type="button"
+                       class="btn btn-secondary roomInvoiceBtn" style="background: #914a30!important;">Send Both</a>
+                </form>
+            </div>
+        </div>
+        <div class="col-3 col-md-3">
+            <div class="left-box sticky-top">
+                <h3 CLASS="text-center" style="background: #000000; padding: 10px; color: #fff">Tasks</h3>
+
+            </div>
+        </div>
+    </div>
+</div>
+<!--</main>-->
+{% endblock content %} {% block extra_scripts %}
+
+{% endblock extra_scripts %}

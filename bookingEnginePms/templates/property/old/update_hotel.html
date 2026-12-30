@@ -1,0 +1,222 @@
+{% extends "dashboard/dashboard-base.html" %} {% block content %}{% if request.session.AuthToken %}
+<main class="content">
+    <div class="container-fluid p-0">
+        <div class="row mb-2">
+            <div class="col-md-12 text-start">
+                <h1 class="h3">Update Property Details</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 col-xl-12 col-md-12 col-sm-12">
+            <div class="card card-body">
+                <ul class="nav nav-pills" role="tablist">
+                    <li class="nav-item waves-effect waves-light">
+                        <a class="nav-link active" data-bs-toggle="tab" href="#Property-Details-1" role="tab" aria-selected="true">
+                            <span class="d-none d-sm-block">Property Details</span>
+                        </a>
+                    </li>
+                    <li class="nav-item waves-effect waves-light">
+                        <a class="nav-link" data-bs-toggle="tab" href="#Property-Profile-Details-1" role="tab" aria-selected="false">
+                            <span class="d-none d-sm-block">Property Profile Details</span>
+                        </a>
+                    </li>
+                    <li class="nav-item waves-effect waves-light">
+                        <a class="nav-link" data-bs-toggle="tab" href="#property-Amenities-1" role="tab" aria-selected="false">
+                            <span class="d-none d-sm-block">Property Amenities</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Tab panes -->
+                <div class="tab-content">
+                    <div class="tab-pane py-3 px-0 active" id="Property-Details-1" role="tabpanel">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6 class="card-category mb-0">
+                                    {% if msg %}
+                                    <span class="text-danger">{{ msg | safe }}</span> {% else %} Update Your Property Details {% endif %}
+                                </h6>
+                                <br />
+                                <form action="../updatePropertyDetails/" method="POST">
+                                    {% csrf_token %}
+                                    <div class="row">
+                                        <div class="mb-3 col-md-12">
+                                            <label class="form-label" for="hotel_name">Name:</label>
+                                            <input type="text" class="form-control" id="hotel_name" name="hotel_name" placeholder="Enter Hotel Name" required="" value="{% for hotelData in data %}{{hotelData.hotel_name}}{% endfor %}">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="mb-3 col-md-6">
+                                            <label class="form-label" for="hotel_contact_number">Contact Number:</label>
+                                            <input type="text" class="form-control" id="hotel_contact_number" name="hotel_contact_number" placeholder="Enter Hotel Contact Number" required="" maxlength="10" value="{% for hotelData in data %}{{hotelData.hotel_contact_number}}{% endfor %}">
+                                        </div>
+                                        <div class="mb-3 col-md-6">
+                                            <label class="form-label" for="hotel_email_address">Email Address:</label>
+                                            <input type="text" class="form-control" id="hotel_email_address" name="hotel_email_address" placeholder="Enter Hotel Email Address" required="" value="{% for hotelData in data %}{{hotelData.hotel_email_address}}{% endfor %}">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="mb-3 col-md-6">
+                                            <label class="form-label" for="hotel_website">Website:</label>
+                                            <input type="text" class="form-control" id="hotel_website" name="hotel_website" placeholder="Enter Hotel Website" required="" value="{% for hotelData in data %}{{hotelData.hotel_website}}{% endfor %}">
+                                        </div>
+                                        <div class="mb-3 col-md-6">
+                                            <label class="form-label" for="hotel_floor_count">Number of Floors:</label>
+                                            <input type="text" class="form-control" id="hotel_floor_count" name="hotel_floor_count" placeholder="Enter Number of Floors" required="" value="{% for hotelData in data %}{{hotelData.hotel_floor_count}}{% endfor %}">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="mb-3 col-md-12">
+                                            <label class="form-label" for="hotel_description">Description:</label>
+                                            <textarea class="form-control" id="hotel_description" name="hotel_description" placeholder="Type Description...." required="" rows="6">{% for hotelData in data %}{{hotelData.hotel_description}}{% endfor %}</textarea>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="mb-3 col-md-6">
+                                            <label class="form-label" for="hotel_room_capacity">Room Capacity:</label>
+                                            <input type="text" class="form-control" id="hotel_room_capacity" name="hotel_room_capacity" placeholder="Enter Room Capacity (Number of Guests in Single)" required="" value="{% for hotelData in data %}{{hotelData.hotel_room_capacity}}{% endfor %}">
+                                        </div>
+                                        <div class="mb-3 col-md-6">
+                                            <label class="form-label" for="timezone">Timezone:</label>
+                                            <input type="text" class="form-control" id="state" name="timezone" placeholder="Enter timezone" required="" value="{% for hotelData in data %}{{hotelData.timezone}}{% endfor %}">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="mb-3 col-md-6">
+                                            <label class="form-label" for="check_in_time">Check In Time:</label>
+                                            <input type="text" class="form-control" id="check_in_time" name="check_in_time" placeholder="Enter Check In Time" required="" value="{% for hotelData in data %}{{hotelData.check_in_time}}{% endfor %}">
+                                        </div>
+                                        <div class="mb-3 col-md-6">
+                                            <label class="form-label" for="check_out_time">Check Out Time</label>
+                                            <input type="text" class="form-control" id="check_out_time" name="check_out_time" placeholder="Enter Check Out Time" required="" value="{% for hotelData in data %}{{hotelData.check_out_time}}{% endfor %}">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="mb-3 col-md-6">
+                                            <label class="form-label" for="language">Language:</label>
+                                            <input type="text" class="form-control" id="language" name="language" placeholder="Enter language" required="" value="{% for hotelData in data %}{{hotelData.language}}{% endfor %}">
+                                        </div>
+                                        <div class="mb-3 col-md-6">
+                                            <label class="form-label" for="star_ratings_star_rating">Star Ratings:</label>
+                                            <input type="text" class="form-control" id="star_ratings_star_rating" name="star_ratings_star_rating" placeholder="Enter Star Ratings" required="" value="{% for hotelData in data %}{{hotelData.star_ratings_star_rating}}{% endfor %}">
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="mb-3 col-md-6">
+                                            <input type="hidden" name="hotel_id" id="hotel_id" value="{% for hotelData in data %}{{hotelData.id}}{% endfor %}">
+                                            <input type="hidden" class="form-control" name="hotel_chain_id" id="hotel_chain_id" value="">
+                                            <input class="btn btn-success" type="submit" id="submit" name="submit" value="Update Property Details">
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane py-3 px-0" id="Property-Profile-Details-1" role="tabpanel">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6 class="card-category mb-0">
+                                    {% if profileMsg %}
+                                    <span class="text-danger">{{ profileMsg | safe }}</span> {% else %} Update Your Property Profile Details {% endif %}
+                                </h6>
+                                <br />
+                                <form action="../updatePropertyProfileDetails/" method="POST">
+                                    {% csrf_token %}
+
+                                    <!-- {{hotelProfileData}} -->
+                                    <div class="row">
+                                        <div class="mb-3 col-md-6">
+                                            <label class="form-label" for="property_legal_name">Property Legal Name:</label>
+                                            <input type="text" class="form-control" id="property_legal_name" name="property_legal_name" placeholder="Enter Property Legal Name" required="" value="{% for hotelData in hotelProfileData %}{{hotelData.property_legal_name}}{% endfor %}">
+                                        </div>
+                                        <div class="mb-3 col-md-6">
+                                            <label class="form-label" for="property_segment">Property Segment:</label>
+                                            <input type="text" class="form-control" id="property_segment" name="property_segment" placeholder="Enter Property Segment" required="" value="{% for hotelData in hotelProfileData %}{{hotelData.property_segment}}{% endfor %}">
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="mb-3 col-md-6">
+                                            <label class="form-label" for="location_map_url">Property Location Map Url:</label>
+                                            <input type="text" class="form-control" id="location_map_url" name="location_map_url" placeholder="Enter Property Location Map Url" required="" value="{% for hotelData in hotelProfileData %}{{hotelData.location_map_url}}{% endfor %}">
+                                        </div>
+                                        <div class="mb-3 col-md-6">
+                                            <label class="form-label" for="location_code">Property Location Code:</label>
+                                            <input type="text" class="form-control" id="location_code" name="location_code" placeholder="Enter Property Location Code" required="" value="{% for hotelData in hotelProfileData %}{{hotelData.location_code}}{% endfor %}">
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="mb-3 col-md-6">
+                                            <label class="form-label" for="latitude"> Property Latitude:</label>
+                                            <input type="text" class="form-control" id="latitude" name="latitude" placeholder="Enter Property Latitude" required="" value="{% for hotelData in hotelProfileData %}{{hotelData.latitude}}{% endfor %}">
+                                        </div>
+                                        <div class="mb-3 col-md-6">
+                                            <label class="form-label" for="longitude">Property Longitude:</label>
+                                            <input type="text" class="form-control" id="longitude" name="longitude" placeholder="Enter Property Longitude" required="" value="{% for hotelData in hotelProfileData %}{{hotelData.longitude}}{% endfor %}">
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="row">
+                                        <div class="mb-3 col-md-6">
+                                            <input type="hidden" name="hotel_id" id="hotel_id" value="{% for hotelData in data %}{{hotelData.id}}{% endfor %}">
+                                            <input type="hidden" name="profile_id" id="profile_id" value="{% for hotelData in hotelProfileData %}{{hotelData.id}}{% endfor %}">
+                                            <input class="btn btn-success" type="submit" id="submit" name="submit" value="Update Profile Details">
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane py-3 px-0" id="property-Amenities-1" role="tabpanel">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6 class="card-category mb-3">
+                                    {% if propertyAmenitiesMsg %}
+                                    <span class="text-danger">{{ propertyAmenitiesMsg | safe }}</span> {% else %} Select Property Amenities {% endif %}
+                                </h6>
+                                <form action="#" method="POST">
+                                    {% csrf_token %}
+
+                                    <div class="row">
+                                        <!-- <div class="mb-3 col-md-6">
+                                            <label class="form-label" for="hotel_id">Property:</label>
+                                            <select name="hotel_id" id="hotel_id" class="form-control hotel_id" required="">
+                                                <option value="">Select Your Hotel Property</option>
+                                            </select>
+                                        </div> -->
+                                        <div class="mb-3 col-md-12">
+                                            <label class="form-label" for="hotel_id">Property:</label>
+                                            <select name="hotel_id" id="hotel_id" class="form-control" required="">
+                                                <option value="">Select Your Property</option>
+                                                {% for dropdown in propertyData %}
+                                                <option value="{{ dropdown.hotel_id}}">{{ dropdown.hotel_name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="mb-3 col-md-12">
+                                            <input class="btn btn-primary" type="submit" value="Save Property Amenities">
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% else %}
+<h2>Invalid Token Please <a href="/login/">login</a></h2>
+<h3>To Access your Account</h3> {% endif %} {% endblock content %}

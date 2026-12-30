@@ -1,0 +1,402 @@
+{% extends "dashboard/dashboard-base.html" %} {% block content %} {% load static %}
+<main class="content">
+    <div class="container-fluid p-0">
+
+        {% if messages %}
+        <div class="row mt-3">
+            <div class="col-md-12">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible" role="alert">
+                    <h5 class="text-{{ message.tags }} p-3 mb-0">{{ message }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="row mb-2">
+            <div class="col-12 col-md-10 text-start">
+                <h3>Payments Database</h3>
+            </div>
+            <div class="col-12 col-md-2 text-end">
+<!--                <a id="addGuestDetailsBtn" class="btn btn-success" type="button" data-toggle="modal"-->
+<!--                   data-target="#addGuestDetailsModel">-->
+<!--                    <strong>Add Payment Details</strong>-->
+<!--                </a>-->
+            </div>
+        </div>
+
+        <form action="../paymentDetails/{{hotel_id}}" method="POST">
+            {% csrf_token %}
+            <div class="col-md-6 offset-md-5 mb-4">
+                <div class="row">
+                    <div class="col-md-4 offset-md-1">
+                        <input type="text" class="form-control" name="date_from" id="date_from" value="{{payment_detail_start_date}}">
+                    </div>
+                    <div class="col-md-1 justify-content-center">
+                        To
+                    </div>
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" name="date_to" id="date_to" value="{{payment_detail_end_date}}">
+                    </div>
+                    <div class="col-md-1">
+                        <input class="btn btn-primary searchData" type="submit" value="Search">
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <div class="row">
+            <div class="col-md-12 mt-1">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered border-dark mb-0">
+                                <thead>
+                                <tr>
+                                    <th rowspan="2">S.No</th>
+                                    <th rowspan="2">Customer Email</th>
+                                    <th rowspan="2">Amount</th>
+                                    <th rowspan="2">Stripe Payment Intent</th>
+                                    <th rowspan="2">has_paid</th>
+                                    <th rowspan="2">Created On</th>
+                                    <th rowspan="2">Updated On</th>
+                                    <th rowspan="2">Total Room</th>
+                                    <th colspan="2" class="text-center">Action</th>
+                                </tr>
+                                <tr>
+                                    <th style="width: 5%;">Edit</th>
+                                    <th style="width: 5%;">Delete</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {% for allPayment in get_all_payment %}
+                                <tr>
+                                    <td class="fw-bold">{{allPayment.id}}</td>
+                                    <td class="fw-bold">{{allPayment.customer_email}}</td>
+                                    <td class="fw-bold">{{allPayment.amount}}</td>
+                                    <td class="fw-bold">{{allPayment.stripe_payment_intent}}</td>
+                                    <td class="fw-bold">{{allPayment.has_paid}}</td>
+                                    <td class="fw-bold">{{allPayment.created_on}}</td>
+                                    <td class="fw-bold">{{allPayment.updated_on}}</td>
+                                    <td class="fw-bold">{{allPayment.total_room}}</td>
+
+                                    <td>
+                                        <a class="btn btn-primary editPaymentDetails" onclick="editPaymentDetailFunction('{{allPayment.id}}','{{allPayment.hotel_id}}','{{allPayment.stripe_payment_intent}}')"
+                                           style="padding: .25rem .5rem;">
+                                            <i class="align-middle" data-feather="edit"></i>
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <a class="btn btn-danger deletePaymentDetails"
+                                           onclick="deletePaymentDetailsFunction('{{allPayment.id}}','{{allPayment.hotel_id}}','{{allPayment.stripe_payment_intent}}','{{allPayment.guests}}')"
+                                           style="padding: .25rem .5rem;">
+                                            <i class="align-middle" data-feather="trash-2"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                                <tr>
+                                    <td colspan="8">No Data Found</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="updatePaymentDetailsModel" class="modal fade" tabindex="-1"
+             aria-labelledby="updatePaymentDetailsModelLabel" aria-hidden="true">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">
+                            <strong>Update Payment Details</strong>
+                        </h4>
+                        <a class="text-dark closeModel">
+                            <h2 class="mb-0"><strong>&times;</strong></h2>
+                        </a>
+                    </div>
+                    <div class="modal-body">
+                        <form action="{% url 'updatePaymentDetails' %}" method="POST">
+                            {% csrf_token %}
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_customer_email">Customer Email :</label>
+                                    <input type="text" class="form-control" name="update_customer_email" id="update_customer_email"
+                                           placeholder="Enter customer email" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_amount">Amount :</label>
+                                    <input type="text" class="form-control" name="update_amount" id="update_amount"
+                                           placeholder="Enter amount" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_stripe_payment_intent">Stripe Payment Intent :</label>
+                                    <input type="text" class="form-control" name="update_stripe_payment_intent" id="update_stripe_payment_intent"
+                                           placeholder="Enter stripe payment intent" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_has_paid">Has Paid :</label>
+                                    <input type="text" class="form-control" name="update_has_paid" id="update_has_paid"
+                                           placeholder="Enter has paid" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_created_on">Created On :</label>
+                                    <input type="text" class="form-control" name="update_created_on"
+                                           id="update_created_on" placeholder="Enter created on"
+                                           required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_updated_on">Updated On :</label>
+                                    <input type="text" class="form-control" name="update_updated_on"
+                                           id="update_updated_on" placeholder="Enter updated on"
+                                           required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_total_room">Total Room :</label>
+                                    <input type="text" class="form-control" name="update_total_room"
+                                           id="update_total_room" placeholder="Enter total room"
+                                           required="">
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <input type="hidden" name="update_hotel_id" id="update_hotel_id" value="">
+                                    <input type="hidden" name="update_payment_id" id="update_payment_id" value="">
+                                    <input type="hidden" name="update_guests_id" id="update_guests_id" value="">
+                                    <input type="hidden" name="update_stripe_payment" id="update_stripe_payment" value="">
+                                    <input class="btn btn-success w-100" type="submit" value="Update Payment Details">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- add Guest plan Guest details -->
+<!--        <div id="addGuestDetailsModel" class="modal fade" tabindex="-1" aria-labelledby="addGuestDetailsModelLabel"-->
+<!--             aria-hidden="true">-->
+<!--            <div class="modal-dialog modal-sm">-->
+<!--                <div class="modal-content">-->
+<!--                    <div class="modal-header">-->
+<!--                        <h4 class="modal-title">-->
+<!--                            <strong>Add Payment Details</strong>-->
+<!--                        </h4>-->
+<!--                        <a class="text-dark closeModel">-->
+<!--                            <h2 class="mb-0"><strong>&times;</strong></h2>-->
+<!--                        </a>-->
+<!--                    </div>-->
+<!--                    <div class="modal-body">-->
+<!--                        <form action="{% url 'addGuestDetails' %}" method="POST">-->
+<!--                            {% csrf_token %}-->
+
+<!--                            <div class="row mb-3">-->
+<!--                                <div class="col-md-12">-->
+<!--                                    <label class="form-label" for="add_customer_email">Customer Email :</label>-->
+<!--                                    <input type="text" class="form-control" name="add_customer_email" id="add_customer_email"-->
+<!--                                           placeholder="Enter customer email" required="">-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+<!--                            <div class="row mb-3">-->
+<!--                                <div class="col-md-12">-->
+<!--                                    <label class="form-label" for="add_amount">Amount :</label>-->
+<!--                                    <input type="text" class="form-control" name="add_amount" id="add_amount"-->
+<!--                                           placeholder="Enter amount" required="">-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+<!--                            <div class="row mb-3">-->
+<!--                                <div class="col-md-12">-->
+<!--                                    <label class="form-label" for="add_stripe_payment_intent">Stripe Payment Intent :</label>-->
+<!--                                    <input type="text" class="form-control" name="add_stripe_payment_intent" id="add_stripe_payment_intent"-->
+<!--                                           placeholder="Enter stripe payment intent" required="">-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+<!--                            <div class="row mb-3">-->
+<!--                                <div class="col-md-12">-->
+<!--                                    <label class="form-label" for="add_has_paid">Has Paid :</label>-->
+<!--                                    <input type="text" class="form-control" name="add_has_paid" id="add_has_paid"-->
+<!--                                           placeholder="Enter Has Paid" required="">-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+<!--                            <div class="row mb-3">-->
+<!--                                <div class="col-md-12">-->
+<!--                                    <label class="form-label" for="add_created_on">Created On :</label>-->
+<!--                                    <input type="text" class="form-control" name="add_created_on"-->
+<!--                                           id="add_created_on" placeholder="Enter created on"-->
+<!--                                           required="">-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+<!--                            <div class="row mb-3">-->
+<!--                                <div class="col-md-12">-->
+<!--                                    <label class="form-label" for="add_updated_on">Updated On :</label>-->
+<!--                                    <input type="text" class="form-control" name="add_updated_on"-->
+<!--                                           id="add_updated_on" placeholder="Enter updated on"-->
+<!--                                           required="">-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+<!--                            <div class="row mb-3">-->
+<!--                                <div class="col-md-12">-->
+<!--                                    <label class="form-label" for="add_total_room">Total Room :</label>-->
+<!--                                    <input type="text" class="form-control" name="add_total_room"-->
+<!--                                           id="add_total_room" placeholder="Enter total room"-->
+<!--                                           required="">-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+<!--                            <div class="row">-->
+<!--                                <div class="col-md-12">-->
+<!--                                    {% for data0 in get_all_payment %}-->
+<!--                                    <input type="hidden" name="add_hotel_id" id="add_hotel_id" value="{{ data0.hotel_id }}">-->
+<!--                                    {% endfor %}-->
+<!--                                    <input class="btn btn-success w-100" type="submit" value="Submit Payment Details">-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </form>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+
+        <div id="deletePaymentDetailsModal" class="modal fade show" aria-modal="true">
+            <div class="modal-dialog modal-confirm">
+                <div class="modal-content">
+                    <div class="modal-header flex-column">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round" class="feather feather-x material-icons"
+                                 style="height:46px; width: 46px; margin-top: 12px; color: #f15e5e;">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h4 class="modal-title w-100">Are you sure?</h4>
+                    </div>
+                    <div class="modal-body">
+                        <p>Do you really want to delete these records? This process cannot be revert back.</p>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <form action="{% url 'deletePaymentById' %}" method="POST">
+                            {% csrf_token %}
+                            <input type="hidden" name="del_hotel_id" id="del_hotel_id" value="">
+                            <input type="hidden" name="del_payment_id" id="del_payment_id" value="">
+                            <input type="hidden" name="del_guest_id" id="del_guest_id" value="">
+                            <button type="button" class="btn btn-secondary closeModel">Cancel</button>
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</main>
+{% endblock content %} {% block extra_scripts %}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script>
+    $('#addGuestDetailsBtn').on('click', function() {
+        $('#addGuestDetailsModel').modal('show');
+    });
+
+    $('.closeModel').on('click', function() {
+        $('#updatePaymentDetailsModel').modal('hide');
+        $('#deletePaymentDetailsModal').modal('hide');
+        $('#addGuestDetailsModel').modal('hide');
+    });
+
+    function editPaymentDetailFunction(payment_ID,hotels_ID,stripe_payment_Intent) {
+        $.ajax({
+            type: "POST",
+            url: "{% url 'getSinglePaymentDetailsByPaymentID' %}",
+            headers: {
+                'X-CSRFToken': '{{csrf_token}}'
+            },
+            data: {
+                'payment_id': payment_ID,
+                'hotels_id': hotels_ID,
+                'stripe_payment_intent': stripe_payment_Intent
+            },
+            success: function(response) {
+                //console.log(response.details[0]);
+                $('#update_customer_email').val(response.details[0].customer_email);
+                $('#update_amount').val(response.details[0].amount);
+                $('#update_stripe_payment_intent').val(response.details[0].stripe_payment_intent);
+                $('#update_has_paid').val(response.details[0].has_paid);
+                $('#update_created_on').val(response.details[0].created_on);
+                $('#update_updated_on').val(response.details[0].updated_on);
+                $('#update_total_room').val(response.details[0].total_room);
+
+                $('#update_hotel_id').val(hotels_ID);
+                $('#update_payment_id').val(payment_ID);
+                $('#update_guests_id').val(response.details[0].guests);
+                $('#update_stripe_payment').val(stripe_payment_Intent);
+                $('#updatePaymentDetailsModel').modal('show');
+            },
+            error: function () {
+                console.log("error");
+            }
+        });
+
+    }
+
+    function deletePaymentDetailsFunction(payment_ID,hotels_ID,stripe_payment_Intent,guest_ID) {
+        $('#del_payment_id').val(payment_ID);
+        $('#del_hotel_id').val(hotels_ID);
+        $('#del_guest_id').val(guest_ID);
+        $('#deletePaymentDetailsModal').modal('show');
+    }
+</script>
+<script>
+    $(document).ready(function () {
+        $("#date_from").datepicker({
+            dateFormat: 'yy-mm-dd',
+
+            onSelect: function(dateText){
+                 var date = new Date(dateText);
+                 date.setDate(date.getDate() + 1);
+                 $("#date_to").datepicker("option","minDate", date);
+              }
+        })
+
+        $("#date_to").datepicker({
+            dateFormat: 'yy-mm-dd',
+            minDate: 0
+        })
+    });
+
+</script>
+{% endblock extra_scripts %}

@@ -1,0 +1,318 @@
+{% extends "dashboard/dashboard-base.html" %} {% block content %}
+<main class="content">
+    <div class="container-fluid p-0">
+        <div class="row mb-2">
+            <div class="col-md-6 text-start">
+                <h1 class="h3">Property Amenities</h1>
+            </div>
+            <div class="col-md-6 text-end">
+                <a class="btn btn-success" id="addPropertyAmenitiesBtn">
+                    <strong>Add Property Amenities</strong>
+                </a>
+            </div>
+        </div>
+
+        {% if messages %}
+        <div class="row mt-3">
+            <div class="col-md-12">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible" role="alert">
+                    <h5 class="text-{{ message.tags }} p-3 mb-0">{{ message }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="row">
+            <div class="col-md-12 mt-1">
+                <div class="card">
+                    <div class="card-body">
+                        <form action="#" method="POST" id="amenitiesSearch" class="amenitiesSearch">
+                            <div class="row">
+                                <div class="col-12 col-xl-5 col-lg-5 col-md-5 col-sm-12 pe-0">
+                                    <select name="hotel_chain_id" id="hotel_chain_id" class="form-control select2 required" required="">
+                                        <option value="">Select Your Property Chain</option>
+                                        {% for chain in chainData %}
+                                        <option value="{{ chain.id}}">{{ chain.hotel_chain_name}}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-12 col-xl-5 col-lg-5 col-md-5 col-sm-12">
+                                    <select name="hotel_id" id="hotel_id" class="form-control select2 required" required="">
+                                        <option value="">Select Your Property</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-xl-2 col-lg-2 col-md-2 col-sm-12 ps-0">
+                                    <button type="type" class="btn btn-info w-100" name="showAmenities" id="showAmenities">Search</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="amenitiesTable">
+            <div class="row">
+                <div class="col-12 col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered border-primary mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 5%;">S.No</th>
+                                            <th>Property Amenities Name</th>
+                                            <!-- <th style="width: 5%;">Actions</th> -->
+                                        </tr>
+                                    </thead>
+                                    <tbody id="bodyData">
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- property Amenities model -->
+        <div id="addPropertyAmenitiesModal" class="modal fade" tabindex="-1" aria-labelledby="addPropertyAmenitiesModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">
+                            <strong>Add Property Amenities</strong>
+                        </h4>
+                        <a class="text-dark closeModel">
+                            <h2 class="mb-0"><strong>&times;</strong></h2>
+                        </a>
+                    </div>
+                    <div class="modal-body">
+                        <form action="{% url 'SavePropertyAmenities' %}" method="POST" id="addAmenities" name="addAmenities">
+                            {% csrf_token %}
+
+                            <div class="row mb-2">
+                                <div class="col-12 col-md-12">
+                                    <label class="form-label" for="property_amenities_chain_id">Property Chain:</label>
+                                    <select name="property_amenities_chain_id" id="property_amenities_chain_id" class="form-control select2 required" required="">
+                                        <option value="">Select Your Property Chain</option>
+                                        {% for chain in chainData %}
+                                        <option value="{{ chain.id }}">{{ chain.hotel_chain_name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-12 col-md-12">
+                                    <label class="form-label" for="property_amenities_hotel_id">Property Chain:</label>
+                                    <select name="property_amenities_hotel_id" id="property_amenities_hotel_id" class="form-control select2 required" required="">
+                                        <option value="">Select Your Property</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-12 col-md-12">
+                                    <label class="form-label" for="property_amenities_id">Select Amenities:</label>
+                                    <div class="tableFixHead" style="height: 255px;">
+                                        <table class="table border-0 table-hover">
+                                            <tbody>
+                                                {% for amenities in amenitiesData %}
+                                                <tr>
+                                                    <td class="ps-0">
+                                                        <h6 class="mb-0 fw-bold">{{forloop.counter}}. {{ amenities.amenities_name }}</h6>
+                                                    </td>
+                                                    <td style="width: 5%;">
+                                                        <input type="checkbox" name="property_amenities_id" class="property_amenities_id mb-0" value="{{ amenities.id }}" style="width:15px; height:15px;">
+                                                    </td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-md-12">
+                                    <input type="hidden" name="final_amenities_id" id="final_amenities_id">
+                                    <input class="btn btn-success w-100" type="button" name="saveAmenities" id="saveAmenities" value="Save Property Amenities Details">
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- property Amenities delete confirmation model -->
+        <div id="deleteAmenitiesModal" class="modal fade show" aria-modal="true">
+            <div class="modal-dialog modal-confirm">
+                <div class="modal-content">
+                    <div class="modal-header flex-column">
+                        <div class="icon-box">
+                            <span class="material-icons" data-feather="x" style="height:46px; width: 46px; margin-top: 12px; color: #f15e5e;"></span>
+                        </div>
+                        <h4 class="modal-title w-100">Are you sure?</h4>
+                    </div>
+                    <div class="modal-body">
+                        <p>Do you really want to delete these records? This process cannot be revert back.</p>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <form action="#" method="POST">
+                            {% csrf_token %}
+                            <input type="hidden" name="delete_amenities_id" id="delete_amenities_id" value="">
+                            <button type="button" class="btn btn-secondary closeModel">Cancel</button>
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+</main>
+{% endblock content %} {% block extra_scripts %}
+<script>
+    $(document).ready(function() {
+        $('#hotel_chain_id').on('change', function(e) {
+            var chainID = $('#hotel_chain_id').val();
+            $.ajax({
+                method: "GET",
+                url: "{% url 'PropertyByChainId' %}",
+                data: {
+                    "chainID": chainID,
+                },
+                success: function(data) {
+                    var hotelData = JSON.stringify(data.details);
+                    var object = JSON.parse(hotelData);
+                    var opData = "";
+                    opData = '<option value=""> Select Your Property</option>';
+                    for (var i = 0; i < object.length; i++) {
+                        opData += '<option value="' + object[i].hotel_id + '">' + object[i].hotel_name + '</option>';
+                    }
+                    $('#hotel_id').html(opData);
+
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                    console.log(textStatus);
+                    console.log(errorThrown);
+                }
+            });
+        });
+
+        $('#property_amenities_chain_id').on('change', function(e) {
+            var chainID = $('#property_amenities_chain_id').val();
+            $.ajax({
+                method: "GET",
+                url: "{% url 'PropertyByChainId' %}",
+                data: {
+                    "chainID": chainID,
+                },
+                success: function(data) {
+                    var hotelData = JSON.stringify(data.details);
+                    var object = JSON.parse(hotelData);
+                    var opData = "";
+                    opData = '<option value=""> Select Your Property</option>';
+                    for (var i = 0; i < object.length; i++) {
+                        opData += '<option value="' + object[i].hotel_id + '">' + object[i].hotel_name + '</option>';
+                    }
+                    $('#property_amenities_hotel_id').html(opData);
+
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                    console.log(textStatus);
+                    console.log(errorThrown);
+                }
+            });
+        });
+
+    });
+
+    $("#amenitiesSearch").validate()
+    $('#amenitiesSearch').on('submit', function(e) {
+        $("#showAmenities").attr("disabled", true);
+        if ($("#amenitiesSearch").valid()) {
+            e.preventDefault();
+            $.ajax({
+                type: 'GET',
+                url: "{% url 'getPropertyDetailsByHotelID' %}",
+                data: {
+                    "hotel_id": $('#hotel_id').val()
+                },
+                success: function(response) {
+                    var hotelData = JSON.stringify(response.details[0]);
+                    var object = JSON.parse(hotelData);
+
+                    if (object.hotel_amenities != '') {
+                        var tableData = "";
+                        var counter = 1;
+                        for (var i = 0; i < object.hotel_amenities.length; i++) {
+                            tableData += '<tr>' +
+                                '<td>' + counter + '</td>' +
+                                '<td>' + object.hotel_amenities[i].amenities_name + '</td>' +
+                                '</tr>';
+                            counter++
+                        }
+
+                        $("#bodyData").append(tableData);
+                        $(".amenitiesTable").css("display", "block");
+
+                    } else {
+
+                        var tableData = "<tr> <td colspan='2'> Amenities Data Not Found. </td> </tr>";
+                        $("#bodyData").append(tableData);
+                        $(".amenitiesTable").css("display", "block");
+                        $("#showAmenities").attr("disabled", false);
+
+                    }
+
+                },
+                error: function(response) {
+                    console.log(response);
+                }
+            });
+        } else {
+            $("#showAmenities").attr("disabled", false);
+        }
+    });
+
+    $('#addPropertyAmenitiesBtn').on('click', function(e) {
+        $('#addPropertyAmenitiesModal').modal('show');
+    });
+
+    $(document).on("click", ".deleteAmenitiesBtn", function() {
+        $('#delete_amenities_id').val($(this).data("id"));
+        $('#deleteAmenitiesModal').modal('show');
+    });
+
+    $('.closeModel').on('click', function(e) {
+        $('#addPropertyAmenitiesModal').modal('hide');
+        $('#deleteAmenitiesModal').modal('hide');
+    });
+
+    $('#saveAmenities').on('click', function(e) {
+        var id = [];
+        $.each($("input[name='property_amenities_id']:checked"), function() {
+            id.push($(this).val());
+        });
+
+        if ($("#addAmenities").valid()) {
+
+            $('#final_amenities_id').val(id);
+            $("#addAmenities").submit();
+            $("#saveAmenities").attr("disabled", true);
+
+        } else {
+            $("#saveAmenities").attr("disabled", false);
+        }
+    });
+</script>
+{% endblock extra_scripts %}

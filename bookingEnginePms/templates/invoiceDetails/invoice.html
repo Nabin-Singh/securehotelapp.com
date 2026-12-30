@@ -1,0 +1,133 @@
+{% extends "dashboard/dashboard-base.html" %} {% block content %} {% load static %}
+
+<main class="content">
+    <div class="container-fluid p-0">
+
+        {% if messages %}
+        <div class="row mt-3">
+            <div class="col-md-12">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible" role="alert">
+                    <h5 class="text-{{ message.tags }} p-3 mb-0">{{ message }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="row mb-2">
+            <div class="col-12 col-md-10 text-start">
+                <h3>Invoice Database</h3>
+            </div>
+            <div class="col-12 col-md-2 text-end">
+               <div class="dropdown">
+                  <a href="{% url 'download_excel_data' %}?invoice_start_date={{invoice_start_date}}&invoice_end_date={{invoice_end_date}}&hotel_id={{hotel_id}}" class="btn btn-secondary" type="button">Download
+                    <i class="align-middle" data-feather="download"></i>
+                  </a>
+<!--                   <input name="report_download" type="hidden" class="report_download" id="report_download" value="{{invoice_success_listView}}" />-->
+                   <input name="invoice_start_date" type="hidden" class="invoice_start_date" id="invoice_start_date" value="{{invoice_start_date}}" />
+                   <input name="invoice_end_date" type="hidden" class="invoice_end_date" id="invoice_end_date" value="{{invoice_end_date}}" />
+               </div>
+            </div>
+        </div>
+        <form action="../invoices/{{hotel_id}}" method="POST">
+            {% csrf_token %}
+            <div class="col-md-6 offset-md-5 mb-4">
+                <div class="row">
+                    <div class="col-md-4 offset-md-1">
+                        <input type="text" class="form-control" name="date_from" id="date_from" value="{{invoice_start_date}}">
+                    </div>
+                    <div class="col-md-1 justify-content-center">
+                        To
+                    </div>
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" name="date_to" id="date_to" value="{{invoice_end_date}}">
+                    </div>
+                    <div class="col-md-1">
+                        <input class="btn btn-primary searchData" type="submit" value="Search">
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="row">
+            <div class="col-md-12 mt-1">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered border-dark mb-0">
+                                <thead>
+                                <tr>
+                                    <th rowspan="2">S.No</th>
+                                    <th rowspan="2">Invoice Generation</th>
+                                    <th rowspan="2">Reservation Date</th>
+                                    <th rowspan="2">Property Name</th>
+                                    <th rowspan="2">Booking Source</th>
+                                    <th rowspan="2">Guest Name</th>
+                                    <th rowspan="2">Last Receipt Date</th>
+                                    <th rowspan="2">Invoice Amount</th>
+                                    <th rowspan="2">Taxable Amount</th>
+                                    <th rowspan="2">Total Tax</th>
+                                    <th rowspan="2">Amount Paid</th>
+
+                                </tr>
+
+                                </thead>
+                                <tbody>
+                                {% for allInvoice in invoice_success_listView %}
+                                <tr>
+<!--                                    <td class="fw-bold current"><a href="{% url 'reservation' %}?invoice_generation={{allInvoice.booking_date}}&reservation_date={{allInvoice.check_in_date}}&property_name={{allInvoice.property_name}}$allInvoice={{allInvoice}}" style="cursor: pointer;">{{allInvoice.id}}</a></td>-->
+                                    <td class="fw-bold current"><a href="{% url 'reservation' %}?guest_id={{allInvoice.id}}" style="cursor: pointer;">{{allInvoice.id}}</a></td>
+                                    <td class="fw-bold">{{allInvoice.booking_date}}</td>
+                                    <td class="fw-bold">{{allInvoice.check_in_date}}</td>
+                                    <td class="fw-bold">{{allInvoice.property_name}}</td>
+                                    <td class="fw-bold">{{allInvoice.booking_payment_type}}</td>
+                                    <td class="fw-bold">{{allInvoice.guest_first_name}} {{allInvoice.guest_last_name}}</td>
+                                    <td class="fw-bold">{{allInvoice.check_out_date}}</td>
+                                    <td class="fw-bold">{{allInvoice.amount_paid}}</td>
+                                    <td class="fw-bold">{{allInvoice.total_taxable_amount}}</td>
+                                    <td class="fw-bold">{{allInvoice.total_total_tax}}</td>
+                                    <td class="fw-bold">{{allInvoice.amount_paid}}</td>
+                                </tr>
+                                {% endfor %}
+                                <tr>
+                                    <td colspan="8">No Data Found</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+    </div>
+</main>
+{% endblock content %} {% block extra_scripts %}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script>
+    $(document).ready(function () {
+        $("#date_from").datepicker({
+            dateFormat: 'yy-mm-dd',
+
+            onSelect: function(dateText){
+                 var date = new Date(dateText);
+                 date.setDate(date.getDate() + 1);
+                 $("#date_to").datepicker("option","minDate", date);
+              }
+        })
+
+        $("#date_to").datepicker({
+            dateFormat: 'yy-mm-dd',
+            minDate: 0
+        })
+    });
+
+</script>
+{% endblock extra_scripts %}

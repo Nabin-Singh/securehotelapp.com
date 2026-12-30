@@ -1,0 +1,139 @@
+<!-- hotel information modal -->
+<div class="modal fade" id="hotelModal" tabindex="-1" aria-labelledby="hotelModal-label" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-light">
+                <h6 class="modal-title mt-0" id="hotelLabel">About Property</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-hidden="true">&#10006;</button>
+            </div>
+            <div class="modal-body">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12 col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+
+                            <div class="tour_head">
+                                <h2>{% for hotel in hotelData.hotel %} {{hotel.hotel_name}} {% endfor %}
+                                    <span class="tour_rat">({% for hotel in hotelData.hotel %}{{hotel.star_ratings_star_rating}}{% endfor %} Star)</span>
+                                </h2>
+                            </div>
+
+                            <div class="tour_head1 hotel-com-color">
+                                <h3>About {% for hotel in hotelData.hotel %} {{hotel.hotel_name}} {% endfor %}</h3>
+                                <p>{% for hotel in hotelData.hotel %} {{hotel.hotel_description | safe}} {% endfor %}</p>
+                            </div>
+
+                            <div class="tour_head1 hot-ameni">
+                                <h3>Amenities</h3>
+                                <ul>
+                                    {% for hotel in hotelData.hotel %} {% for amenities in hotel.hotel_amenities %}
+                                    <li><i class="fas fa-arrow-right text-danger me-1"></i> {{amenities.amenities_name}}</li>
+                                    {% endfor %}{% endfor %}
+                                </ul>
+                            </div>
+
+                            <div class="tour_head1 hot-ameni">
+                                <h3>Services/Facilities</h3>
+                                <ul>
+                                    {% for hotel in hotelData.hotel_services %}
+                                    <li><i class="fas fa-arrow-right text-danger me-1"></i> {{hotel.service_name}}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+
+                            <div class="tour_head1 hot-ameni">
+                                <h3>Check In / Check Out Policy</h3>
+                                <ul>
+                                    <li><b><i class="fas fa-arrow-right text-danger me-1"></i> Check-In :</b> From {% for hotel in hotelData.hotel %} {{hotel.check_in_time}} {% endfor %}</li>
+                                    <li><b><i class="fas fa-arrow-right text-danger me-1"></i> Check-Out :</b> Until {% for hotel in hotelData.hotel %} {{hotel.check_out_time}} {% endfor %}</li>
+                                </ul>
+                            </div>
+
+                            <div class="tour_head1 hot-ameni">
+                                <h3>Terms & Conditions</h3>
+                                <div class="">{% for hotel in hotelData.hotel_terms_condition %} {{hotel.terms_conditions_details | safe}} {% endfor %}</div>
+                            </div>
+
+                            <div class="tour_head1 tout-map map-container mb-3">
+                                <h3>Location</h3>
+                                <div class="my-1">
+                                    <iframe src="{% for hotel in hotelData.hotel_property_details %}{{hotel.location_map_url}}{% endfor %}" allowfullscreen="" loading="lazy"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Cancel Hotel Booking modal -->
+<div class="modal fade" id="cancelBookingModal" tabindex="-1" aria-labelledby="cancelBookingModal-label" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-light">
+                <h6 class="modal-title mt-0" id="cancelBookingLabel">Cancel Booking</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-hidden="true">&#10006;</button>
+            </div>
+            <div class="modal-body">
+                <div class="ima-check-availability" style="border-bottom: unset; box-shadow: none; padding:10px 0px 15px">
+                    <div class="container">
+
+                        <div class="search-fields-container">
+                            <div class="contact-form-action">
+                                <form action="#" method="POST" class="contact__form v2-search-form">
+                                    <div class="row mb-2">
+                                        <div class="col-12 col-lg-12 col-xl-12 col-md-12 col-sm-12 col-xs-12 input-box">
+                                            <label class="label-text">Email Address <span class="text-danger">*</span></label>
+                                            <div class="form-group">
+                                                <input type="text" id="from" name="checkin" readonly placeholder="Enter Email Address">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-2">
+                                        <div class="col-12 col-lg-12 col-xl-12 col-md-12 col-sm-12 col-xs-12 input-box">
+                                            <label class="label-text">Reservation Number <span class="text-danger">*</span></label>
+                                            <div class="form-group">
+                                                <input type="text" id="to" name="checkout" readonly placeholder="Enter Reservation Number">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-12 col-lg-12 col-xl-12 col-md-12 col-sm-12 col-xs-12">
+                                            <button type="submit" class="btn btn-danger w-100" name="availability_check" id="availability_check">Cancel Booking</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- hotel Terms & Conditions modal -->
+<div class="modal fade" id="hotelTermsModal" tabindex="-1" aria-labelledby="hotelTermsModal-label" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-light">
+                <h6 class="modal-title mt-0" id="hotelTermsLabel">Terms & Conditions</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-hidden="true">&#10006;</button>
+            </div>
+            <div class="modal-body">
+                <div class="container">
+                    <div class="row py-3">
+                        <div class="col-12 col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="tour_head1 hot-ameni">
+                                {% for hotel in hotelData.hotel_terms_condition %} {{hotel.terms_conditions_details | safe}} {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

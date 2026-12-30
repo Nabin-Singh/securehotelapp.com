@@ -1,0 +1,56 @@
+{% extends "dashboard/dashboard-base.html" %} {% block content %}
+<main class="content">
+    <div class="container-fluid p-0">
+        <div class="row mb-2">
+            <div class="col-md-6 text-start">
+                <h1 class="h3">Property Details</h1>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 mt-1">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered border-primary mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>Hotel Name</th>
+                                        <th>Contact Number</th>
+                                        <th>Email Address</th>
+                                        <th>Website</th>
+                                        <th>Description</th>
+                                        <th style="width: 5%;">View Categories</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% if hotelData %} {% for hotelDetails in hotelData %}
+                                    <tr>
+                                        <td>{{forloop.counter}}</td>
+                                        <td>{{hotelDetails.hotel_name}}</td>
+                                        <td>{{hotelDetails.hotel_contact_number}}</td>
+                                        <td>{{hotelDetails.hotel_email_address}}</td>
+                                        <td>{{hotelDetails.hotel_website}}</td>
+                                        <td>{{hotelDetails.hotel_description|safe }}</td>
+                                        <td>
+                                            <a href="../paymentDetails/{{hotelDetails.id}}" class="btn btn-info"><i class="align-middle" data-feather="eye"></i></a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %} {% else %}
+                                    <tr>
+                                        <td colspan="8">
+                                            <span class="tex-danger ">Hotel Details Are Not Found</span>
+                                        </td>
+                                    </tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock content %}

@@ -1,0 +1,60 @@
+{% extends "dashboard/dashboard-base.html" %} {% block content %}
+<main class="content">
+    <div class="container-fluid p-0">
+        <div class="row mb-2">
+            <div class="col-md-6 text-start">
+                <h1 class="h3">Property Chain Details</h1>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 mt-1">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered border-primary mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>Chain Name</th>
+                                        <th>Contact Number</th>
+                                        <th>Email Address</th>
+                                        <th>Website</th>
+                                        <th>Address</th>
+                                        <th>Country</th>
+                                        <th style="width: 5%;">View Properties</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% if data %} {% for chainData in data %}
+                                    <tr>
+                                        <td>{{forloop.counter}}</td>
+                                        <td>{{ chainData.hotel_chain_name|capfirst }}</td>
+                                        <td>{{ chainData.hotel_chain_contact_number }}</td>
+                                        <td>{{ chainData.hotel_chain_email_address }}</td>
+                                        <td>{{ chainData.hotel_chain_website }}</td>
+                                        <td>{{ chainData.address_line1|capfirst }} {{ chainData.address_line2|capfirst }}, {{ chainData.city|capfirst }}, {{ chainData.state|capfirst }}-{{ chainData.zipcode }}</td>
+                                        <td>{{ chainData.country|capfirst }}</td>
+                                        <td>
+                                            <a href="../propertyDetails/{{ chainData.id }}/" class="btn btn-info">
+                                                <i class="align-middle" data-feather="eye"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %} {% else %}
+                                    <tr>
+                                        <td colspan="8">
+                                            <span class="tex-danger ">There is no Record Found.</span>
+                                        </td>
+                                    </tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock content %}

@@ -1,0 +1,112 @@
+{% extends "bookingEngine/booking-base.html" %} {% block content %}{% load static %}
+<main>
+    <section>
+        <div class="v2-hom-search">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="">
+                            <form class="contact__form v2-search-form" method="post" action="#">
+                                <div class="row mb-3">
+                                    <div class="col-12 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6 input-field">
+                                        <!-- <label for="from" class="form-label">Check In</label>
+                                        <input type="text" id="from" name="checkin" class="form-control form-control-lg hasDatepicker" placeholder="Enter Check In Date"> -->
+                                        <input type="text" id="from" name="checkin" readonly>
+                                        <label for="from">Check In</label>
+                                    </div>
+                                    <div class="col-12 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6 input-field">
+                                        <!-- <label for="to" class="form-label">Check In</label>
+                                        <input type="text" id="to" name="checkout" class="form-control form-control-lg hasDatepicker" placeholder="Enter Check Out Date"> -->
+                                        <input type="text" id="to" name="checkout" readonly>
+                                        <label for="to">Check Out</label>
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-12 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                        <label for="noofnight" class="form-label">Number of Nights</label>
+                                        <select class="form-control form-control-lg" name="noofnight" id="noofnight">
+                                            <option value="">Number of Nights</option>
+                                            <option value="1">1</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                        <label for="noofrooms" class="form-label">Number of Rooms</label>
+                                        <select class="form-control form-control-lg" id="noofrooms" name="noofrooms">
+                                            <option value="">Number of Rooms</option>
+                                            <option value="1">1</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-12 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                        <label for="noofadults" class="form-label">Number of adults</label>
+                                        <select id="noofadults" name="noofadults" class="form-control form-control-lg">
+                                            <option value="">Number of adults</option>
+                                            <option value="1">1</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                        <label for="noofchildrens" class="form-label">Number of child</label>
+                                        <select id="noofchildrens" name="noofchildrens" class="form-control form-control-lg">
+                                            <option value="">Number of child</option>
+                                            <option value="1">1</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6</option>											
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12 col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                        <input type="submit" value="Book Now" class="btn btn-danger">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="v2-ho-se-ri">
+                            <h5>World's leading tour and travels template</h5>
+                            <h1>Hotel booking now!</h1>
+                            <p>Experience the various exciting tour and travel packages and Make hotel reservations, find vacation packages, search cheap hotels and events</p>
+                            <div class="tourz-hom-ser v2-hom-ser">
+                                <ul>
+                                    <li>
+                                        <a href="booking-tour-package.html" class="waves-effect waves-light btn-large tourz-pop-ser-btn"><img src="{% static 'bookingEngine/images/icon/2.png' %}" alt=""> Tour</a>
+                                    </li>
+                                    <li>
+                                        <a href="booking-flight.html" class="waves-effect waves-light btn-large tourz-pop-ser-btn"><img src="{% static 'bookingEngine/images/icon/31.png' %}" alt=""> Flight</a>
+                                    </li>
+                                    <li>
+                                        <a href="booking-car-rentals.html" class="waves-effect waves-light btn-large tourz-pop-ser-btn"><img src="{% static 'bookingEngine/images/icon/30.png' %}" alt=""> Car Rentals</a>
+                                    </li>
+                                    <li>
+                                        <a href="booking-hotel.html" class="waves-effect waves-light btn-large tourz-pop-ser-btn"><img src="{% static 'bookingEngine/images/icon/1.png' %}" alt=""> Hotel</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock content %} {% block extra_scripts %} {% endblock extra_scripts %}

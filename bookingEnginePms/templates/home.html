@@ -1,0 +1,285 @@
+ {% extends 'base.html' %} {% load static %} {% block content %}
+<header id="header" class="fixed-top d-flex align-items-center header-transparent">
+    <div class="container d-flex align-items-center justify-content-between">
+
+        <div class="logo">
+            <h1><a href="index.html"><span>IMA HOTEL</span></a></h1>
+        </div>
+
+        <nav id="navbar" class="navbar">
+            <ul>
+                <li><a class="nav-link scrollto active" href="#">Home</a></li>
+                <li class="dropdown">
+                    <a class="nav-link scrollto" href="#"><span>Solutions</span><i class="bi bi-chevron-down"></i></a>
+                    <ul>
+                        <li><a href="#">Hotels</a></li>
+                        <li><a href="#">Hostels</a></li>
+                        <li><a href="#">B&Bs and Inns</a></li>
+                        <li><a href="#">Vacation Rentals</a></li>
+                        <li><a href="#">Hotel Groups</a></li>
+                    </ul>
+                </li>
+                <li><a class="nav-link scrollto" href="#">Company</a></li>
+                <li><a class="nav-link scrollto" href="/authentication/login/">Login</a></li>
+                <li>
+                    <a class="nav-link scrollto" href="#contact">
+                        <button class="btn btn-success btn-nav">Free Consultation</button>
+                    </a>
+                </li>
+            </ul>
+            <i class="bi bi-list mobile-nav-toggle"></i>
+        </nav>
+
+    </div>
+</header>
+<section id="hero">
+    <div class="container">
+        <div class="row justify-content-between">
+            <div class="col-lg-7 pt-5 pt-lg-0 order-2 order-lg-1 d-flex align-items-center">
+                <div data-aos="zoom-out">
+                    <h1>Bringing a Hospitality Approach to <span>Software</span></h1>
+                    <h2>One platform designed to help hoteliers build revenue, save time and increase guest satisfaction.
+                    </h2>
+                    <div class="text-center text-lg-start">
+                        <a href="#about" class="btn-get-started scrollto">Get Started</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 order-1 order-lg-2 hero-img" data-aos="zoom-out" data-aos-delay="300">
+                <img src="{% static 'assets/images/hero-img-1.png' %}" class="img-fluid animated" alt="">
+            </div>
+        </div>
+    </div>
+
+    <svg class="hero-waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28 " preserveAspectRatio="none">
+          <defs>
+              <path id="wave-path" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z">
+          </defs>
+          <g class="wave1">
+              <use xlink:href="#wave-path" x="50" y="3" fill="rgba(255,255,255, .1)">
+          </g>
+          <g class="wave2">
+              <use xlink:href="#wave-path" x="50" y="0" fill="rgba(255,255,255, .2)">
+          </g>
+          <g class="wave3">
+              <use xlink:href="#wave-path" x="50" y="9" fill="#fff">
+          </g>
+      </svg>
+
+</section>
+
+<main id="main">
+    <!-- ======= About Section ======= -->
+    <section id="about" class="about">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-xl-5 col-lg-6 video-box d-flex justify-content-center align-items-stretch" data-aos="fade-right">
+                    <a href="#" class="venobox play-btn mb-4" data-vbtype="video" data-autoplay="true"></a>
+                </div>
+
+                <div class="col-xl-7 col-lg-6 icon-boxes d-flex flex-column align-items-stretch justify-content-center py-5 px-lg-5" data-aos="fade-left">
+                    <h3>Elevate Every Aspect of Your Property</h3>
+                    <p></p>
+
+                    <div class="icon-box" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="icon"><i class="bi bi-arrow-up-short"></i></div>
+                        <h4 class="title"><a href="">Your Business</a></h4>
+                        <p class="description">Automate and put your property in a winning position.</p>
+                        <p class="description"><span class="statCount">20%</span><br /> <b> increase in
+                                  reservations</b></p>
+                    </div>
+
+                    <div class="icon-box" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="icon"><i class="bx bx-time"></i></div>
+                        <h4 class="title"><a href="">Your Staff</a></h4>
+                        <p class="description">Supercharge productivity with streamlined operations.</p>
+                        <p class="description"><span class="statCount">4 Hours</span><br /> <b></b>increase in reservations
+                            </b>
+                        </p>
+                    </div>
+
+                    <div class="icon-box" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="icon"><i class="bx bx-message"></i></div>
+                        <h4 class="title"><a href="">Your Guests</a></h4>
+                        <p class="description">Increase satisfaction before, during, and after their stay.</p>
+                        <p class="description"><span class="statCount">32%</span><br /> <b></b>increase in reservations
+                            </b>
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- End About Section -->
+
+    <section id="counts" class="counts">
+        <div class="container">
+            <div class="row" data-aos="fade-up">
+                <div class="col-lg-5 col-md-5">
+                    <h3>More Powerful Together</h3>
+                    <p>With Cloudbeds, you have one login and one platform that's always in sync.</p>
+                    <img src="{% static 'assets/images/hero-img.png' %}" class="img-fluid animated" alt="">
+                </div>
+                <div class="col-lg-7 col-md-7 mt-5 mt-md-0">
+                    <div class="row" data-aos="fade-left">
+                        <div class="col-lg-6 col-md-6">
+                            <div class="together-box" data-aos="zoom-in" data-aos-delay="50">
+                                <img src="{% static 'assets/images/icons/buildings.png' %}" class="img-fluid animated" alt="">
+                                <h4> Property Management System </h4>
+                                <p>Manage your entire property from an easy-to-use interface.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6">
+                            <div class="together-box" data-aos="zoom-in" data-aos-delay="50">
+                                <img src="{% static 'assets/images/icons/world.png' %}" class="img-fluid animated" alt="">
+                                <h4> Channel Manager </h4>
+                                <p> Effortlessly manage rates, availability, and all the details. </p>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6">
+                            <div class="together-box" data-aos="zoom-in" data-aos-delay="50">
+                                <img src="{% static 'assets/images/icons/date.png' %}" class="img-fluid animated" alt="">
+                                <h4>Booking Engine</h4>
+                                <p> Attract customers to your website and keep them. Goodbye commissions! </p>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6">
+                            <div class="together-box" data-aos="zoom-in" data-aos-delay="50">
+                                <img src="{% static 'assets/images/icons/cart.png' %}" class="img-fluid animated" alt="">
+                                <h4>Marketplace</h4>
+                                <p>Supercharge your business with hundreds of 3rd party apps and services.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6">
+                            <div class="together-box" data-aos="zoom-in" data-aos-delay="50">
+                                <img src="{% static 'assets/images/icons/pie-chart.png' %}" class="img-fluid animated" alt="">
+                                <h4>Revenue Management</h4>
+                                <p> Our Pricing Intelligence Engine automates your rate management strategy to save time and make more profit. </p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 col-md-6">
+                            <div class="together-box" data-aos="zoom-in" data-aos-delay="50">
+                                <img src="{% static 'assets/images/icons/secure-payment.png' %}" class="img-fluid animated" alt="">
+                                <h4>Finance & Payments</h4>
+                                <p>Keep your finances in check with best-in-class financial reporting and Cloudbeds Payments.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ======= Counts Section ======= -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="row" data-aos="fade-up">
+                <div class="col-lg-4 col-md-4">
+                    <div class="">
+                        <h4>Ima Hotel fits properties of all shapes and sizes.</h4>
+                        <p>Which type of property are you</p>
+                    </div>
+                </div>
+                <div class="col-lg-8 col-md-8">
+                    <div class="row justify-content-end">
+                        <div class="col-lg-2 col-md-2">
+                            <div class="property-box">
+                                <img src="{% static 'assets/images/icons/hotel.png' %}" class="img-fluid animated" alt="">
+                                <p>Hotel</p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-2 col-md-2">
+                            <div class="property-box">
+                                <img src="{% static 'assets/images/icons/group.png' %}" class="img-fluid animated" alt="">
+                                <p>Group</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-2">
+                            <div class="property-box">
+                                <img src="{% static 'assets/images/icons/hostel.png' %}" class="img-fluid animated" alt="">
+                                <p>Hostel</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-2">
+                            <div class="property-box">
+                                <img src="{% static 'assets/images/icons/bnb.png' %}" class="img-fluid animated" alt="">
+                                <p>PNB</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-2">
+                            <div class="property-box">
+                                <img src="{% static 'assets/images/icons/vacation-rental.png' %}" class="img-fluid animated" alt="">
+                                <p>Vacation Rental</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ======= Contact Section ======= -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Contact</h2>
+                <p>Contact Us</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-4" data-aos="fade-right" data-aos-delay="100">
+                    <div class="info">
+                        <div class="address">
+                            <i class="bi bi-geo-alt"></i>
+                            <h4>Location:</h4>
+                            <p>I-128, 2nd Floor, Mohammadpur Village Bhikaji Cama Place, New Delhi 110066.</p>
+                        </div>
+
+                        <div class="email">
+                            <i class="bi bi-envelope"></i>
+                            <h4>Email:</h4>
+                            <p>info@ima-appweb.com</p>
+                        </div>
+                        <div class="phone">
+                            <i class="bi bi-phone"></i>
+                            <h4>Call:</h4>
+                            <p>+91 9871 1929 79</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8 mt-5 mt-lg-0" data-aos="fade-left" data-aos-delay="200">
+
+                    <form action="forms/contact.php" method="post" role="form" class="php-email-form">
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required>
+                            </div>
+                            <div class="col-md-6 form-group mt-3 mt-md-0">
+                                <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required>
+                            </div>
+                        </div>
+                        <div class="form-group mt-3">
+                            <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group mt-3">
+                            <textarea class="form-control" name="message" rows="5" placeholder="Message" required></textarea>
+                        </div>
+                        <div class="my-3">
+                            <div class="loading">Loading</div>
+                            <div class="error-message"></div>
+                            <div class="sent-message">Your message has been sent. Thank you!</div>
+                        </div>
+                        <div class="text-center"><button type="submit">Send Message</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+{% endblock content %}

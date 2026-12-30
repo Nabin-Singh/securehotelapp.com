@@ -1,0 +1,37 @@
+{% load static %}
+<script src="{% static 'BookingEngine/assets/fontawesome/js/all.js' %}"></script>
+<script src="{% static 'BookingEngine/assets/jquery/jquery-3.6.0.min.js' %}"></script>
+<script src="{% static 'BookingEngine/assets/jquery-ui/js/jquery-ui.min.js' %}"></script>
+<script src="{% static 'BookingEngine/assets/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'BookingEngine/js/wow.min.js' %}"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                document.getElementById('navbar_top').classList.add('affix');
+                // add padding top to show content behind navbar
+                navbar_height = document.querySelector('.navbar').offsetHeight;
+                document.body.style.paddingTop = navbar_height + 'px';
+            } else {
+                document.getElementById('navbar_top').classList.remove('affix');
+                // remove padding top from body
+                document.body.style.paddingTop = '0';
+            }
+        });
+    });
+
+    $(window).on("scroll", function(e) {
+        if (window.scrollY > 100) {
+            $('#back-to-top').fadeIn('slow');
+        } else {
+            $('#back-to-top').fadeOut('slow');
+        }
+    });
+
+    $('#back-to-top').on("click", function() {
+        $("html, body").animate({
+            scrollTop: 0
+        }, 600);
+        return false;
+    });
+</script>

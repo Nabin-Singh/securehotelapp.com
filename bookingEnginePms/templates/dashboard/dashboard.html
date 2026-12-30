@@ -1,0 +1,315 @@
+{% extends "dashboard/dashboard-base.html" %} {% block content %} {% load static %}
+<style>
+    .card-body {
+    flex: 1 1 auto;
+    padding: 1rem;
+}
+</style>
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<main class="content">
+    <div class="container-fluid p-0">
+        {% if messages %}
+        <div class="row">
+            <div class="col-md-12">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible" role="alert">
+                    <h6 class="text-{{ message.tags }} p-3 mb-0">{{ message }}</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="row">
+            <div class="col-md-6 text-start">
+                <h1 class="h3">{% now "F jS, Y" %}</h1>
+            </div>
+            <div class="col-md-6 text-end">
+                <button class="btn btn-success"> Create New Reservation</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+            <li class="nav-item card" role="presentation" style="flex: 0 0 auto; width: 30%; margin-right: 3%;">
+                <div class="card nav-link active card-body" data-bs-toggle="pill" data-bs-target="#pills-home"
+                     role="tab">
+                    <div class="row">
+                        <div class="col mt-0">
+                            <h1 class="text-primary"><strong
+                                    style="color: #000;">{{totalNumberOfBookingConform}}</strong></h1>
+                        </div>
+                        <div class="col-auto">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round" class="feather feather-bell align-middle">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h1 class="h4 mt-2">
+                        <strong>Booking Confirmed</strong>
+                    </h1>
+                </div>
+            </li>
+            <li class="nav-item card" role="presentation" style="flex: 0 0 auto; width: 30%; margin-right: 3%;">
+                <div class="card nav-link card-body" data-bs-toggle="pill" data-bs-target="#pills-profile" role="tab">
+                    <div class="row">
+                        <div class="col mt-0">
+                            {% if payment_failures.0.totalNumberOfBookingFailure > 0 %}
+                            <h1 class="text-danger"><strong>{{payment_failures.0.totalNumberOfBookingFailure}}</strong>
+                            </h1>
+                            {% else %}
+                            <h1 class="text-danger"><strong>0</strong></h1>
+                            {% endif %}
+                        </div>
+                        <div class="col-auto">
+                            <i class="align-middle" data-feather="log-out"></i>
+                        </div>
+                    </div>
+                    <h1 class="h4 mt-2">
+                        <strong>Payment Failure</strong>
+                    </h1>
+                </div>
+            </li>
+            <li class="nav-item card" role="presentation" style="flex: 0 0 auto; width: 30%; margin-right: 3%;">
+                <div class="card nav-link card-body" data-bs-toggle="pill" data-bs-target="#pills-contact" role="tab">
+                    <div class="row">
+                        <div class="col mt-0">
+                            <h1 class="text-success"><strong>0</strong></h1>
+                        </div>
+                        <div class="col-auto">
+                            <i class="align-middle" data-feather="percent"></i>
+                        </div>
+                    </div>
+                    <h1 class="h4 mt-2">
+                        <strong>Accommodations Booked</strong>
+                    </h1>
+                </div>
+            </li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+            <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+                <form action="{% url 'dashboard' %}" method="POST">
+                    {% csrf_token %}
+                    <div class="col-md-6 offset-md-5 mb-4">
+                        <div class="row">
+                            <div class="col-md-4 offset-md-1">
+                                <input type="text" class="form-control" name="date_from" id="date_from" value="{{success_start_date}}">
+                            </div>
+                            <div class="col-md-1 justify-content-center">
+                                To
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" name="date_to" id="date_to" value="{{success_end_date}}">
+                            </div>
+                            <div class="col-md-1">
+                                <input class="btn btn-primary searchData" type="submit" value="Search">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <div class="row">
+                    <div class="col-md-12 mt-1">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered border-dark mb-0">
+                                        <thead>
+                                        <tr>
+                                            <th rowspan="2">S.No</th>
+                                            <th rowspan="2" style="width: 287px;">Property Name</th>
+                                            <th rowspan="2">Guest Name</th>
+                                            <th rowspan="2">Guest Contact No</th>
+                                            <th rowspan="2">Guest Email</th>
+                                            <th rowspan="2">Status</th>
+                                            <th rowspan="2">Room Number</th>
+                                            <th rowspan="2">Arrival Date</th>
+                                            <th rowspan="2">Check-in Time</th>
+                                            <th rowspan="2">Departure Date</th>
+                                            <th rowspan="2">Check-out Time</th>
+                                            <th rowspan="2">Room Categories</th>
+                                            <th rowspan="2">Meal Plans</th>
+                                            <th rowspan="2">Total Adults</th>
+                                            <th rowspan="2">Total Children</th>
+                                            <th rowspan="2">Total Infants</th>
+                                            <th rowspan="2">Pay At Hotel</th>
+                                            <th rowspan="2">No. of Rooms</th>
+                                            <th rowspan="2">Total Room Nights</th>
+
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        {% for paymentData in payments_success %}
+                                        <tr>
+                                            <td class="fw-bold">{{paymentData.id}}</td>
+                                            <td class="fw-bold">{{paymentData.property_name}}</td>
+                                            <td class="fw-bold">{{paymentData.guest_first_name}} {{paymentData.guest_last_name}}</td>
+                                            <td class="fw-bold">{{paymentData.guest_contact_number}}</td>
+                                            <td class="fw-bold">{{paymentData.guest_email_address}}</td>
+                                            <td class="fw-bold">Confirmed</td>
+                                            <td class="fw-bold">{% for roomNumber in paymentData.room_number_listView|join:", " %}{{roomNumber}}{% endfor %}
+                                            </td>
+                                            <td class="fw-bold">{{paymentData.check_in_date}}</td>
+                                            <td class="fw-bold">{{paymentData.check_in_time}}</td>
+                                            <td class="fw-bold">{{paymentData.check_out_date}}</td>
+                                            <td class="fw-bold">{{paymentData.check_out_time}}</td>
+                                            <td class="fw-bold">{% for roomCategories in paymentData.room_categories_listView|join:","%}{{roomCategories}}{% endfor %}
+                                            </td>
+                                            <td class="fw-bold">CP</td>
+                                            <td class="fw-bold">{{paymentData.total_adults}}</td>
+                                            <td class="fw-bold">{{paymentData.total_children}}</td>
+                                            <td class="fw-bold">{{paymentData.total_infants}}</td>
+                                            <td class="fw-bold">{{paymentData.amount}}</td>
+                                            <td class="fw-bold">{{paymentData.total_room}}</td>
+                                            <td class="fw-bold">{{paymentData.duration_of_stay}}</td>
+                                        </tr>
+                                        {% endfor %}
+                                        <tr>
+                                            <td colspan="8">No Data Found</td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">
+                <form action="{% url 'dashboard' %}" method="POST">
+                    {% csrf_token %}
+                    <div class="col-md-6 offset-md-5 mb-4">
+                        <div class="row">
+                            <div class="col-md-4 offset-md-1">
+                                <input type="text" class="form-control" name="payment_failure_date_from" id="payment_failure_date_from" value="{{failure_start_date}}">
+                            </div>
+                            <div class="col-md-1 justify-content-center">
+                                To
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" name="payment_failure_date_to" id="payment_failure_date_to" value="{{failure_end_date}}">
+                            </div>
+                            <div class="col-md-1">
+                                <input class="btn btn-primary searchData" type="submit" value="Search">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <div class="row">
+                    <div class="col-md-12 mt-1">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered border-dark mb-0">
+                                        <thead>
+                                        <tr>
+                                            <th rowspan="2">S.No</th>
+                                            <th rowspan="2" style="width: 287px;">Property Name</th>
+                                            <th rowspan="2">Guest Name</th>
+                                            <th rowspan="2">Guest Contact No</th>
+                                            <th rowspan="2">Guest Email</th>
+                                            <th rowspan="2">Status</th>
+                                            <th rowspan="2">Room Number</th>
+                                            <th rowspan="2">Arrival Date</th>
+                                            <th rowspan="2">Check-in Time</th>
+                                            <th rowspan="2">Departure Date</th>
+                                            <th rowspan="2">Check-out Time</th>
+                                            <th rowspan="2">Room Categories</th>
+                                            <th rowspan="2">Meal Plans</th>
+                                            <th rowspan="2">Total Adults</th>
+                                            <th rowspan="2">Total Children</th>
+                                            <th rowspan="2">Total Infants</th>
+                                            <th rowspan="2">Pay At Hotel</th>
+                                            <th rowspan="2">No. of Rooms</th>
+                                            <th rowspan="2">Total Room Nights</th>
+
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        {% for paymentFailureData in payment_failures %}
+                                        <tr>
+                                            <td class="fw-bold">{{paymentFailureData.id}}</td>
+                                            <td class="fw-bold">{{paymentFailureData.property_name}}</td>
+                                            <td class="fw-bold">{{paymentFailureData.guest_first_name}} {{paymentData.guest_last_name}}
+                                            </td>
+                                            <td class="fw-bold">{{paymentFailureData.guest_contact_number}}</td>
+                                            <td class="fw-bold">{{paymentFailureData.guest_email_address}}</td>
+                                            <td class="fw-bold">Failed</td>
+                                            <td class="fw-bold">{% for roomNumber in paymentFailureData.room_number_listView %}{{roomNumber}}{% endfor %}</td>
+                                            <td class="fw-bold">{{paymentFailureData.check_in_date}}</td>
+                                            <td class="fw-bold">{{paymentFailureData.check_in_time}}</td>
+                                            <td class="fw-bold">{{paymentFailureData.check_out_date}}</td>
+                                            <td class="fw-bold">{{paymentFailureData.check_out_time}}</td>
+                                            <td class="fw-bold">{% for roomCategories in paymentFailureData.room_categories_listView|join:","%}{{roomCategories}}{% endfor %}</td>
+                                            <td class="fw-bold">CP</td>
+                                            <td class="fw-bold">{{paymentFailureData.total_adults}}</td>
+                                            <td class="fw-bold">{{paymentFailureData.total_children}}</td>
+                                            <td class="fw-bold">{{paymentFailureData.total_infants}}</td>
+                                            <td class="fw-bold">{{paymentFailureData.amount}}</td>
+                                            <td class="fw-bold">{{paymentFailureData.total_room}}</td>
+                                            <td class="fw-bold">{{paymentFailureData.duration_of_stay}}</td>
+
+                                        </tr>
+                                        {% endfor %}
+                                        <tr>
+                                            <td colspan="8">No Data Found</td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab"></div>
+        </div>
+    </div>
+</main>
+{% endblock content %} {% block extra_scripts %}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script>
+    $(document).ready(function () {
+        $("#date_from").datepicker({
+            dateFormat: 'yy-mm-dd',
+
+            onSelect: function(dateText){
+                 var date = new Date(dateText);
+                 date.setDate(date.getDate() + 1);
+                 $("#date_to").datepicker("option","minDate", date);
+              }
+        })
+
+
+        $("#date_to").datepicker({
+            dateFormat: 'yy-mm-dd',
+            minDate: 0
+        })
+    });
+
+
+    $(document).ready(function () {
+        $("#payment_failure_date_from").datepicker({
+            dateFormat: 'yy-mm-dd',
+
+            onSelect: function(dateText){
+                 var date = new Date(dateText);
+                 date.setDate(date.getDate() + 1);
+                 $("#payment_failure_date_to").datepicker("option","minDate", date);
+              }
+        })
+
+
+        $("#payment_failure_date_to").datepicker({
+            dateFormat: 'yy-mm-dd',
+            minDate: 0
+        })
+    });
+
+</script>
+{% endblock extra_scripts %}

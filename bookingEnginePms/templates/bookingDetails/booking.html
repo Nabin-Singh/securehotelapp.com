@@ -1,0 +1,641 @@
+{% extends "dashboard/dashboard-base.html" %} {% block content %} {% load static %}
+<main class="content">
+    <div class="container-fluid p-0">
+
+        {% if messages %}
+        <div class="row mt-3">
+            <div class="col-md-12">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible" role="alert">
+                    <h5 class="text-{{ message.tags }} p-3 mb-0">{{ message }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="row mb-2">
+            <div class="col-12 col-md-10 text-start">
+                <h3>Booking Database</h3>
+            </div>
+
+            <div class="col-12 col-md-2 text-end">
+                <a id="addBookingDetailsBtn" class="btn btn-success" type="button" data-toggle="modal"
+                   data-target="#addBookingDetailsModel">
+                    <strong>Add Booking Details</strong>
+                </a>
+            </div>
+        </div>
+
+        <form action="../bookingData/{{hotel_id}}" method="POST">
+            {% csrf_token %}
+            <div class="col-md-6 offset-md-5 mb-4">
+                <div class="row">
+                    <div class="col-md-4 offset-md-1">
+                        <input type="text" class="form-control" name="date_from" id="date_from" value="{{booking_database_start_date}}">
+                    </div>
+                    <div class="col-md-1 justify-content-center">
+                        To
+                    </div>
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" name="date_to" id="date_to" value="{{booking_database_end_date}}">
+                    </div>
+                    <div class="col-md-1">
+                        <input class="btn btn-primary searchData" type="submit" value="Search">
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <div class="row">
+            <div class="col-md-12 mt-1">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered border-dark mb-0">
+                                <thead>
+                                <tr>
+                                    <th rowspan="2">S.No</th>
+                                    <th rowspan="2">Booking Date</th>
+                                    <th rowspan="2">Booking Email</th>
+                                    <th rowspan="2">Number Of Nigth</th>
+                                    <th rowspan="2">Check In Date</th>
+                                    <th rowspan="2">Check Out Date</th>
+                                    <th rowspan="2">Booking Payment Type</th>
+                                    <th rowspan="2">Total Rooms Booked</th>
+                                    <th rowspan="2">Total Amount</th>
+                                    <th rowspan="2">Adults</th>
+                                    <th rowspan="2">Children</th>
+                                    <th rowspan="2">Infants</th>
+                                    <th rowspan="2">Check In Time</th>
+                                    <th rowspan="2">Check Out Time</th>
+                                    <th rowspan="2">Room Number</th>
+                                    <th rowspan="2">Property Name</th>
+                                    <th rowspan="2">Room Categories</th>
+                                    <th rowspan="2">Meal Plan</th>
+                                    <th colspan="2" class="text-center">Action</th>
+                                </tr>
+                                <tr>
+                                    <th style="width: 5%;">Edit</th>
+                                    <th style="width: 5%;">Delete</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {% for allBooking in all_booking %}
+                                <tr>
+                                    <td class="fw-bold">{{allBooking.id}}</td>
+                                    <td class="fw-bold">{{allBooking.booking_date}}</td>
+                                    <td class="fw-bold">{{allBooking.booking_email}}</td>
+                                    <td class="fw-bold">{{allBooking.duration_of_stay}}</td>
+                                    <td class="fw-bold">{{allBooking.check_in_date}}</td>
+                                    <td class="fw-bold">{{allBooking.check_out_date}}</td>
+                                    <td class="fw-bold">{{allBooking.booking_payment_type}}</td>
+                                    <td class="fw-bold">{{allBooking.total_rooms_booked}}</td>
+                                    <td class="fw-bold">{{allBooking.total_amount|floatformat:"1"}}</td>
+                                    <td class="fw-bold">{{allBooking.adults}}</td>
+                                    <td class="fw-bold">{{allBooking.children}}</td>
+                                    <td class="fw-bold">{{allBooking.infants}}</td>
+                                    <td class="fw-bold">{{allBooking.check_in_time}}</td>
+                                    <td class="fw-bold">{{allBooking.check_out_time}}</td>
+                                    <td class="fw-bold">{{allBooking.room_number}}</td>
+                                    <td class="fw-bold">{{allBooking.property_name}}</td>
+                                    <td class="fw-bold">{{allBooking.room_categories}}</td>
+                                    <td class="fw-bold">{{allBooking.meal_plan}}</td>
+                                    <td>
+                                        <a class="btn btn-primary editBookingDetails" onclick="editBookingDetailFunction('{{allBooking.id}}','{{allBooking.hotel_id}}')"
+                                           style="padding: .25rem .5rem;">
+                                            <i class="align-middle" data-feather="edit"></i>
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <a class="btn btn-danger deleteBookingDetails"
+                                           onclick="deleteBookingDetailsFunction('{{allBooking.id}}','{{allBooking.hotel_id}}','{{allBooking.guests}}')"
+                                           style="padding: .25rem .5rem;">
+                                            <i class="align-middle" data-feather="trash-2"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                                <tr>
+                                    <td colspan="8">No Data Found</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="updateBookingDetailsModel" class="modal fade" tabindex="-1"
+             aria-labelledby="updateBookingDetailsModelLabel" aria-hidden="true">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">
+                            <strong>Update Booking Details</strong>
+                        </h4>
+                        <a class="text-dark closeModel">
+                            <h2 class="mb-0"><strong>&times;</strong></h2>
+                        </a>
+                    </div>
+                    <div class="modal-body">
+                        <form action="{% url 'updateBookingDetails' %}" method="POST">
+                            {% csrf_token %}
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="booking_date">Booking Date :</label>
+                                    <input type="text" class="form-control" name="booking_date" id="booking_date"
+                                           placeholder="Enter booking date" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="booking_email">Booking Email :</label>
+                                    <input type="text" class="form-control" name="booking_email" id="booking_email"
+                                           placeholder="Enter booking email" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="number_of_nigth">Number Of Nigth :</label>
+                                    <input type="text" class="form-control" name="number_of_nigth" id="number_of_nigth"
+                                           placeholder="Enter number of nigth" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="check_in_date">Check In Date :</label>
+                                    <input type="text" class="form-control" name="check_in_date" id="check_in_date"
+                                           placeholder="Enter check in date" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="check_out_date">Check Out Date :</label>
+                                    <input type="text" class="form-control" name="check_out_date" id="check_out_date"
+                                           placeholder="Enter check out date" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="booking_payment_type">Booking Payment Type :</label>
+                                    <input type="text" class="form-control" name="booking_payment_type"
+                                           id="booking_payment_type" placeholder="Enter booking payment type"
+                                           required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="total_rooms_booked">Total Rooms Booked :</label>
+                                    <input type="text" class="form-control" name="total_rooms_booked"
+                                           id="total_rooms_booked" placeholder="Enter total rooms booked" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="total_amount">Total Amount :</label>
+                                    <input type="text" class="form-control" name="total_amount" id="total_amount"
+                                           placeholder="Enter total amount" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="adults">Adults :</label>
+                                    <input type="text" class="form-control" name="adults" id="adults"
+                                           placeholder="Enter adults" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="children">Children :</label>
+                                    <input type="text" class="form-control" name="children" id="children"
+                                           placeholder="Enter children" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="infants">Infants :</label>
+                                    <input type="text" class="form-control" name="infants" id="infants"
+                                           placeholder="Enter infants" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="check_in_time">Check In Time :</label>
+                                    <input type="text" class="form-control" name="check_in_time" id="check_in_time"
+                                           placeholder="Enter check in time" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="check_out_time">Check Out Time :</label>
+                                    <input type="text" class="form-control" name="check_out_time" id="check_out_time"
+                                           placeholder="Enter check out time" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="room_number">Room Number :</label>
+                                    <input type="text" class="form-control" name="room_number" id="room_number"
+                                           placeholder="Enter room number" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="property_name">Property Name :</label>
+                                    <input type="text" class="form-control" name="property_name" id="property_name"
+                                           placeholder="Enter property name" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="room_categories">Room Categories :</label>
+                                    <input type="text" class="form-control" name="room_categories" id="room_categories"
+                                           placeholder="Enter room categories" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="meal_plan">Meal Plan :</label>
+                                    <input type="text" class="form-control" name="meal_plan" id="meal_plan"
+                                           placeholder="Enter meal plan" required="">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12">
+
+                                    <input type="hidden" name="update_hotel_id" id="update_hotel_id" value="">
+                                    <input type="hidden" name="update_guest_id" id="update_guest_id" value="">
+                                    <input type="hidden" name="update_booking_id" id="update_booking_id" value="">
+
+                                    <input class="btn btn-success w-100" type="submit" value="Update Booking Details">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- add Booking plan Booking details -->
+        <div id="addTaxDetailsModel" class="modal fade" tabindex="-1" aria-labelledby="addTaxDetailsModelLabel"
+             aria-hidden="true">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">
+                            <strong>Add Booking Details</strong>
+                        </h4>
+                        <a class="text-dark closeModel">
+                            <h2 class="mb-0"><strong>&times;</strong></h2>
+                        </a>
+                    </div>
+                    <div class="modal-body">
+                        <form action="{% url 'addBookingDetails' %}?hotel_id={{hotel_id}}" method="POST">
+                            {% csrf_token %}
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_guest_first_name">Guest First Name :</label>
+                                    <input type="text" class="form-control" name="add_guest_first_name" id="add_guest_first_name"
+                                           placeholder="Enter guest first name" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_guest_last_name">Guest Last Name :</label>
+                                    <input type="text" class="form-control" name="add_guest_last_name" id="add_guest_last_name"
+                                           placeholder="Enter guest last name" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_guest_contact_number">Guest Contact Number :</label>
+                                    <input type="text" class="form-control" name="add_guest_contact_number" id="add_guest_contact_number"
+                                           placeholder="Enter guest contact number" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_guest_email_address">Guest Email Address :</label>
+                                    <input type="text" class="form-control" name="add_guest_email_address" id="add_guest_email_address"
+                                           placeholder="Enter guest email address" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_guest_special_requests">Guest Special Requests :</label>
+                                    <input type="text" class="form-control" name="add_guest_special_requests" id="add_guest_special_requests"
+                                           placeholder="Enter guest special requests" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_booking_date">Booking Date :</label>
+                                    <input type="text" class="form-control" name="add_booking_date" id="add_booking_date"
+                                           placeholder="Enter booking date" required="">
+                                </div>
+                            </div>
+
+<!--                            <div class="row mb-3">-->
+<!--                                <div class="col-md-12">-->
+<!--                                    <label class="form-label" for="add_booking_email">Booking Email :</label>-->
+<!--                                    <input type="text" class="form-control" name="add_booking_email" id="add_booking_email"-->
+<!--                                           placeholder="Enter booking email" required="">-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_number_of_nigth">Number Of Nigth :</label>
+                                    <input type="text" class="form-control" name="add_number_of_nigth" id="add_number_of_nigth"
+                                           placeholder="Enter number of nigth" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_check_in_date">Check In Date :</label>
+                                    <input type="text" class="form-control" name="add_check_in_date" id="add_check_in_date"
+                                           placeholder="Enter check in date" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_check_out_date">Check Out Date :</label>
+                                    <input type="text" class="form-control" name="add_check_out_date" id="add_check_out_date"
+                                           placeholder="Enter check out date" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_booking_payment_type">Booking Payment Type :</label>
+                                    <input type="text" class="form-control" name="add_booking_payment_type"
+                                           id="add_booking_payment_type" placeholder="Enter booking payment type"
+                                           required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_total_rooms_booked">Total Rooms Booked :</label>
+                                    <input type="text" class="form-control" name="add_total_rooms_booked"
+                                           id="add_total_rooms_booked" placeholder="Enter total rooms booked" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_taxable_amount">Taxable Amount :</label>
+                                    <input type="text" class="form-control" name="add_taxable_amount"
+                                           id="add_taxable_amount" placeholder="Enter taxable amount" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_total_tax">Total tax :</label>
+                                    <input type="text" class="form-control" name="add_total_tax"
+                                           id="add_total_tax" placeholder="Enter total tax" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_total_amount">Total Amount :</label>
+                                    <input type="text" class="form-control" name="add_total_amount" id="add_total_amount"
+                                           placeholder="Enter total amount" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_adults">Adults :</label>
+                                    <input type="text" class="form-control" name="add_adults" id="add_adults"
+                                           placeholder="Enter adults" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_children">Children :</label>
+                                    <input type="text" class="form-control" name="add_children" id="add_children"
+                                           placeholder="Enter children" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_infants">Infants :</label>
+                                    <input type="text" class="form-control" name="add_infants" id="add_infants"
+                                           placeholder="Enter infants" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_check_in_time">Check In Time :</label>
+                                    <input type="text" class="form-control" name="add_check_in_time" id="add_check_in_time"
+                                           placeholder="Enter check in time" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_check_out_time">Check Out Time :</label>
+                                    <input type="text" class="form-control" name="add_check_out_time" id="add_check_out_time"
+                                           placeholder="Enter check out time" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_room_number">Room Number :</label>
+                                    <input type="text" class="form-control" name="add_room_number" id="add_room_number"
+                                           placeholder="Enter room number" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_property_name">Property Name :</label>
+                                    <input type="text" class="form-control" name="add_property_name" id="add_property_name"
+                                           placeholder="Enter property name" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_room_categories">Room Categories :</label>
+                                    <input type="text" class="form-control" name="add_room_categories" id="add_room_categories"
+                                           placeholder="Enter room categories" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_meal_plan">Meal Plan :</label>
+                                    <input type="text" class="form-control" name="add_meal_plan" id="add_meal_plan" placeholder="Enter meal plan" required="">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <input type="hidden" name="add_hotel_id" id="add_hotel_id" value="">
+                                    <input class="btn btn-success w-100" type="submit" value="Submit Booking Details">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="deleteBookingPalnModal" class="modal fade show" aria-modal="true">
+            <div class="modal-dialog modal-confirm">
+                <div class="modal-content">
+                    <div class="modal-header flex-column">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round" class="feather feather-x material-icons"
+                                 style="height:46px; width: 46px; margin-top: 12px; color: #f15e5e;">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h4 class="modal-title w-100">Are you sure?</h4>
+                    </div>
+                    <div class="modal-body">
+                        <p>Do you really want to delete these records? This process cannot be revert back.</p>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <form action="{% url 'deleteBookingById' %}" method="POST">
+                            {% csrf_token %}
+                            <input type="hidden" name="del_hotel_id" id="del_hotel_id" value="">
+                            <input type="hidden" name="del_booking_id" id="del_booking_id" value="">
+                            <input type="hidden" name="del_guest_id" id="del_guest_id" value="">
+                            <button type="button" class="btn btn-secondary closeModel">Cancel</button>
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</main>
+{% endblock content %} {% block extra_scripts %}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script>
+    $('#addBookingDetailsBtn').on('click', function() {
+        $('#addTaxDetailsModel').modal('show');
+    });
+
+    $('.closeModel').on('click', function() {
+        $('#updateBookingDetailsModel').modal('hide');
+        $('#deleteBookingPalnModal').modal('hide');
+        $('#addTaxDetailsModel').modal('hide');
+    });
+
+    function editBookingDetailFunction(booking_ID,hotels_ID) {
+        $.ajax({
+            type: "POST",
+            url: "{% url 'getSingleBookingDetailsByBookingID' %}",
+            headers: {
+                'X-CSRFToken': '{{csrf_token}}'
+            },
+            data: {
+                'booking_id': booking_ID,
+                'hotels_id': hotels_ID
+            },
+            success: function(response) {
+                //console.log(response.details[0].id);
+                $('#booking_date').val(response.details[0].booking_date);
+                $('#booking_email').val(response.details[0].booking_email);
+                $('#number_of_nigth').val(response.details[0].duration_of_stay);
+                $('#check_in_date').val(response.details[0].check_in_date);
+                $('#check_out_date').val(response.details[0].check_out_date);
+                $('#booking_payment_type').val(response.details[0].booking_payment_type);
+                $('#total_rooms_booked').val(response.details[0].total_rooms_booked);
+                $('#total_amount').val(response.details[0].total_amount);
+                $('#adults').val(response.details[0].adults);
+                $('#children').val(response.details[0].children);
+                $('#infants').val(response.details[0].infants);
+                $('#check_in_time').val(response.details[0].check_in_time);
+                $('#check_out_time').val(response.details[0].check_out_time);
+                $('#room_number').val(response.details[0].room_number);
+                $('#property_name').val(response.details[0].property_name);
+                $('#room_categories').val(response.details[0].room_categories);
+                $('#meal_plan').val(response.details[0].meal_plan);
+
+                $('#update_hotel_id').val(hotels_ID);
+                $('#update_booking_id').val(booking_ID);
+                $('#update_guest_id').val(response.details[0].guests);
+                $('#updateBookingDetailsModel').modal('show');
+            },
+            error: function () {
+                console.log("error");
+            }
+        });
+    }
+
+    function deleteBookingDetailsFunction(booking_ID,hotels_ID,guest_ID) {
+        $('#del_booking_id').val(booking_ID);
+        $('#del_hotel_id').val(hotels_ID);
+        $('#del_guest_id').val(guest_ID);
+        $('#deleteBookingPalnModal').modal('show');
+    }
+
+
+</script>
+<script>
+    $(document).ready(function () {
+        $("#date_from").datepicker({
+            dateFormat: 'yy-mm-dd',
+
+            onSelect: function(dateText){
+                 var date = new Date(dateText);
+                 date.setDate(date.getDate() + 1);
+                 $("#date_to").datepicker("option","minDate", date);
+              }
+        })
+
+        $("#date_to").datepicker({
+            dateFormat: 'yy-mm-dd',
+            minDate: 0
+        })
+    });
+
+</script>
+{% endblock extra_scripts %}

@@ -1,0 +1,285 @@
+{% extends "dashboard/dashboard-base.html" %} {% block content %}{% load static %}
+<main class="content">
+    <div class="container-fluid p-0">
+        <div class="row mb-2">
+            <div class="col-md-12 text-start">
+                <h1 class="h3 page-heading"></h1>
+            </div>
+        </div>
+    </div>
+
+    {% if messages %}
+    <div class="row mt-2">
+        <div class="col-md-12">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible" role="alert">
+                <h5 class="text-{{ message.tags }} p-3 mb-0">{{ message }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="row">
+        <div class="col-12 col-xl-12 col-md-12 col-sm-12 p-3">
+            <div class="card px-3">
+                <div class="tab-content">
+                    <div class="tab-pane py-0 px-0 active" id="Property-Details-1" role="tabpanel">
+                        <div class="card">
+                            <div class="card-body">
+
+                                <div class="propertyDetails" style="width:75%;">
+                                    <div class="row" style="border-top: 1px solid black; border-bottom: 1px solid black;">
+                                        <div class="col-md-9 text-start mt-1 mb-1">
+                                            <h6 class="mt-1"><strong>Property Chain Details</strong></h6>
+                                        </div>
+                                        <div class="col-md-3 text-end mt-1 mb-1">
+                                            <b>
+                                                <a id="propertyChainDetailsBtn" class="text-danger" type="button" data-toggle="modal" data-target="#propertyChainDetailsModel">
+                                                    <i class="align-middle" data-feather="edit"></i>
+                                                </a>
+                                            </b>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="border-bottom: 1px solid black;">
+                                        <div class="col-md-12">
+                                            <table class="table mt-1">
+                                                <tr>
+                                                    <th style="width: 20%;">Name :</th>
+                                                    <td colspan="3">
+                                                        <span id="chainName"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th style="width: 20%;">Contact Number :</th>
+                                                    <td colspan="3">
+                                                        <span id="chainContact"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th style="width: 20%;">Email Address :</th>
+                                                    <td colspan="3">
+                                                        <span id="chainEmail"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th style="width: 20%;">Website Url :</th>
+                                                    <td colspan="3">
+                                                        <span id="chainWebsite"></span>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="propertyAddressDetails" style="width:75%;">
+                                    <div class="row" style="border-bottom: 1px solid black;">
+                                        <div class="col-md-12 text-start mt-1 mb-1">
+                                            <h6 class="mt-1"><strong>Property Address details</strong></h6>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="border-bottom: 1px solid black;">
+                                        <div class="col-md-12">
+                                            <table class="table mt-1">
+                                                <tr>
+                                                    <th style="width: 20%;">Address Line 1 :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="chainAddressLine1"></span>
+                                                    </td>
+                                                    <th style="width: 20%;">Address Line 2 :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="chainAddressLine2"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th style="width: 20%;">City :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="chainCity"></span>
+                                                    </td>
+                                                    <th style="width: 20%;">State :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="chainState"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <th style="width: 20%;">Country :</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="chainCountry"></span>
+                                                    </td>
+                                                    <th style="width: 20%;">Zipcode:</th>
+                                                    <td style="width: 30%;">
+                                                        <span id="chainZipcode"></span>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="hiddenElements">
+                                    <input type="hidden" name="hotel_chain_id" id="hotel_chain_id" value="{{ ChainID }}">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Property Chain Details Modal -->
+    <div class="modal fade" id="propertyChainDetailsModel" tabindex="-1" aria-labelledby="propertyChainDetailsModelLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <strong>Property Chain Details</strong>
+                    </h4>
+                    <a class="text-dark closeModel">
+                        <h2 class="mb-0"><strong>&times;</strong></h2>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form action="{% url 'savePropertyChain' %}" method="POST">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="hotel_chain_name">Name:</label>
+                                <input type="text" class="form-control" id="hotel_chain_name" name="hotel_chain_name" placeholder="Enter Name" required="" maxlength="45">
+                            </div>
+
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="hotel_chain_contact_number">Contact Number:</label>
+                                <input type="text" class="form-control" id="hotel_chain_contact_number" name="hotel_chain_contact_number" placeholder="Enter Contact Number" required="" maxlength="10">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="hotel_chain_email_address">Email Address:</label>
+                                <input type="text" class="form-control" id="hotel_chain_email_address" name="hotel_chain_email_address" placeholder="Enter Email Address" required="">
+                            </div>
+
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="hotel_chain_website">Website:</label>
+                                <input type="text" class="form-control" id="hotel_chain_website" name="hotel_chain_website" placeholder="Enter Website" required="">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-12">
+                                <label class="form-label" for="address_line1">Address Line 1:</label>
+                                <input type="text" class="form-control" id="address_line1" name="address_line1" placeholder="Enter Address Line 1" required="" maxlength="100">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-12">
+                                <label class="form-label" for="address_line2">Address Line 2:</label>
+                                <input type="text" class="form-control" id="address_line2" name="address_line2" placeholder="Enter Address Line 2" required="" maxlength="100">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="city">City:</label>
+                                <input type="text" class="form-control" id="city" name="city" placeholder="Enter City" required="">
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="state">State:</label>
+                                <input type="text" class="form-control" id="state" name="state" placeholder="Enter State" required="">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="country">Country:</label>
+                                <input type="text" class="form-control" id="country" name="country" placeholder="Enter Country" required="">
+                            </div>
+                            <div class="mb-3 col-md-6">
+                                <label class="form-label" for="zipcode">Pincode / Zipcode:</label>
+                                <input type="text" class="form-control" id="zipcode" name="zipcode" placeholder="Enter Pincode / Zipcode" required="">
+                            </div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-md-12">
+                                <input type="hidden" name="hotel_chain_id" id="hotel_chain_id" value="{{ ChainID }}">
+                                <input class="btn btn-primary w-100" type="submit" value="Save Property Chain Details">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+{% endblock content %}{% block extra_scripts %}
+<script>
+    $(document).ready(function() {
+        var chain_id = $('#hotel_chain_id').val();
+
+        if (chain_id != '' && chain_id != 0) {
+
+            $('.page-heading').html("Update Property Chain");
+
+            $.ajax({
+                method: "GET",
+                url: "{% url 'getPropertyChainDataByChainID' %}",
+                data: {
+                    "chain_id": chain_id
+                },
+                success: function(data) {
+                    var details = JSON.stringify(data);
+                    var obj = JSON.parse(details);
+
+                    $('#chainName').html(obj.details[0].hotel_chain_name);
+                    $('#chainContact').html(obj.details[0].hotel_chain_contact_number);
+                    $('#chainEmail').html(obj.details[0].hotel_chain_email_address);
+                    $('#chainWebsite').html(obj.details[0].hotel_chain_website);
+                    $('#chainAddressLine1').html(obj.details[0].address_line1);
+                    $('#chainAddressLine2').html(obj.details[0].address_line2);
+                    $('#chainCity').html(obj.details[0].city);
+                    $('#chainState').html(obj.details[0].state);
+                    $('#chainCountry').html(obj.details[0].country);
+                    $('#chainZipcode').html(obj.details[0].zipcode);
+
+                    $('#hotel_chain_name').val(obj.details[0].hotel_chain_name);
+                    $('#hotel_chain_contact_number').val(obj.details[0].hotel_chain_contact_number);
+                    $('#hotel_chain_email_address').val(obj.details[0].hotel_chain_email_address);
+                    $('#hotel_chain_website').val(obj.details[0].hotel_chain_website);
+                    $('#address_line1').val(obj.details[0].address_line1);
+                    $('#address_line2').val(obj.details[0].address_line2);
+                    $('#city').val(obj.details[0].city);
+                    $('#state').val(obj.details[0].state);
+                    $('#country').val(obj.details[0].country);
+                    $('#zipcode').val(obj.details[0].zipcode);
+
+                    $('#hotel_chain_id').val(obj.details[0].id);
+
+                },
+                error: function(XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest);
+                    console.log(textStatus);
+                    console.log(errorThrown);
+                }
+            });
+
+        } else {
+            $('.page-heading').html("Create A New Property Chain");
+        }
+    });
+
+    $('#propertyChainDetailsBtn').on('click', function() {
+        $('#propertyChainDetailsModel').modal('show');
+    });
+
+    $('.closeModel').on('click', function() {
+        $('#propertyChainDetailsModel').modal('hide');
+    });
+</script>
+{% endblock extra_scripts %}

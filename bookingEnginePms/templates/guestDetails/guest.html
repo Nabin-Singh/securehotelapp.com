@@ -1,0 +1,394 @@
+{% extends "dashboard/dashboard-base.html" %} {% block content %} {% load static %}
+<main class="content">
+    <div class="container-fluid p-0">
+
+        {% if messages %}
+        <div class="row mt-3">
+            <div class="col-md-12">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible" role="alert">
+                    <h5 class="text-{{ message.tags }} p-3 mb-0">{{ message }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="row mb-2">
+            <div class="col-12 col-md-10 text-start">
+                <h3>Guests</h3>
+            </div>
+            <div class="col-12 col-md-2 text-end">
+                <a id="addGuestDetailsBtn" class="btn btn-success" type="button" data-toggle="modal"
+                   data-target="#addGuestDetailsModel">
+                    <strong>Add Guest Details</strong>
+                </a>
+            </div>
+        </div>
+
+        <form action="../guestDetails/{{hotel_id}}" method="POST">
+            {% csrf_token %}
+            <div class="col-md-6 offset-md-5 mb-4">
+                <div class="row">
+                    <div class="col-md-4 offset-md-1">
+                        <input type="text" class="form-control" name="date_from" id="date_from" value="{{guest_detail_start_date}}">
+                    </div>
+                    <div class="col-md-1 justify-content-center">
+                        To
+                    </div>
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" name="date_to" id="date_to" value="{{guest_detail_end_date}}">
+                    </div>
+                    <div class="col-md-1">
+                        <input class="btn btn-primary searchData" type="submit" value="Search">
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <div class="row">
+            <div class="col-md-12 mt-1">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered border-dark mb-0">
+                                <thead>
+                                <tr>
+                                    <th rowspan="2">S.No</th>
+                                    <th rowspan="2">Guest First Name</th>
+                                    <th rowspan="2">Guest Last Name</th>
+                                    <th rowspan="2">Guest Contact Number</th>
+                                    <th rowspan="2">Guest Email Address</th>
+                                    <th rowspan="2">Guest Special Requests</th>
+                                    <th rowspan="2">Guest Booking Date</th>
+                                    <th rowspan="2">Guest Checkout Date</th>
+                                    <th colspan="2" class="text-center">Action</th>
+                                </tr>
+                                <tr>
+                                    <th style="width: 5%;">Edit</th>
+                                    <th style="width: 5%;">Delete</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {% for allGuest in get_all_guest %}
+                                <tr>
+                                    <td class="fw-bold">{{allGuest.id}}</td>
+                                    <td class="fw-bold">{{allGuest.guest_first_name}}</td>
+                                    <td class="fw-bold">{{allGuest.guest_last_name}}</td>
+                                    <td class="fw-bold">{{allGuest.guest_contact_number}}</td>
+                                    <td class="fw-bold">{{allGuest.guest_email_address}}</td>
+                                    <td class="fw-bold">{{allGuest.guest_special_requests}}</td>
+                                    <td class="fw-bold">{{allGuest.guest_booking_date}}</td>
+                                    <td class="fw-bold">{{allGuest.guest_checkout_date}}</td>
+
+                                    <td>
+                                        <a class="btn btn-primary editGuestDetails" onclick="editGuestDetailFunction('{{allGuest.id}}','{{allGuest.hotel_id}}')"
+                                           style="padding: .25rem .5rem;">
+                                            <i class="align-middle" data-feather="edit"></i>
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <a class="btn btn-danger deleteGuestDetails"
+                                           onclick="deleteGuestDetailsFunction('{{allGuest.id}}','{{allGuest.hotel_id}}')"
+                                           style="padding: .25rem .5rem;">
+                                            <i class="align-middle" data-feather="trash-2"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                                <tr>
+                                    <td colspan="8">No Data Found</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="updateGuestDetailsModel" class="modal fade" tabindex="-1"
+             aria-labelledby="updateGuestDetailsModelLabel" aria-hidden="true">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">
+                            <strong>Update Guest Details</strong>
+                        </h4>
+                        <a class="text-dark closeModel">
+                            <h2 class="mb-0"><strong>&times;</strong></h2>
+                        </a>
+                    </div>
+                    <div class="modal-body">
+                        <form action="{% url 'updateGuestDetails' %}" method="POST">
+                            {% csrf_token %}
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_guest_first_name">Guest First Name :</label>
+                                    <input type="text" class="form-control" name="update_guest_first_name" id="update_guest_first_name"
+                                           placeholder="Enter guest first name" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_guest_last_name">Guest Last Name :</label>
+                                    <input type="text" class="form-control" name="update_guest_last_name" id="update_guest_last_name"
+                                           placeholder="Enter guest last name" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_guest_contact_number">Guest Contact Number :</label>
+                                    <input type="text" class="form-control" name="update_guest_contact_number" id="update_guest_contact_number"
+                                           placeholder="Enter guest contact number" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_guest_email_address">Guest Email Address :</label>
+                                    <input type="text" class="form-control" name="update_guest_email_address" id="update_guest_email_address"
+                                           placeholder="Enter guest email address" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_guest_special_requests">Guest Special Requests :</label>
+                                    <input type="text" class="form-control" name="update_guest_special_requests"
+                                           id="update_guest_special_requests" placeholder="Enter guest special requests"
+                                           required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_guest_booking_date">Guest Booking Date :</label>
+                                    <input type="text" class="form-control" name="update_guest_booking_date"
+                                           id="update_guest_booking_date" placeholder="Enter guest booking date"
+                                           required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="update_guest_checkout_date">Guest Checkout Date :</label>
+                                    <input type="text" class="form-control" name="update_guest_checkout_date"
+                                           id="update_guest_checkout_date" placeholder="Enter guest checkout date"
+                                           required="">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <input type="hidden" name="update_hotel_id" id="update_hotel_id" value="">
+                                    <input type="hidden" name="update_guest_id" id="update_guest_id" value="">
+                                    <input class="btn btn-success w-100" type="submit" value="Update Guest Details">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- add Guest plan Guest details -->
+        <div id="addGuestDetailsModel" class="modal fade" tabindex="-1" aria-labelledby="addGuestDetailsModelLabel"
+             aria-hidden="true">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">
+                            <strong>Add Guest Details</strong>
+                        </h4>
+                        <a class="text-dark closeModel">
+                            <h2 class="mb-0"><strong>&times;</strong></h2>
+                        </a>
+                    </div>
+                    <div class="modal-body">
+                        <form action="{% url 'addGuestDetails' %}" method="POST">
+                            {% csrf_token %}
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_guest_first_name">Guest First Name :</label>
+                                    <input type="text" class="form-control" name="add_guest_first_name" id="add_guest_first_name"
+                                           placeholder="Enter guest first name" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_guest_last_name">Guest Last Name :</label>
+                                    <input type="text" class="form-control" name="add_guest_last_name" id="add_guest_last_name"
+                                           placeholder="Enter guest last name" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_guest_contact_number">Guest Contact Number :</label>
+                                    <input type="text" class="form-control" name="add_guest_contact_number" id="add_guest_contact_number"
+                                           placeholder="Enter guest contact number" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_guest_email_address">Guest Email Address :</label>
+                                    <input type="text" class="form-control" name="add_guest_email_address" id="add_guest_email_address"
+                                           placeholder="Enter guest email address" required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_guest_special_requests">Guest Special Requests :</label>
+                                    <input type="text" class="form-control" name="add_guest_special_requests"
+                                           id="add_guest_special_requests" placeholder="Enter guest special requests"
+                                           required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_guest_booking_date">Guest Booking Date :</label>
+                                    <input type="text" class="form-control" name="add_guest_booking_date"
+                                           id="add_guest_booking_date" placeholder="Enter guest booking date"
+                                           required="">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label" for="add_guest_checkout_date">Guest Checkout Date :</label>
+                                    <input type="text" class="form-control" name="add_guest_checkout_date"
+                                           id="add_guest_checkout_date" placeholder="Enter guest checkout date"
+                                           required="">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    {% for data0 in get_all_guest %}
+                                    <input type="hidden" name="add_hotel_id" id="add_hotel_id" value="{{ data0.hotel_id }}">
+                                    {% endfor %}
+                                    <input class="btn btn-success w-100" type="submit" value="Submit Guest Details">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="deleteGuestDetailsModal" class="modal fade show" aria-modal="true">
+            <div class="modal-dialog modal-confirm">
+                <div class="modal-content">
+                    <div class="modal-header flex-column">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round" class="feather feather-x material-icons"
+                                 style="height:46px; width: 46px; margin-top: 12px; color: #f15e5e;">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h4 class="modal-title w-100">Are you sure?</h4>
+                    </div>
+                    <div class="modal-body">
+                        <p>Do you really want to delete these records? This process cannot be revert back.</p>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <form action="{% url 'deleteGuestById' %}" method="POST">
+                            <input type="hidden" name="csrfmiddlewaretoken" value="DB659vY5rq0S0pRnZSs8KiCeTzgIPnYLZDjOla229tVpzDUyNfssJ5tTH8UadPxZ">
+                            <input type="hidden" name="del_hotel_id" id="del_hotel_id" value="">
+                            <input type="hidden" name="del_guest_id" id="del_guest_id" value="">
+                            <button type="button" class="btn btn-secondary closeModel">Cancel</button>
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</main>
+{% endblock content %} {% block extra_scripts %}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script>
+    $('#addGuestDetailsBtn').on('click', function() {
+        $('#addGuestDetailsModel').modal('show');
+    });
+
+    $('.closeModel').on('click', function() {
+        $('#updateGuestDetailsModel').modal('hide');
+        $('#deleteGuestDetailsModal').modal('hide');
+        $('#addGuestDetailsModel').modal('hide');
+    });
+
+    function editGuestDetailFunction(guest_ID,hotels_ID) {
+        $.ajax({
+            type: "POST",
+            url: "{% url 'getSingleGuestDetailsByGuestID' %}",
+            headers: {
+                'X-CSRFToken': '{{csrf_token}}'
+            },
+            data: {
+                'guest_id': guest_ID,
+                'hotels_id': hotels_ID
+            },
+            success: function(response) {
+                //console.log(response.details[0]);
+                $('#update_guest_first_name').val(response.details[0].guest_first_name);
+                $('#update_guest_last_name').val(response.details[0].guest_last_name);
+                $('#update_guest_contact_number').val(response.details[0].guest_contact_number);
+                $('#update_guest_email_address').val(response.details[0].guest_email_address);
+                $('#update_guest_special_requests').val(response.details[0].guest_special_requests);
+                $('#update_guest_booking_date').val(response.details[0].guest_booking_date);
+                $('#update_guest_checkout_date').val(response.details[0].guest_checkout_date);
+
+                $('#update_hotel_id').val(hotels_ID);
+                $('#update_guest_id').val(guest_ID);
+                $('#updateGuestDetailsModel').modal('show');
+            },
+            error: function () {
+                console.log("error");
+            }
+        });
+
+    }
+
+    function deleteGuestDetailsFunction(guest_ID,hotels_ID) {
+        $('#del_guest_id').val(guest_ID);
+        $('#del_hotel_id').val(hotels_ID);
+        $('#deleteGuestDetailsModal').modal('show');
+    }
+</script>
+<script>
+    $(document).ready(function () {
+        $("#date_from").datepicker({
+            dateFormat: 'yy-mm-dd',
+
+            onSelect: function(dateText){
+                 var date = new Date(dateText);
+                 date.setDate(date.getDate() + 1);
+                 $("#date_to").datepicker("option","minDate", date);
+              }
+        })
+
+        $("#date_to").datepicker({
+            dateFormat: 'yy-mm-dd',
+            minDate: 0
+        })
+    });
+
+</script>
+{% endblock extra_scripts %}

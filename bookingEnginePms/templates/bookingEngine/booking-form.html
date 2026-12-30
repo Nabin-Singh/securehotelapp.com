@@ -1,0 +1,169 @@
+{% extends "bookingEngine/booking-base.html" %}{% block content %}{% load static %} {% block extra_csslink %}
+{% load humanize %}
+<link rel="stylesheet" href="{% static 'BookingEngine/css/form.css'%}"> {% endblock extra_csslink %}
+<main>
+    <section class="custom-bg">
+        <div class="v2-hom-search">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 col-lg-12 col-xl-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="ima-check-availability">
+                            <div class="row">
+                                <div class="col-12 col-xl-8 col-lg-8 col-md-8 col-sm-12 col-xs-12 marginBottom">
+                                    <div class="tour_right ima-roomBox-border">
+                                        <h3>Guest Information</h3>
+<!--                                        <form action="{% url 'guestInfo' %}" method="post" class="bookingForm">-->
+                                        <form action="#" method="post" class="bookingForm">
+                                            {% csrf_token %}
+                                            <div class="row">
+                                                <div class="col-12 col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 mb-2">
+                                                    <label class="label-text">First Name <span class="text-danger">*</span></label>
+                                                    <div class="form-group">
+                                                        <input type="text" id="guest_first_name" name="guest_first_name" placeholder="Enter Your First Name" required>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 mb-2">
+                                                    <label class="label-text">Last Name <span class="text-danger">*</span></label>
+                                                    <div class="form-group">
+                                                        <input type="text" id="guest_last_name" name="guest_last_name" placeholder="Enter Your Last Name" required>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-12 col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 mb-2">
+                                                    <label class="label-text">Email Address <span class="text-danger">*</span></label>
+                                                    <div class="form-group">
+                                                        <input type="text" id="guest_email_id" name="guest_email_id"  placeholder="Enter Your Email Address" required>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12 mb-2">
+                                                    <label class="label-text">Contact Number <span class="text-danger">*</span></label>
+                                                    <div class="form-group">
+                                                        <input type="text" id="guest_phone_number" name="guest_phone_number" placeholder="Enter Your Contact Number" required>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-12 col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12 mb-1">
+                                                    <label class="label-text">Special Requests<span class="text-danger">*</span></label>
+                                                    <div class="form-group">
+                                                        <textarea id="special_requests" name="special_requests" placeholder="Ex. Pick & Drop Details, Check-In Iime, Special Requests etc."></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-12 col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input me-2" type="checkbox" value="" id="flexCheckDefault" required>
+                                                        <label class="form-check-label" for="flexCheckDefault">
+                                                            I AGREE WITH THE <a data-bs-toggle="modal" data-bs-target="#hotelTermsModal" class="fw-bold text-danger">TERMS & CONDITIONS</a> FOR THIS BOOKING.
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="row">
+
+                                                <div class="col-12 col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                                    <button type="button" class="btn btn-danger w-100" name="guest_book_now" id="submitBtn">Pay Now</button>
+                                                </div>
+                                            </div>
+                                            <div class="hiddenData">
+                                                <input type="hidden" name="resortName" id="resortName" value="{{hotelData.hotel.0.hotel_name}}" />
+                                                <input type="hidden" name="productInfo" id="productInfo" value="{{bookingSummaryFinal_list_view}}" />
+                                                <input type="hidden" name="totalAmount" id="totalAmount" value="{{bookingSummaryDetails.pay_at_hotel}}">
+                                                <input type="hidden" name="group_id" id="group_id" value="{{bookingSummaryDetails.group_id}}" />
+                                                <input type="hidden" name="property_id" id="property_id" value="{{bookingSummaryDetails.property_id}}" />
+
+                                                <input type="hidden" name="duration_of_stay" id="duration_of_stay" value="{{booking_table_data.duration_of_stay}}" />
+                                                <input type="hidden" name="check_in_date" id="check_in_date" value="{{booking_table_data.check_in_date}}" />
+                                                <input type="hidden" name="check_out_date" id="check_out_date" value="{{booking_table_data.check_out_date}}" />
+                                                <input type="hidden" name="total_rooms_booked" id="total_rooms_booked" value="{{booking_table_data.total_rooms_booked}}" />
+                                                <input type="hidden" name="total_amount" id="total_amount" value="{{booking_table_data.total_amount}}" />
+                                                <input type="hidden" name="adults" id="adults" value="{{booking_table_data.adults}}" />
+                                                <input type="hidden" name="children" id="children" value="{{booking_table_data.children}}" />
+                                                <input type="hidden" name="infants" id="infants" value="{{booking_table_data.infants}}" />
+                                                <input type="hidden" name="check_in_time" id="check_in_time" value="{{ hotelData.hotel.0.check_in_time }}" />
+                                                <input type="hidden" name="check_out_time" id="check_out_time" value="{{ hotelData.hotel.0.check_out_time }}" />
+                                                <input type="hidden" name="booking_room_name" id="booking_room_name" value="{{booking_room_name_listView}}" />
+                                                <input type="hidden" name="booking_table_data" id="booking_table_data" value="{{booking_table_data}}" />
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-xl-4 col-lg-4 col-md-4 col-sm-12 col-xs-12">
+                                    <div class="tour_right tour_rela tour-ri-com" id="stickyForm">
+                                        <h3>booking summary</h3>
+                                        <div class="ima-check-availability">
+                                            <h4>{{ hotelData.hotel.0.hotel_name }}</h4>
+                                            <p>{{ hotelData.hotel.0.hotel_email_address}}</p>
+                                            <p>{{ hotelData.hotel.0.hotel_contact_number}}</p>
+                                            <div class="row">
+                                                 <div class="col-6 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                                    <p class="pay-chkInOut">
+                                                        <b>Check-In</b>
+                                                        <span>{{bookingSummaryDetails.checkin_date}}</span>
+                                                    </p>
+                                                 </div>
+                                                 <div style="border-left: 1px solid #ddd;" class="col-6 col-xl-6 col-lg-6 col-md-4 col-sm-6 col-xs-6">
+                                                    <p class="pay-chkInOut">
+                                                        <b>Check-Out</b>
+                                                        <span>{{bookingSummaryDetails.checkout_date}}</span>
+                                                    </p>
+                                                 </div>
+                                            </div>
+                                        </div>
+                                        <h3>Rooms & Rates (Price Night)</h3>
+                                        <div class="scroll-y" style="max-height: 350px; overflow-y: auto;overflow-x: hidden">
+                                        {% for finalCalculatePriceRoom in bookingSummaryFinal_list_view %}
+                                            <div class="ima-check-availability">
+                                                    <div class="row">
+                                                        <p style="font-size: 12.5px!important;"><b>Room : {{finalCalculatePriceRoom.count_room}}</b> </p>
+                                                        <p style="font-size: 12.5px!important;"><b>Rateplan Name :</b> {{finalCalculatePriceRoom.booking_room_name}} with Breakfast</p>
+                                                        <p style="font-size: 12.5px!important;"><b>Pax Details :</b> {{finalCalculatePriceRoom.total_count_adult}} Adults, {{finalCalculatePriceRoom.total_count_child}} Child, {{finalCalculatePriceRoom.total_count_infant}} infant </p>
+                                                        <div class="col-7 col-xl-7 col-lg-7 col-md-7 col-sm-7 col-xs-7">
+                                                            <p style="font-size: 12.5px!important;"><b>Room Charges :</b></p>
+                                                            <p style="font-size: 12.5px!important;"><b>Taxes & Fees :</b></p>
+                                                        </div>
+                                                        <div class="col-5 col-xl-5 col-lg-5 col-md-5 col-sm-5 col-xs-5">
+                                                            <p><span>RS: {{finalCalculatePriceRoom.room_charges|intcomma }}</span></p>
+                                                            <p><span>RS: {{finalCalculatePriceRoom.total_taxes|stringformat:".2f"|intcomma}}</span></p>
+                                                        </div>
+                                                    </div>
+                                            </div>
+                                        {% endfor %}
+                                             </div>
+                                        <div class="ima-check-availability">
+                                            <div class="row">
+                                                <div class="col-7 col-xl-7 col-lg-7 col-md-7 col-sm-7 col-xs-7">
+                                                    <p style="font-size: 12.5px!important;"><b>Total Room Charges :</b></p>
+                                                    <p style="font-size: 12.5px!important;"><b>Total Taxes :</b></p>
+                                                    <p style="font-size: 12.5px!important;"><b>Total Price (Inc. Of Taxes) :</b></p>
+                                                </div>
+                                                <div class="col-5 col-xl-5 col-lg-5 col-md-5 col-sm-5 col-xs-5">
+                                                    <p><span>RS: {{bookingSummaryDetails.total_room_charges|intcomma}}</span></p>
+                                                    <p><span>RS: {{bookingSummaryDetails.pay_total_taxes|intcomma}}</span></p>
+                                                    <p><span>RS: {{bookingSummaryDetails.pay_at_hotel|stringformat:".2f"|intcomma}}</span></p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <h3>Pay at Hotel : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Rs: {{bookingSummaryDetails.pay_at_hotel|stringformat:".2f"|intcomma}}</h3>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock content %} {% block extra_scripts %}
+<script src="{% static 'BookingEngine/js/main.js' %}"></script>
+<script src="https://js.stripe.com/v3/"></script>
+<script src="{% static 'payments/js/main.js' %}"></script>
+
+{% endblock extra_scripts %}
