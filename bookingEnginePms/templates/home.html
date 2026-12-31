@@ -1,285 +1,976 @@
- {% extends 'base.html' %} {% load static %} {% block content %}
-<header id="header" class="fixed-top d-flex align-items-center header-transparent">
-    <div class="container d-flex align-items-center justify-content-between">
+{% load static %}<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ima-PMS - Cloud hotel management software for India</title>
+  <meta name="description" content="Ima-PMS is a cloud-based property management system for independent hotels, hostels, B&amp;Bs and resorts in India. Manage rooms, rates, GST slabs, guest profiles, direct bookings and PDF invoices from your browser. Book a live demo.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://securehotelapp.com/">
+  <link rel="icon" href="{% static 'assets/images/favicon.ico' %}">
 
-        <div class="logo">
-            <h1><a href="index.html"><span>IMA HOTEL</span></a></h1>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Ima-PMS - Cloud hotel management software for India">
+  <meta property="og:description" content="Run daily bookings, room assignment, weekday and weekend rates, GST slabs, direct bookings and PDF invoices for independent hotels, hostels, B&amp;Bs and resorts in India.">
+  <meta property="og:url" content="https://securehotelapp.com/">
+  <meta property="og:site_name" content="Ima-PMS">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Ima-PMS - Cloud hotel management software for India">
+  <meta name="twitter:description" content="Cloud property management software for independent hotels, hostels, B&amp;Bs and resorts in India. Book a live demo.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'assets/css/tailwind.css' %}?v=2">
+
+  <!-- Google Tag Manager (GTM-MDKFL765) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MDKFL765');
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Schema: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Ima-PMS",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Hotel Property Management System",
+    "operatingSystem": "Web browser",
+    "url": "https://securehotelapp.com/",
+    "description": "Cloud-based property management system for independent hotels, hostels, B&Bs and resorts in India. Covers bookings, room assignment, guest profiles, weekday and weekend rate plans, meal plans, GST tax slabs, a direct booking engine, payment tracking, and PDF and Excel invoices.",
+    "areaServed": {
+      "@type": "Country",
+      "name": "India"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "ImaAppweb",
+      "url": "https://securehotelapp.com/",
+      "email": "info@ima-appweb.com",
+      "telephone": "+91-9871-192-979",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "2nd Floor, G-36, Opposite Main Market, Green Park",
+        "addressLocality": "New Delhi",
+        "postalCode": "110016",
+        "addressCountry": "IN"
+      }
+    }
+  }
+  </script>
+
+  <!-- Schema: FAQPage (exact match to visible FAQ headings and answers below) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is Ima-PMS?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ima-PMS is a cloud-based property management system built for independent hotels, hostels, B&Bs and resorts in India. Your staff log in from a web browser to manage bookings, room numbers, guest profiles, rates, meal plans, GST slabs and invoices in one place."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which property types in India can use Ima-PMS?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ima-PMS fits independent hotels, hostels, B&Bs and resorts. You can also manage a small group of properties under one property chain login."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does Ima-PMS handle weekday, weekend and meal plan pricing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You set separate Mon-Sun rates for each room type and meal plan, including EP, CP, MAP and AP. When staff or guests check dates, Ima-PMS adds the right rate for each night automatically."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can Ima-PMS apply GST slabs and generate room invoices?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You configure GST tax slabs inside Tax Setup so quotes use the right tax rate. At check-out, your desk can open a room invoice, download a PDF, export Excel records and email the invoice to the guest. GST e-invoicing (IRN) support is [TO CONFIRM]."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Ima-PMS connect with OTAs like MakeMyTrip, Goibibo or Booking.com?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Live OTA channel manager integrations with MakeMyTrip, Goibibo, Booking.com, Agoda or Airbnb are [TO CONFIRM]. Ask about your required OTAs during the demo so our team can confirm current status."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can guests book directly from our website and pay online?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Ima-PMS includes a web booking engine that checks open rooms by date and captures guest details. Current online checkout supports Stripe, and Indian payment gateways and UPI are supported. Active India gateway setup is confirmed on the demo."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does Ima-PMS cost and how long does setup take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Monthly pricing is quoted based on your property type and room count during the demo. Onboarding takes 24 to 48 hours depending on data availability from the customer side. Free trial options are [TO CONFIRM]."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I book a live demo for my property?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fill out the demo request form on this page with your name, property name, property type, city and phone or WhatsApp number. You can also call 011 4558 6499, +91-9871-192-979 or +91-9717-043-263, or email info@ima-appweb.com. We respond within 6 hours."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="pb-20 md:pb-0">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MDKFL765" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-[200] focus:px-4 focus:py-2.5 focus:rounded-btn focus:bg-oxide focus:text-paper focus:font-semibold">Skip to main content</a>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-50 h-[68px] bg-paper/95 dark:bg-ink/95 backdrop-blur-md border-b border-line dark:border-line-dark">
+    <div class="max-w-site mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+      <a href="#top" class="brand-stamp inline-flex items-center gap-2.5 min-h-[44px]" aria-label="Ima-PMS home">
+        <svg class="w-[30px] h-[30px] shrink-0" viewBox="0 0 32 32" width="30" height="30" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="7" stroke="#58C4C3" stroke-width="2.4"/>
+          <path d="M9.5 11.5V20.5" stroke="#58C4C3" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M14.5 20.5V12.5L18.5 17.5L22.5 12.5V20.5" stroke="#58C4C3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="font-serif font-bold text-xl leading-none tracking-tight text-ink dark:text-paper">Ima-PMS</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6" aria-label="Primary navigation">
+        <div class="nav-dropdown relative" data-dropdown>
+          <button type="button" class="nav-dropdown-trigger inline-flex items-center gap-1 py-1.5 text-[0.92rem] font-medium text-slate dark:text-slate-dark border-b-2 border-transparent hover:text-ink dark:hover:text-paper transition" aria-expanded="false">
+            <span>Product</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown-menu hidden absolute top-[calc(100%+10px)] -left-3 min-w-[250px] flex-col gap-0.5 rounded-2xl border border-line dark:border-line-dark bg-paper dark:bg-ink-card p-2 shadow-xl z-[120]" role="menu">
+            {% for item in product_nav %}
+            <a href="{{ item.url }}" role="menuitem" class="px-3 py-2 rounded-lg text-[0.9rem] font-medium text-ink dark:text-paper hover:bg-ink/5 dark:hover:bg-paper/5 hover:text-brass transition" data-track-nav="product_{{ item.slug }}">{{ item.label }}</a>
+            {% endfor %}
+          </div>
         </div>
 
-        <nav id="navbar" class="navbar">
-            <ul>
-                <li><a class="nav-link scrollto active" href="#">Home</a></li>
-                <li class="dropdown">
-                    <a class="nav-link scrollto" href="#"><span>Solutions</span><i class="bi bi-chevron-down"></i></a>
-                    <ul>
-                        <li><a href="#">Hotels</a></li>
-                        <li><a href="#">Hostels</a></li>
-                        <li><a href="#">B&Bs and Inns</a></li>
-                        <li><a href="#">Vacation Rentals</a></li>
-                        <li><a href="#">Hotel Groups</a></li>
-                    </ul>
-                </li>
-                <li><a class="nav-link scrollto" href="#">Company</a></li>
-                <li><a class="nav-link scrollto" href="/authentication/login/">Login</a></li>
-                <li>
-                    <a class="nav-link scrollto" href="#contact">
-                        <button class="btn btn-success btn-nav">Free Consultation</button>
-                    </a>
-                </li>
+        <div class="nav-dropdown relative" data-dropdown>
+          <button type="button" class="nav-dropdown-trigger inline-flex items-center gap-1 py-1.5 text-[0.92rem] font-medium text-slate dark:text-slate-dark border-b-2 border-transparent hover:text-ink dark:hover:text-paper transition" aria-expanded="false">
+            <span>Solution</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown-menu hidden absolute top-[calc(100%+10px)] -left-3 min-w-[220px] flex-col gap-0.5 rounded-2xl border border-line dark:border-line-dark bg-paper dark:bg-ink-card p-2 shadow-xl z-[120]" role="menu">
+            {% for item in solution_nav %}
+            <a href="{{ item.url }}" role="menuitem" class="px-3 py-2 rounded-lg text-[0.9rem] font-medium text-ink dark:text-paper hover:bg-ink/5 dark:hover:bg-paper/5 hover:text-brass transition" data-track-nav="solution_{{ item.slug }}">{{ item.label }}</a>
+            {% endfor %}
+          </div>
+        </div>
+
+        <a href="#features" class="nav-link py-1.5 text-[0.92rem] font-medium text-slate dark:text-slate-dark border-b-2 border-transparent hover:text-ink dark:hover:text-paper transition" data-track-nav="features">Features</a>
+        <a href="#open-details" class="nav-link py-1.5 text-[0.92rem] font-medium text-slate dark:text-slate-dark border-b-2 border-transparent hover:text-ink dark:hover:text-paper transition" data-track-nav="open_details">Pricing &amp; details</a>
+        <a href="#faq" class="nav-link py-1.5 text-[0.92rem] font-medium text-slate dark:text-slate-dark border-b-2 border-transparent hover:text-ink dark:hover:text-paper transition" data-track-nav="faq">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" class="inline-flex items-center justify-center w-[42px] h-[42px] rounded-[10px] border border-line dark:border-line-dark text-ink dark:text-paper hover:bg-ink/5 dark:hover:bg-paper/5 transition" type="button" aria-label="Switch to dark mode">
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+
+        <a href="/authentication/login/" class="hidden md:inline-flex items-center px-2.5 min-h-[40px] text-[0.9rem] font-semibold text-ink dark:text-paper hover:text-brass transition" data-track-login="header">Login</a>
+        <a href="#demo" class="hidden md:inline-flex btn-primary !min-h-[40px] !py-2 !px-4 !text-[0.9rem]" data-track-cta="header">Book a demo</a>
+
+        <button id="menu-toggle" class="lg:hidden inline-flex items-center justify-center w-[42px] h-[42px] rounded-[10px] border border-line dark:border-line-dark text-ink dark:text-paper hover:bg-ink/5 dark:hover:bg-paper/5 transition" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" hidden class="lg:hidden fixed top-[68px] inset-x-0 z-40 max-h-[calc(100vh-68px)] overflow-y-auto bg-paper dark:bg-ink border-b border-line dark:border-line-dark px-5 py-4 shadow-lg">
+      <p class="text-xs font-bold text-brass pt-1 pb-1">Product</p>
+      <div class="divide-y divide-line dark:divide-line-dark border-b border-line dark:border-line-dark">
+        {% for item in product_nav %}
+        <a href="{{ item.url }}" class="flex items-center min-h-[44px] pl-2 text-[0.95rem] text-ink dark:text-paper" data-track-nav="mobile_product_{{ item.slug }}">{{ item.label }}</a>
+        {% endfor %}
+      </div>
+      <p class="text-xs font-bold text-brass pt-4 pb-1">Solution</p>
+      <div class="divide-y divide-line dark:divide-line-dark border-b border-line dark:border-line-dark">
+        {% for item in solution_nav %}
+        <a href="{{ item.url }}" class="flex items-center min-h-[44px] pl-2 text-[0.95rem] text-ink dark:text-paper" data-track-nav="mobile_solution_{{ item.slug }}">{{ item.label }}</a>
+        {% endfor %}
+      </div>
+      <div class="grid gap-2.5 mt-4 pb-2">
+        <a href="#demo" class="btn-primary w-full" data-track-cta="mobile_drawer">Book a demo</a>
+        <a href="/authentication/login/" class="btn-secondary w-full" data-track-login="mobile_drawer">Staff login</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="top" class="border-b border-line dark:border-line-dark bg-paper dark:bg-ink py-10 sm:py-14 lg:py-20" aria-labelledby="hero-heading">
+      <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_440px] gap-10 lg:gap-12 items-center">
+        <div class="min-w-0">
+          <div class="eyebrow">
+            <span class="w-2 h-2 rounded-full bg-brass brass-pulse shrink-0" aria-hidden="true"></span>
+            <span>Built for Indian hospitality teams</span>
+          </div>
+          <h1 id="hero-heading" class="text-balance text-[2rem] sm:text-[2.55rem] lg:text-[3rem] leading-[1.1] tracking-[-0.02em] text-ink dark:text-paper max-w-[20ch] sm:max-w-[24ch] lg:max-w-none">
+            Cloud property management for independent hotels, hostels, B&amp;Bs and resorts in India.
+          </h1>
+          <p class="mt-4 text-base sm:text-[1.08rem] leading-relaxed text-slate dark:text-slate-dark max-w-[56ch]">
+            Run bookings, room assignment, guest details, weekday and weekend rates, GST slabs and invoices from one browser login. Stop juggling paper registers and separate spreadsheets at the front desk.
+          </p>
+
+          <div class="mt-6 flex flex-col sm:flex-row sm:items-center gap-3">
+            <a href="#demo" class="btn-primary" data-track-cta="hero">Book a demo</a>
+            <a href="#features" class="btn-secondary" data-track-nav="hero_features">See front desk features</a>
+          </div>
+          <p class="mt-3.5 text-sm text-slate dark:text-slate-dark">Live walkthrough on your property type. Demo duration: 30 minutes.</p>
+        </div>
+
+        <!-- Architecture Showcase Card (always visible on mobile & desktop) -->
+        <div class="w-full flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-[440px]">
+            <div class="hidden sm:block absolute -inset-1 rounded-3xl bg-brass/10 blur-lg opacity-60 pointer-events-none" aria-hidden="true"></div>
+            <aside class="relative rounded-card border border-line dark:border-line-dark bg-paper/95 dark:bg-ink/95 backdrop-blur-md p-4 sm:p-6" aria-label="Sample front desk room board preview">
+              <div class="flex items-center justify-between gap-2 mb-3.5">
+                <div class="inline-flex items-center gap-2 text-xs font-bold text-ink dark:text-paper">
+                  <span class="w-2.5 h-2.5 rounded-full bg-brass brass-pulse" aria-hidden="true"></span>
+                  <span>Front desk register</span>
+                </div>
+                <span class="text-[11px] font-semibold text-brass bg-brass/10 border border-brass/30 px-2.5 py-0.5 rounded-full whitespace-nowrap">Sample preview</span>
+              </div>
+
+              <div class="relative rounded-xl border border-line dark:border-line-dark bg-ink/[0.03] dark:bg-ink-card p-3 mb-3.5 overflow-hidden">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-slate dark:text-slate-dark mb-2">
+                  <span>Floor 1 availability</span>
+                  <span>Sample dates</span>
+                </div>
+                <div class="grid grid-cols-[44px_repeat(4,minmax(0,1fr))] gap-1.5 text-[11px]" role="img" aria-label="Sample room board showing rooms 101 to 104 across four nights">
+                  <div class="font-semibold text-slate dark:text-slate-dark py-0.5">Rm</div>
+                  <div class="text-center font-semibold text-slate dark:text-slate-dark py-0.5">Fri</div>
+                  <div class="text-center font-semibold text-slate dark:text-slate-dark py-0.5">Sat</div>
+                  <div class="text-center font-semibold text-slate dark:text-slate-dark py-0.5">Sun</div>
+                  <div class="text-center font-semibold text-slate dark:text-slate-dark py-0.5">Mon</div>
+
+                  <div class="font-bold text-ink dark:text-paper py-1.5">101</div>
+                  <div class="rounded-md bg-ink dark:bg-line-dark text-paper text-center font-semibold py-1.5 truncate px-0.5">Paid</div>
+                  <div class="rounded-md bg-ink dark:bg-line-dark text-paper text-center font-semibold py-1.5 truncate px-0.5">Paid</div>
+                  <div class="rounded-md bg-brass/15 border border-brass/35 text-ink dark:text-paper text-center font-medium py-1.5 truncate px-0.5">Open</div>
+                  <div class="rounded-md bg-brass/15 border border-brass/35 text-ink dark:text-paper text-center font-medium py-1.5 truncate px-0.5">Open</div>
+
+                  <div class="font-bold text-ink dark:text-paper py-1.5">102</div>
+                  <div class="rounded-md bg-brass/15 border border-brass/35 text-ink dark:text-paper text-center font-medium py-1.5 truncate px-0.5">Open</div>
+                  <div class="rounded-md bg-oxide/15 border border-oxide/40 text-oxide dark:text-paper text-center font-semibold py-1.5 truncate px-0.5">Hold</div>
+                  <div class="rounded-md bg-oxide/15 border border-oxide/40 text-oxide dark:text-paper text-center font-semibold py-1.5 truncate px-0.5">Hold</div>
+                  <div class="rounded-md bg-brass/15 border border-brass/35 text-ink dark:text-paper text-center font-medium py-1.5 truncate px-0.5">Open</div>
+
+                  <div class="font-bold text-ink dark:text-paper py-1.5">103</div>
+                  <div class="rounded-md bg-ink dark:bg-line-dark text-paper text-center font-semibold py-1.5 truncate px-0.5">Paid</div>
+                  <div class="rounded-md bg-ink dark:bg-line-dark text-paper text-center font-semibold py-1.5 truncate px-0.5">Paid</div>
+                  <div class="rounded-md bg-ink dark:bg-line-dark text-paper text-center font-semibold py-1.5 truncate px-0.5">Paid</div>
+                  <div class="rounded-md bg-brass/15 border border-brass/35 text-ink dark:text-paper text-center font-medium py-1.5 truncate px-0.5">Open</div>
+
+                  <div class="font-bold text-ink dark:text-paper py-1.5">104</div>
+                  <div class="rounded-md bg-brass/15 border border-brass/35 text-ink dark:text-paper text-center font-medium py-1.5 truncate px-0.5">Open</div>
+                  <div class="rounded-md bg-brass/15 border border-brass/35 text-ink dark:text-paper text-center font-medium py-1.5 truncate px-0.5">Open</div>
+                  <div class="rounded-md bg-ink dark:bg-line-dark text-paper text-center font-semibold py-1.5 truncate px-0.5">Paid</div>
+                  <div class="rounded-md bg-ink dark:bg-line-dark text-paper text-center font-semibold py-1.5 truncate px-0.5">Paid</div>
+                </div>
+                <div class="flex flex-wrap gap-3 mt-2.5 text-[11px] text-slate dark:text-slate-dark">
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-brass/25 border border-brass"></span>Open</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-ink dark:bg-line-dark"></span>Confirmed</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-oxide/30 border border-oxide"></span>Advance pending</span>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-white/60 dark:bg-ink-card border border-line dark:border-line-dark p-3.5 text-xs space-y-2">
+                <div class="flex justify-between gap-3">
+                  <span class="text-slate dark:text-slate-dark">Booking engine</span>
+                  <span class="font-bold text-brass text-right">Date check &amp; room hold</span>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <span class="text-slate dark:text-slate-dark">Rates &amp; meals</span>
+                  <span class="font-bold text-ink dark:text-paper text-right">Mon-Sun (EP, CP, MAP, AP)</span>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <span class="text-slate dark:text-slate-dark">Tax setup</span>
+                  <span class="font-bold text-ink dark:text-paper text-right">Configured GST slabs</span>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <span class="text-slate dark:text-slate-dark">Check-out files</span>
+                  <span class="font-bold text-ink dark:text-paper text-right">PDF invoice &amp; Excel</span>
+                </div>
+              </div>
+
+              <div class="mt-3 pt-3 border-t border-line dark:border-line-dark flex items-center justify-between gap-2 flex-wrap">
+                <span class="inline-flex items-center gap-1.5 text-[11px] text-slate dark:text-slate-dark">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brass brass-pulse" aria-hidden="true"></span>
+                  <span>Slots after enquiry form</span>
+                </span>
+                <a href="#demo" class="micro-link text-xs" data-track-cta="showcase_card">Jump to demo form &#8594;</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest Facts Strip -->
+    <section class="border-b border-line dark:border-line-dark bg-ink/[0.03] dark:bg-ink-card/50" aria-label="Platform snapshot">
+      <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 divide-line dark:divide-line-dark">
+        <div class="py-5 sm:pr-5 lg:border-r lg:border-line dark:lg:border-line-dark sm:border-b lg:border-b-0">
+          <div class="text-xs text-slate dark:text-slate-dark mb-1">Built for</div>
+          <div class="font-serif font-semibold text-[1.05rem] leading-snug text-ink dark:text-paper">Hotels, hostels, B&amp;Bs &amp; resorts</div>
+        </div>
+        <div class="py-5 sm:pl-5 lg:px-6 lg:border-r lg:border-line dark:lg:border-line-dark sm:border-b lg:border-b-0 sm:border-l sm:border-line dark:sm:border-line-dark lg:border-l-0">
+          <div class="text-xs text-slate dark:text-slate-dark mb-1">Pricing and tax</div>
+          <div class="font-serif font-semibold text-[1.05rem] leading-snug text-ink dark:text-paper">INR rates with GST tax slabs</div>
+        </div>
+        <div class="py-5 sm:pr-5 lg:px-6 lg:border-r lg:border-line dark:lg:border-line-dark">
+          <div class="text-xs text-slate dark:text-slate-dark mb-1">How staff access it</div>
+          <div class="font-serif font-semibold text-[1.05rem] leading-snug text-ink dark:text-paper">Web browser, no office server</div>
+        </div>
+        <div class="py-5 sm:pl-5 sm:border-l sm:border-line dark:sm:border-line-dark lg:border-l-0">
+          <div class="text-xs text-slate dark:text-slate-dark mb-1">Properties live today</div>
+          <div class="font-serif font-semibold text-[1.05rem] leading-snug text-ink dark:text-paper">5</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features Grid -->
+    <section id="features" class="py-14 sm:py-20 border-b border-line dark:border-line-dark" aria-labelledby="features-heading">
+      <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <div class="eyebrow">
+            <span class="w-2 h-2 rounded-full bg-brass" aria-hidden="true"></span>
+            <span>Daily operations register</span>
+          </div>
+          <h2 id="features-heading" class="text-balance text-[1.65rem] sm:text-[2.15rem] leading-[1.16] text-ink dark:text-paper">What each feature does at your front desk</h2>
+          <p class="mt-3 text-slate dark:text-slate-dark">Every tool below is built into Ima-PMS today. No buzzwords - just the job it does and a real situation your reception team faces.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <article class="flex flex-col gap-4 rounded-card border border-line dark:border-line-dark bg-white/60 dark:bg-ink-card p-6">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-[10px] border border-line dark:border-line-dark bg-paper dark:bg-ink flex items-center justify-center text-brass shrink-0" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <h3 class="text-[1.2rem] leading-snug text-ink dark:text-paper">Bookings and room assignment</h3>
+            </div>
+            <p class="text-[0.95rem] leading-relaxed text-ink dark:text-paper/90">Create, view and update reservations with exact room numbers. Availability checks exclude already booked rooms on those dates, so two guests are not put in the same room. Cancellations free the room right away.</p>
+            <div class="mt-auto rounded-xl border border-line dark:border-line-dark bg-paper dark:bg-ink p-3.5 text-sm leading-relaxed text-slate dark:text-slate-dark">
+              <strong class="block text-xs font-semibold text-brass mb-1">Front desk example</strong>
+              A family asks for a ground-floor room for Friday to Sunday. Your receptionist opens the booking screen, sees which ground-floor room numbers are free, assigns Room 101 and saves the booking. If another guest cancels Room 202, it shows as open immediately.
+            </div>
+          </article>
+
+          <article class="flex flex-col gap-4 rounded-card border border-line dark:border-line-dark bg-white/60 dark:bg-ink-card p-6">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-[10px] border border-line dark:border-line-dark bg-paper dark:bg-ink flex items-center justify-center text-brass shrink-0" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <h3 class="text-[1.2rem] leading-snug text-ink dark:text-paper">Guest profiles and stay requests</h3>
+            </div>
+            <p class="text-[0.95rem] leading-relaxed text-ink dark:text-paper/90">Keep guest names, phone numbers, email addresses and stay notes inside one profile tied to the booking. Staff do not have to search old chat threads to remember who asked for what.</p>
+            <div class="mt-auto rounded-xl border border-line dark:border-line-dark bg-paper dark:bg-ink p-3.5 text-sm leading-relaxed text-slate dark:text-slate-dark">
+              <strong class="block text-xs font-semibold text-brass mb-1">Front desk example</strong>
+              The night shift changes before a guest arrives. The morning receptionist opens the guest profile and immediately sees the note for a lower floor, child age and requested airport pickup.
+            </div>
+          </article>
+
+          <article class="flex flex-col gap-4 rounded-card border border-line dark:border-line-dark bg-white/60 dark:bg-ink-card p-6">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-[10px] border border-line dark:border-line-dark bg-paper dark:bg-ink flex items-center justify-center text-brass shrink-0" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              </div>
+              <h3 class="text-[1.2rem] leading-snug text-ink dark:text-paper">Room categories, rates and meal plans</h3>
+            </div>
+            <p class="text-[0.95rem] leading-relaxed text-ink dark:text-paper/90">Set up room types, room numbers, floors, amenities and add-on services. Assign separate Monday to Sunday prices for EP, CP, MAP and AP meal plans so weekday and weekend stays price correctly.</p>
+            <div class="mt-auto rounded-xl border border-line dark:border-line-dark bg-paper dark:bg-ink p-3.5 text-sm leading-relaxed text-slate dark:text-slate-dark">
+              <strong class="block text-xs font-semibold text-brass mb-1">Front desk example</strong>
+              A guest calls to book Thursday to Saturday with breakfast included (CP). Your desk does not calculate nights on a notepad - Ima-PMS applies the Thursday weekday rate and Friday weekend rate for CP automatically.
+            </div>
+          </article>
+
+          <article class="flex flex-col gap-4 rounded-card border border-line dark:border-line-dark bg-white/60 dark:bg-ink-card p-6">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-[10px] border border-line dark:border-line-dark bg-paper dark:bg-ink flex items-center justify-center text-brass shrink-0" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <h3 class="text-[1.2rem] leading-snug text-ink dark:text-paper">GST tax setup and clear quotes</h3>
+            </div>
+            <p class="text-[0.95rem] leading-relaxed text-ink dark:text-paper/90">Store your GST tax slabs inside Tax Setup. Quotes pull the active slab and show room nights, extra mattress charges, add-on services and advance payment amounts before the guest pays.</p>
+            <div class="mt-auto rounded-xl border border-line dark:border-line-dark bg-paper dark:bg-ink p-3.5 text-sm leading-relaxed text-slate dark:text-slate-dark">
+              <strong class="block text-xs font-semibold text-brass mb-1">Front desk example</strong>
+              A walk-in guest asks for the final bill with tax for a suite plus one extra mattress. Your receptionist selects the room and meal plan and reads out one exact INR total including the configured GST slab.
+            </div>
+          </article>
+
+          <article class="flex flex-col gap-4 rounded-card border border-line dark:border-line-dark bg-white/60 dark:bg-ink-card p-6">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-[10px] border border-line dark:border-line-dark bg-paper dark:bg-ink flex items-center justify-center text-brass shrink-0" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <h3 class="text-[1.2rem] leading-snug text-ink dark:text-paper">Direct booking engine and payment records</h3>
+            </div>
+            <p class="text-[0.95rem] leading-relaxed text-ink dark:text-paper/90">Let guests check open rooms online, view rates and submit reservations without calling the desk. Track confirmed and pending advance payments inside Payment Details. Current online checkout supports Stripe, and Indian payment gateways and UPI are supported.</p>
+            <div class="mt-auto rounded-xl border border-line dark:border-line-dark bg-paper dark:bg-ink p-3.5 text-sm leading-relaxed text-slate dark:text-slate-dark">
+              <strong class="block text-xs font-semibold text-brass mb-1">Front desk example</strong>
+              A traveller visits your booking page at 11 pm, picks dates and books an open room. Next morning, your staff see the booking and its payment status ready in the dashboard instead of typing it from a missed-call log.
+            </div>
+          </article>
+
+          <article class="flex flex-col gap-4 rounded-card border border-line dark:border-line-dark bg-white/60 dark:bg-ink-card p-6">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-[10px] border border-line dark:border-line-dark bg-paper dark:bg-ink flex items-center justify-center text-brass shrink-0" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <h3 class="text-[1.2rem] leading-snug text-ink dark:text-paper">PDF invoices, email and Excel exports</h3>
+            </div>
+            <p class="text-[0.95rem] leading-relaxed text-ink dark:text-paper/90">Open reservation confirmations and room invoices, download PDFs, email copies straight to guests and export booking data to Excel for your accountant.</p>
+            <div class="mt-auto rounded-xl border border-line dark:border-line-dark bg-paper dark:bg-ink p-3.5 text-sm leading-relaxed text-slate dark:text-slate-dark">
+              <strong class="block text-xs font-semibold text-brass mb-1">Front desk example</strong>
+              A corporate guest needs a GST invoice before catching a flight. Your receptionist downloads the PDF invoice and emails it in a few clicks. At month-end, your accountant pulls the Excel export instead of retyping entries.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dark Inversion Band: Roles & Optional API -->
+    <section class="py-14 sm:py-20 bg-ink text-paper border-b border-line-dark" aria-labelledby="roles-heading">
+      <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <div class="eyebrow">
+            <span class="w-2 h-2 rounded-full bg-brass" aria-hidden="true"></span>
+            <span>One login for your whole team</span>
+          </div>
+          <h2 id="roles-heading" class="text-balance text-[1.65rem] sm:text-[2.15rem] leading-[1.16] text-paper">Shared data across owners, front desk and accounts</h2>
+          <p class="mt-3 text-slate-dark">Run one property or a small group of properties under a single property chain. Staff accounts are assigned to your properties so teams see only their own hotels.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-6 items-start">
+          <div class="rounded-card border border-line-dark bg-ink-card p-5 sm:p-6 divide-y divide-line-dark">
+            <div class="hidden sm:grid sm:grid-cols-[155px_1fr] pb-3 text-xs font-semibold text-brass">
+              <span>Role</span>
+              <span>What they handle in Ima-PMS</span>
+            </div>
+            <div class="py-3 grid grid-cols-1 sm:grid-cols-[155px_1fr] gap-1 sm:gap-4 text-sm">
+              <span class="font-semibold text-paper">Owner</span>
+              <span class="text-slate-dark">Manages property chain, properties, taxes, payments and exports.</span>
+            </div>
+            <div class="py-3 grid grid-cols-1 sm:grid-cols-[155px_1fr] gap-1 sm:gap-4 text-sm">
+              <span class="font-semibold text-paper">Property manager</span>
+              <span class="text-slate-dark">Updates room types, weekday/weekend rates, meal plans, amenities and terms.</span>
+            </div>
+            <div class="py-3 grid grid-cols-1 sm:grid-cols-[155px_1fr] gap-1 sm:gap-4 text-sm">
+              <span class="font-semibold text-paper">Front desk</span>
+              <span class="text-slate-dark">Creates bookings, checks rooms, assigns room numbers and updates guest profiles.</span>
+            </div>
+            <div class="py-3 grid grid-cols-1 sm:grid-cols-[155px_1fr] gap-1 sm:gap-4 text-sm">
+              <span class="font-semibold text-paper">Reservations</span>
+              <span class="text-slate-dark">Checks availability by date, prepares INR quotes and enters new bookings.</span>
+            </div>
+            <div class="pt-3 grid grid-cols-1 sm:grid-cols-[155px_1fr] gap-1 sm:gap-4 text-sm">
+              <span class="font-semibold text-paper">Accounts</span>
+              <span class="text-slate-dark">Reviews paid and pending payments, tax setup, PDF invoices and Excel files.</span>
+            </div>
+          </div>
+
+          <div class="rounded-card border border-line-dark bg-ink-card p-5 sm:p-6">
+            <div class="eyebrow !mb-2">
+              <span class="w-2 h-2 rounded-full bg-brass" aria-hidden="true"></span>
+              <span>Optional booking agent API</span>
+            </div>
+            <h3 class="text-[1.22rem] leading-snug text-paper">Built-in API for approved WhatsApp or AI reservation desks</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-dark">Each external partner gets its own scoped API key and secret locked to assigned properties. You can revoke or rotate a key at any time without restarting the system.</p>
+            <ul class="mt-4 space-y-2.5 text-sm text-paper">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass mt-2 shrink-0" aria-hidden="true"></span>
+                <span>Reads live room availability, policies, meal plans and GST slabs.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass mt-2 shrink-0" aria-hidden="true"></span>
+                <span>Calculates exact INR quotes and enforces discount limits set on the server.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass mt-2 shrink-0" aria-hidden="true"></span>
+                <span>Locks the room during booking, records advance-pending status and releases it on cancel.</span>
+              </li>
             </ul>
-            <i class="bi bi-list mobile-nav-toggle"></i>
-        </nav>
+            <p class="mt-4 text-xs text-slate-dark">Ask during your demo if you plan to connect Ima CRM or another booking agent.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- Property Types Interactive Tabs -->
+    <section id="property-types" class="py-14 sm:py-20 border-b border-line dark:border-line-dark" aria-labelledby="types-heading">
+      <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-8">
+          <div class="eyebrow">
+            <span class="w-2 h-2 rounded-full bg-brass" aria-hidden="true"></span>
+            <span>Choose your property type</span>
+          </div>
+          <h2 id="types-heading" class="text-balance text-[1.65rem] sm:text-[2.15rem] leading-[1.16] text-ink dark:text-paper">How different Indian properties use Ima-PMS</h2>
+          <p class="mt-3 text-slate dark:text-slate-dark">Select your stay type to see how it maps to rooms, rates and front desk work.</p>
+        </div>
+
+        <div class="flex gap-2 overflow-x-auto no-scrollbar border-b border-line dark:border-line-dark mb-6" role="tablist" aria-label="Property types">
+          <button id="tab-hotels" class="tab-btn px-4 py-3 min-h-[46px] text-[0.95rem] font-semibold text-slate dark:text-slate-dark border-b-[3px] border-transparent whitespace-nowrap transition" type="button" role="tab" aria-selected="true" aria-controls="panel-hotels" tabindex="0">Independent hotels</button>
+          <button id="tab-hostels" class="tab-btn px-4 py-3 min-h-[46px] text-[0.95rem] font-semibold text-slate dark:text-slate-dark border-b-[3px] border-transparent whitespace-nowrap transition" type="button" role="tab" aria-selected="false" aria-controls="panel-hostels" tabindex="-1">Hostels</button>
+          <button id="tab-bnb" class="tab-btn px-4 py-3 min-h-[46px] text-[0.95rem] font-semibold text-slate dark:text-slate-dark border-b-[3px] border-transparent whitespace-nowrap transition" type="button" role="tab" aria-selected="false" aria-controls="panel-bnb" tabindex="-1">B&amp;Bs</button>
+          <button id="tab-resorts" class="tab-btn px-4 py-3 min-h-[46px] text-[0.95rem] font-semibold text-slate dark:text-slate-dark border-b-[3px] border-transparent whitespace-nowrap transition" type="button" role="tab" aria-selected="false" aria-controls="panel-resorts" tabindex="-1">Resorts</button>
+        </div>
+
+        <div id="panel-hotels" class="rounded-card border border-line dark:border-line-dark bg-white/60 dark:bg-ink-card p-6 sm:p-8" role="tabpanel" aria-labelledby="tab-hotels">
+          <div class="grid grid-cols-1 md:grid-cols-[1.25fr_1fr] gap-6 md:gap-8 items-start">
+            <div>
+              <h3 class="text-[1.28rem] leading-snug text-ink dark:text-paper">Keep walk-ins, phone bookings and GST invoices tidy</h3>
+              <ul class="mt-4 space-y-2.5 text-[0.95rem] text-ink dark:text-paper/90">
+                <li class="flex items-start gap-2.5"><span class="text-brass font-bold" aria-hidden="true">&#10003;</span><span>Organize room types and individual room numbers by floor.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brass font-bold" aria-hidden="true">&#10003;</span><span>Switch between EP, CP, MAP and AP meal plan pricing by day of week.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brass font-bold" aria-hidden="true">&#10003;</span><span>Email PDF invoices to business guests and export Excel sheets for accounting.</span></li>
+              </ul>
+              <a href="/solutions/hotels-and-resorts/" class="micro-link mt-5">Open Hotels &amp; Resorts page &#8594;</a>
+            </div>
+            <div class="rounded-xl border border-line dark:border-line-dark bg-paper dark:bg-ink p-5">
+              <h4 class="font-sans text-xs font-bold text-brass mb-2">Front desk example</h4>
+              <p class="text-sm leading-relaxed text-ink dark:text-paper/90">A business traveller calls for a two-night stay starting Monday with breakfast. Your receptionist picks the Deluxe category, selects CP, assigns Room 204 and emails the confirmation right away.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-hostels" class="rounded-card border border-line dark:border-line-dark bg-white/60 dark:bg-ink-card p-6 sm:p-8" role="tabpanel" aria-labelledby="tab-hostels" hidden>
+          <div class="grid grid-cols-1 md:grid-cols-[1.25fr_1fr] gap-6 md:gap-8 items-start">
+            <div>
+              <h3 class="text-[1.28rem] leading-snug text-ink dark:text-paper">Track private rooms and dorm inventory clearly</h3>
+              <ul class="mt-4 space-y-2.5 text-[0.95rem] text-ink dark:text-paper/90">
+                <li class="flex items-start gap-2.5"><span class="text-brass font-bold" aria-hidden="true">&#10003;</span><span>Group inventory into accommodation categories and assigned unit numbers.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brass font-bold" aria-hidden="true">&#10003;</span><span>Store guest phone, email and arrival notes on each reservation.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brass font-bold" aria-hidden="true">&#10003;</span><span>Record advance payments and pending balances from one dashboard.</span></li>
+              </ul>
+              <a href="/solutions/hostels/" class="micro-link mt-5">Open Hostels page &#8594;</a>
+            </div>
+            <div class="rounded-xl border border-line dark:border-line-dark bg-paper dark:bg-ink p-5">
+              <h4 class="font-sans text-xs font-bold text-brass mb-2">Front desk example</h4>
+              <p class="text-sm leading-relaxed text-ink dark:text-paper/90">Two friends book late for a weekend trip. Reception sees which units are still open across Friday and Saturday, checks the weekend rate and holds both spots without double-assigning. Dedicated bed-level dorm sharing rules are supported.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-bnb" class="rounded-card border border-line dark:border-line-dark bg-white/60 dark:bg-ink-card p-6 sm:p-8" role="tabpanel" aria-labelledby="tab-bnb" hidden>
+          <div class="grid grid-cols-1 md:grid-cols-[1.25fr_1fr] gap-6 md:gap-8 items-start">
+            <div>
+              <h3 class="text-[1.28rem] leading-snug text-ink dark:text-paper">Run a small property from your phone or laptop</h3>
+              <ul class="mt-4 space-y-2.5 text-[0.95rem] text-ink dark:text-paper/90">
+                <li class="flex items-start gap-2.5"><span class="text-brass font-bold" aria-hidden="true">&#10003;</span><span>Manage everything in a browser without installing desktop software.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brass font-bold" aria-hidden="true">&#10003;</span><span>Show guests direct availability and collect booking details online.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brass font-bold" aria-hidden="true">&#10003;</span><span>Keep meal preferences, extra mattress notes and GST invoices in one place.</span></li>
+              </ul>
+              <a href="/solutions/bnbs-and-inns/" class="micro-link mt-5">Open B&amp;Bs and Inns page &#8594;</a>
+            </div>
+            <div class="rounded-xl border border-line dark:border-line-dark bg-paper dark:bg-ink p-5">
+              <h4 class="font-sans text-xs font-bold text-brass mb-2">Front desk example</h4>
+              <p class="text-sm leading-relaxed text-ink dark:text-paper/90">You are out shopping for breakfast supplies when a repeat guest calls for next Sunday. You open Ima-PMS on your browser, confirm Room 2 is free, enter the booking and send the PDF confirmation when they pay.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-resorts" class="rounded-card border border-line dark:border-line-dark bg-white/60 dark:bg-ink-card p-6 sm:p-8" role="tabpanel" aria-labelledby="tab-resorts" hidden>
+          <div class="grid grid-cols-1 md:grid-cols-[1.25fr_1fr] gap-6 md:gap-8 items-start">
+            <div>
+              <h3 class="text-[1.28rem] leading-snug text-ink dark:text-paper">Quote meal plans, add-ons and weekend rates accurately</h3>
+              <ul class="mt-4 space-y-2.5 text-[0.95rem] text-ink dark:text-paper/90">
+                <li class="flex items-start gap-2.5"><span class="text-brass font-bold" aria-hidden="true">&#10003;</span><span>Set higher Friday to Sunday rates alongside weekday prices for every room category.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brass font-bold" aria-hidden="true">&#10003;</span><span>List paid add-on services such as airport pickup or local activities alongside stays.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brass font-bold" aria-hidden="true">&#10003;</span><span>Track 50% advance-pending holds and release rooms fast if a booking cancels.</span></li>
+              </ul>
+              <a href="/solutions/hotels-and-resorts/" class="micro-link mt-5">Open Hotels &amp; Resorts page &#8594;</a>
+            </div>
+            <div class="rounded-xl border border-line dark:border-line-dark bg-paper dark:bg-ink p-5">
+              <h4 class="font-sans text-xs font-bold text-brass mb-2">Front desk example</h4>
+              <p class="text-sm leading-relaxed text-ink dark:text-paper/90">A couple books a 3-night weekend stay with MAP meals and an airport transfer. Your reservations desk generates one clear quote with room nights, GST and add-on cost, then confirms the room number once advance payment arrives.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sequential 01-04 Setup Register -->
+    <section id="how-it-works" class="py-14 sm:py-20 border-b border-line dark:border-line-dark" aria-labelledby="steps-heading">
+      <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <div class="eyebrow">
+            <span class="w-2 h-2 rounded-full bg-brass" aria-hidden="true"></span>
+            <span>Getting started</span>
+          </div>
+          <h2 id="steps-heading" class="text-balance text-[1.65rem] sm:text-[2.15rem] leading-[1.16] text-ink dark:text-paper">From demo call to live front desk</h2>
+          <p class="mt-3 text-slate dark:text-slate-dark">Four clear steps so you know what happens after you submit the demo form. Onboarding takes 24 to 48 hours depending on data availability from the customer side.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="rounded-card border border-line dark:border-line-dark bg-white/60 dark:bg-ink-card p-6 flex flex-col gap-2.5">
+            <div class="font-serif text-[2rem] font-semibold leading-none text-brass">01</div>
+            <h3 class="text-[1.15rem] leading-snug text-ink dark:text-paper">Book a live demo</h3>
+            <p class="text-sm leading-relaxed text-slate dark:text-slate-dark">Send your property type, city and phone or WhatsApp number. We walk through bookings, rates, GST setup and invoices using real screens.</p>
+          </div>
+          <div class="rounded-card border border-line dark:border-line-dark bg-white/60 dark:bg-ink-card p-6 flex flex-col gap-2.5">
+            <div class="font-serif text-[2rem] font-semibold leading-none text-brass">02</div>
+            <h3 class="text-[1.15rem] leading-snug text-ink dark:text-paper">Set up rooms and taxes</h3>
+            <p class="text-sm leading-relaxed text-slate dark:text-slate-dark">Add your property details, room categories, room numbers, floors, amenities, meal plans and GST slabs.</p>
+          </div>
+          <div class="rounded-card border border-line dark:border-line-dark bg-white/60 dark:bg-ink-card p-6 flex flex-col gap-2.5">
+            <div class="font-serif text-[2rem] font-semibold leading-none text-brass">03</div>
+            <h3 class="text-[1.15rem] leading-snug text-ink dark:text-paper">Add your staff logins</h3>
+            <p class="text-sm leading-relaxed text-slate dark:text-slate-dark">Create logins for owner, manager, front desk, reservations and accounts so everyone works from the same booking list.</p>
+          </div>
+          <div class="rounded-card border border-line dark:border-line-dark bg-white/60 dark:bg-ink-card p-6 flex flex-col gap-2.5">
+            <div class="font-serif text-[2rem] font-semibold leading-none text-brass">04</div>
+            <h3 class="text-[1.15rem] leading-snug text-ink dark:text-paper">Start taking bookings</h3>
+            <p class="text-sm leading-relaxed text-slate dark:text-slate-dark">Enter walk-ins, phone reservations and online booking engine requests, then download PDF invoices at check-out.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparency Register -->
+    <section id="open-details" class="py-14 sm:py-20 border-b border-line dark:border-line-dark" aria-labelledby="details-heading">
+      <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <div class="eyebrow">
+            <span class="w-2 h-2 rounded-full bg-brass" aria-hidden="true"></span>
+            <span>Transparency register</span>
+          </div>
+          <h2 id="details-heading" class="text-balance text-[1.65rem] sm:text-[2.15rem] leading-[1.16] text-ink dark:text-paper">Details we confirm on your demo call</h2>
+          <p class="mt-3 text-slate dark:text-slate-dark">We do not invent prices, customer counts, awards or third-party integrations. Items still open for verification are marked clearly below.</p>
+        </div>
+
+        <div class="rounded-card border border-line dark:border-line-dark bg-white/60 dark:bg-ink-card divide-y divide-line dark:divide-line-dark overflow-hidden">
+          <div class="hidden sm:grid sm:grid-cols-[36%_64%] bg-ink/[0.04] dark:bg-ink px-5 py-3 text-xs font-bold text-slate dark:text-slate-dark">
+            <span>Item</span>
+            <span>Current status</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[36%_64%] gap-1 sm:gap-4 px-5 py-4 text-sm">
+            <span class="font-semibold text-ink dark:text-paper">Monthly pricing and free trial</span>
+            <span class="text-slate dark:text-slate-dark">Quoted based on property type and room count during the demo.</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[36%_64%] gap-1 sm:gap-4 px-5 py-4 text-sm">
+            <span class="font-semibold text-ink dark:text-paper">Onboarding and training time</span>
+            <span class="text-slate dark:text-slate-dark">Confirmed once we review your room list and rate plans (24 to 48 hours depending on data availability from the customer side).</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[36%_64%] gap-1 sm:gap-4 px-5 py-4 text-sm">
+            <span class="font-semibold text-ink dark:text-paper">OTA channel manager (MakeMyTrip, Goibibo, Booking.com, Agoda, Airbnb)</span>
+            <span class="text-slate dark:text-slate-dark"><span class="tbc-pill">[TO CONFIRM]</span> Ask on demo for your required OTAs.</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[36%_64%] gap-1 sm:gap-4 px-5 py-4 text-sm">
+            <span class="font-semibold text-ink dark:text-paper">Indian payment gateways and UPI (Razorpay, PhonePe, PayU)</span>
+            <span class="text-slate dark:text-slate-dark">Current checkout code supports Stripe; active India gateway confirmed on demo.</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[36%_64%] gap-1 sm:gap-4 px-5 py-4 text-sm">
+            <span class="font-semibold text-ink dark:text-paper">GST e-invoicing (IRN), C-Form, ID scan, restaurant POS, housekeeping app</span>
+            <span class="text-slate dark:text-slate-dark"><span class="tbc-pill">[TO CONFIRM]</span> Ask on demo for any required module.</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[36%_64%] gap-1 sm:gap-4 px-5 py-4 text-sm">
+            <span class="font-semibold text-ink dark:text-paper">Support hours, hosting region and backup schedule</span>
+            <span class="text-slate dark:text-slate-dark">24-hour support. Written SLA shared before sign-up.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section (full site width matching Transparency Register) -->
+    <section id="faq" class="py-14 sm:py-20 border-b border-line dark:border-line-dark" aria-labelledby="faq-heading">
+      <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <div class="eyebrow">
+            <span class="w-2 h-2 rounded-full bg-brass" aria-hidden="true"></span>
+            <span>Common questions</span>
+          </div>
+          <h2 id="faq-heading" class="text-balance text-[1.65rem] sm:text-[2.15rem] leading-[1.16] text-ink dark:text-paper">Frequently asked questions</h2>
+          <p class="mt-3 text-slate dark:text-slate-dark">Plain answers for hotel, hostel, B&amp;B and resort owners comparing cloud PMS tools in India.</p>
+        </div>
+
+        <div class="w-full border-t border-line dark:border-line-dark divide-y divide-line dark:divide-line-dark">
+          <details class="faq-item" open>
+            <summary class="flex items-center justify-between gap-4 py-4 min-h-[54px] cursor-pointer">
+              <h3 class="faq-question text-[1.06rem] sm:text-[1.14rem] leading-snug text-ink dark:text-paper">What is Ima-PMS?</h3>
+              <svg class="faq-chevron w-5 h-5 text-brass shrink-0 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p class="faq-answer pb-5 text-[0.95rem] leading-relaxed text-slate dark:text-slate-dark">Ima-PMS is a cloud-based property management system built for independent hotels, hostels, B&amp;Bs and resorts in India. Your staff log in from a web browser to manage bookings, room numbers, guest profiles, rates, meal plans, GST slabs and invoices in one place.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="flex items-center justify-between gap-4 py-4 min-h-[54px] cursor-pointer">
+              <h3 class="faq-question text-[1.06rem] sm:text-[1.14rem] leading-snug text-ink dark:text-paper">Which property types in India can use Ima-PMS?</h3>
+              <svg class="faq-chevron w-5 h-5 text-brass shrink-0 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p class="faq-answer pb-5 text-[0.95rem] leading-relaxed text-slate dark:text-slate-dark">Ima-PMS fits independent hotels, hostels, B&amp;Bs and resorts. You can also manage a small group of properties under one property chain login.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="flex items-center justify-between gap-4 py-4 min-h-[54px] cursor-pointer">
+              <h3 class="faq-question text-[1.06rem] sm:text-[1.14rem] leading-snug text-ink dark:text-paper">How does Ima-PMS handle weekday, weekend and meal plan pricing?</h3>
+              <svg class="faq-chevron w-5 h-5 text-brass shrink-0 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p class="faq-answer pb-5 text-[0.95rem] leading-relaxed text-slate dark:text-slate-dark">You set separate Mon-Sun rates for each room type and meal plan, including EP, CP, MAP and AP. When staff or guests check dates, Ima-PMS adds the right rate for each night automatically.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="flex items-center justify-between gap-4 py-4 min-h-[54px] cursor-pointer">
+              <h3 class="faq-question text-[1.06rem] sm:text-[1.14rem] leading-snug text-ink dark:text-paper">Can Ima-PMS apply GST slabs and generate room invoices?</h3>
+              <svg class="faq-chevron w-5 h-5 text-brass shrink-0 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p class="faq-answer pb-5 text-[0.95rem] leading-relaxed text-slate dark:text-slate-dark">Yes. You configure GST tax slabs inside Tax Setup so quotes use the right tax rate. At check-out, your desk can open a room invoice, download a PDF, export Excel records and email the invoice to the guest. GST e-invoicing (IRN) support is [TO CONFIRM].</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="flex items-center justify-between gap-4 py-4 min-h-[54px] cursor-pointer">
+              <h3 class="faq-question text-[1.06rem] sm:text-[1.14rem] leading-snug text-ink dark:text-paper">Does Ima-PMS connect with OTAs like MakeMyTrip, Goibibo or Booking.com?</h3>
+              <svg class="faq-chevron w-5 h-5 text-brass shrink-0 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p class="faq-answer pb-5 text-[0.95rem] leading-relaxed text-slate dark:text-slate-dark">Live OTA channel manager integrations with MakeMyTrip, Goibibo, Booking.com, Agoda or Airbnb are [TO CONFIRM]. Ask about your required OTAs during the demo so our team can confirm current status.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="flex items-center justify-between gap-4 py-4 min-h-[54px] cursor-pointer">
+              <h3 class="faq-question text-[1.06rem] sm:text-[1.14rem] leading-snug text-ink dark:text-paper">Can guests book directly from our website and pay online?</h3>
+              <svg class="faq-chevron w-5 h-5 text-brass shrink-0 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p class="faq-answer pb-5 text-[0.95rem] leading-relaxed text-slate dark:text-slate-dark">Yes. Ima-PMS includes a web booking engine that checks open rooms by date and captures guest details. Current online checkout supports Stripe, and Indian payment gateways and UPI are supported. Active India gateway setup is confirmed on the demo.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="flex items-center justify-between gap-4 py-4 min-h-[54px] cursor-pointer">
+              <h3 class="faq-question text-[1.06rem] sm:text-[1.14rem] leading-snug text-ink dark:text-paper">How much does Ima-PMS cost and how long does setup take?</h3>
+              <svg class="faq-chevron w-5 h-5 text-brass shrink-0 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p class="faq-answer pb-5 text-[0.95rem] leading-relaxed text-slate dark:text-slate-dark">Monthly pricing is quoted based on your property type and room count during the demo. Onboarding takes 24 to 48 hours depending on data availability from the customer side. Free trial options are [TO CONFIRM].</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="flex items-center justify-between gap-4 py-4 min-h-[54px] cursor-pointer">
+              <h3 class="faq-question text-[1.06rem] sm:text-[1.14rem] leading-snug text-ink dark:text-paper">How do I book a live demo for my property?</h3>
+              <svg class="faq-chevron w-5 h-5 text-brass shrink-0 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p class="faq-answer pb-5 text-[0.95rem] leading-relaxed text-slate dark:text-slate-dark">Fill out the demo request form on this page with your name, property name, property type, city and phone or WhatsApp number. You can also call 011 4558 6499, +91-9871-192-979 or +91-9717-043-263, or email info@ima-appweb.com. We respond within 6 hours.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Goal: Demo Booking Section -->
+    <section id="demo" class="py-14 sm:py-20 bg-ink text-paper border-b border-line-dark" aria-labelledby="demo-heading">
+      <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-12 items-start">
+        <div>
+          <div class="eyebrow">
+            <span class="w-2 h-2 rounded-full bg-brass brass-pulse" aria-hidden="true"></span>
+            <span>Request a live walkthrough</span>
+          </div>
+          <h2 id="demo-heading" class="text-balance text-[1.75rem] sm:text-[2.25rem] leading-[1.14] text-paper">Book a demo for your property</h2>
+          <p class="mt-3.5 text-slate-dark max-w-[46ch]">Tell us about your hotel, hostel, B&amp;B or resort. We will walk you through the live dashboard, room setup, rates, GST slabs and invoice downloads, and answer any open questions directly.</p>
+
+          <ul class="mt-7 space-y-4">
+            <li class="border-t border-line-dark pt-3">
+              <div class="text-xs text-slate-dark mb-1">Phone</div>
+              <div class="flex flex-col gap-1 text-[0.98rem] font-semibold text-paper">
+                <a href="tel:+911145586499" class="hover:text-brass hover:underline underline-offset-4 w-fit" data-track-contact="phone" data-contact-location="demo_section">011 4558 6499</a>
+                <a href="tel:+919871192979" class="hover:text-brass hover:underline underline-offset-4 w-fit" data-track-contact="phone" data-contact-location="demo_section">+91-9871-192-979</a>
+                <a href="tel:+919717043263" class="hover:text-brass hover:underline underline-offset-4 w-fit" data-track-contact="phone" data-contact-location="demo_section">+91-9717-043-263</a>
+              </div>
+            </li>
+            <li class="border-t border-line-dark pt-3">
+              <div class="text-xs text-slate-dark mb-1">Email</div>
+              <a href="mailto:info@ima-appweb.com" class="text-[0.98rem] font-semibold text-paper hover:text-brass hover:underline underline-offset-4" data-track-contact="email" data-contact-location="demo_section">info@ima-appweb.com</a>
+            </li>
+            <li class="border-t border-line-dark pt-3">
+              <div class="text-xs text-slate-dark mb-1">Office</div>
+              <div class="text-[0.95rem] font-semibold text-paper">2nd Floor, G-36, Opposite Main Market, Green Park, New Delhi - 110016, India</div>
+            </li>
+            <li class="border-t border-line-dark pt-3">
+              <div class="text-xs text-slate-dark mb-1">Support hours</div>
+              <div class="text-[0.95rem] font-semibold text-paper">24 hours</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="rounded-card border border-line-dark bg-ink-card p-5 sm:p-8">
+          <form id="demo-form" action="{% url 'request_demo' %}" method="post" novalidate>
+            {% csrf_token %}
+            <div class="absolute -left-[9999px] opacity-0 pointer-events-none" aria-hidden="true">
+              <label for="website">Website</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="f-name" class="text-[0.86rem] font-semibold text-paper">Your name</label>
+                <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="Ramesh Sharma" value="{{ demo_values.name|default:'' }}" class="ledger-input">
+                <span class="field-error text-xs text-[#F2B5AA]" id="err-name">{{ demo_errors.name|default:'' }}</span>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="f-property" class="text-[0.86rem] font-semibold text-paper">Property name</label>
+                <input id="f-property" name="property_name" type="text" required placeholder="Lakeview Residency" value="{{ demo_values.property_name|default:'' }}" class="ledger-input">
+                <span class="field-error text-xs text-[#F2B5AA]" id="err-property_name">{{ demo_errors.property_name|default:'' }}</span>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="f-type" class="text-[0.86rem] font-semibold text-paper">Property type</label>
+                <select id="f-type" name="property_type" required class="ledger-input">
+                  <option value="">Select type</option>
+                  <option value="Independent hotel"{% if demo_values.property_type == 'Independent hotel' %} selected{% endif %}>Independent hotel</option>
+                  <option value="Hostel"{% if demo_values.property_type == 'Hostel' %} selected{% endif %}>Hostel</option>
+                  <option value="B&B"{% if demo_values.property_type == 'B&B' %} selected{% endif %}>B&amp;B</option>
+                  <option value="Resort"{% if demo_values.property_type == 'Resort' %} selected{% endif %}>Resort</option>
+                </select>
+                <span class="field-error text-xs text-[#F2B5AA]" id="err-property_type">{{ demo_errors.property_type|default:'' }}</span>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="f-rooms" class="text-[0.86rem] font-semibold text-paper">Rooms or beds <span class="font-normal text-slate-dark">(optional)</span></label>
+                <input id="f-rooms" name="rooms" type="text" inputmode="numeric" placeholder="Example: 20 rooms" value="{{ demo_values.rooms|default:'' }}" class="ledger-input">
+                <span class="field-error text-xs text-[#F2B5AA]" id="err-rooms"></span>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="f-city" class="text-[0.86rem] font-semibold text-paper">City</label>
+                <input id="f-city" name="city" type="text" required autocomplete="address-level2" placeholder="Jaipur" value="{{ demo_values.city|default:'' }}" class="ledger-input">
+                <span class="field-error text-xs text-[#F2B5AA]" id="err-city">{{ demo_errors.city|default:'' }}</span>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="f-phone" class="text-[0.86rem] font-semibold text-paper">Phone or WhatsApp number</label>
+                <input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+91 98XXXXXXXX" value="{{ demo_values.phone|default:'' }}" class="ledger-input">
+                <span class="field-error text-xs text-[#F2B5AA]" id="err-phone">{{ demo_errors.phone|default:'' }}</span>
+              </div>
+            </div>
+
+            <div class="grid gap-4 mt-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="f-email" class="text-[0.86rem] font-semibold text-paper">Email address <span class="font-normal text-slate-dark">(optional)</span></label>
+                <input id="f-email" name="email" type="email" autocomplete="email" placeholder="owner@yourproperty.com" value="{{ demo_values.email|default:'' }}" class="ledger-input">
+                <span class="field-error text-xs text-[#F2B5AA]" id="err-email">{{ demo_errors.email|default:'' }}</span>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="f-notes" class="text-[0.86rem] font-semibold text-paper">What should we show on the demo? <span class="font-normal text-slate-dark">(optional)</span></label>
+                <textarea id="f-notes" name="notes" rows="3" placeholder="Example: weekend rates, GST invoices, direct booking engine, or OTA questions" class="ledger-input min-h-[92px] resize-y">{{ demo_values.notes|default:'' }}</textarea>
+                <span class="field-error text-xs text-[#F2B5AA]" id="err-notes"></span>
+              </div>
+
+              <button id="demo-submit" type="submit" class="btn-primary w-full">Request my demo</button>
+            </div>
+
+            {% if demo_success %}
+            <div id="demo-feedback" class="form-feedback form-feedback--success" role="status" aria-live="polite">{{ demo_success }}</div>
+            <script>
+              window.dataLayer = window.dataLayer || [];
+              window.dataLayer.push({ event: 'generate_lead', lead_source: 'ima_pms_landing_nonjs' });
+            </script>
+            {% elif demo_error %}
+            <div id="demo-feedback" class="form-feedback form-feedback--error" role="alert" aria-live="assertive">{{ demo_error }}</div>
+            {% else %}
+            <div id="demo-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+            {% endif %}
+
+            <p class="mt-3 text-xs text-slate-dark">We will call or message you to confirm a demo time. Response time: within 6 hours.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (4 equal columns on desktop) -->
+  <footer class="bg-paper dark:bg-ink text-ink dark:text-paper py-12">
+    <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[1.2fr_1fr_1fr_1fr] gap-8">
+        <div>
+          <a href="#top" class="inline-flex items-center gap-2.5" aria-label="Ima-PMS home">
+            <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="28" height="28" rx="7" stroke="#58C4C3" stroke-width="2.4"/>
+              <path d="M9.5 11.5V20.5" stroke="#58C4C3" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M14.5 20.5V12.5L18.5 17.5L22.5 12.5V20.5" stroke="#58C4C3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="font-serif font-bold text-xl leading-none text-ink dark:text-paper">Ima-PMS</span>
+          </a>
+          <p class="mt-3 text-sm leading-relaxed text-slate dark:text-slate-dark max-w-[30ch]">Cloud property management software for independent hotels, hostels, B&amp;Bs and resorts in India. Operated by ImaAppweb, New Delhi.</p>
+        </div>
+
+        <div>
+          <h2 class="font-sans text-[0.84rem] font-bold text-brass mb-3">Product</h2>
+          <ul class="space-y-2 text-sm text-slate dark:text-slate-dark">
+            {% for item in product_nav %}
+            <li><a href="{{ item.url }}" class="hover:text-ink dark:hover:text-paper hover:underline underline-offset-4" data-track-nav="footer_product_{{ item.slug }}">{{ item.label }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="font-sans text-[0.84rem] font-bold text-brass mb-3">Solution</h2>
+          <ul class="space-y-2 text-sm text-slate dark:text-slate-dark">
+            {% for item in solution_nav %}
+            <li><a href="{{ item.url }}" class="hover:text-ink dark:hover:text-paper hover:underline underline-offset-4" data-track-nav="footer_solution_{{ item.slug }}">{{ item.label }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="font-sans text-[0.84rem] font-bold text-brass mb-3">Access and policies</h2>
+          <ul class="space-y-2 text-sm text-slate dark:text-slate-dark">
+            <li><a href="#demo" class="hover:text-ink dark:hover:text-paper hover:underline underline-offset-4" data-track-cta="footer">Book a demo</a></li>
+            <li><a href="/authentication/login/" class="hover:text-ink dark:hover:text-paper hover:underline underline-offset-4" data-track-login="footer">Staff login</a></li>
+            <li><a href="tel:+911145586499" class="hover:text-ink dark:hover:text-paper hover:underline underline-offset-4" data-track-contact="phone" data-contact-location="footer">011 4558 6499</a></li>
+            <li><a href="tel:+919871192979" class="hover:text-ink dark:hover:text-paper hover:underline underline-offset-4" data-track-contact="phone" data-contact-location="footer">+91-9871-192-979</a></li>
+            <li><a href="tel:+919717043263" class="hover:text-ink dark:hover:text-paper hover:underline underline-offset-4" data-track-contact="phone" data-contact-location="footer">+91-9717-043-263</a></li>
+            <li><a href="mailto:info@ima-appweb.com" class="hover:text-ink dark:hover:text-paper hover:underline underline-offset-4" data-track-contact="email" data-contact-location="footer">info@ima-appweb.com</a></li>
+            <li><a href="https://www.ima-appweb.com/privacy-policy-ima-appweb/" target="_blank" rel="noopener" class="hover:text-ink dark:hover:text-paper hover:underline underline-offset-4" data-track-outbound="privacy_policy">Privacy policy</a></li>
+            <li><a href="https://www.ima-appweb.com/terms-and-condition/" target="_blank" rel="noopener" class="hover:text-ink dark:hover:text-paper hover:underline underline-offset-4" data-track-outbound="terms_of_service">Terms of service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-5 border-t border-line dark:border-line-dark flex flex-col md:flex-row md:items-center md:justify-between gap-2 text-xs sm:text-sm text-slate dark:text-slate-dark">
+        <span>Product of <a href="https://www.ima-appweb.com/industries/hospitality-and-resorts/" target="_blank" rel="noopener" class="font-semibold text-ink dark:text-paper underline decoration-brass underline-offset-4 hover:text-brass" data-track-outbound="digital_transformation_company">Digital Transformation Company</a></span>
+        <span>2nd Floor, G-36, Opposite Main Market, Green Park, New Delhi - 110016, India</span>
+      </div>
     </div>
-</header>
-<section id="hero">
-    <div class="container">
-        <div class="row justify-content-between">
-            <div class="col-lg-7 pt-5 pt-lg-0 order-2 order-lg-1 d-flex align-items-center">
-                <div data-aos="zoom-out">
-                    <h1>Bringing a Hospitality Approach to <span>Software</span></h1>
-                    <h2>One platform designed to help hoteliers build revenue, save time and increase guest satisfaction.
-                    </h2>
-                    <div class="text-center text-lg-start">
-                        <a href="#about" class="btn-get-started scrollto">Get Started</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-4 order-1 order-lg-2 hero-img" data-aos="zoom-out" data-aos-delay="300">
-                <img src="{% static 'assets/images/hero-img-1.png' %}" class="img-fluid animated" alt="">
-            </div>
-        </div>
-    </div>
+  </footer>
 
-    <svg class="hero-waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28 " preserveAspectRatio="none">
-          <defs>
-              <path id="wave-path" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z">
-          </defs>
-          <g class="wave1">
-              <use xlink:href="#wave-path" x="50" y="3" fill="rgba(255,255,255, .1)">
-          </g>
-          <g class="wave2">
-              <use xlink:href="#wave-path" x="50" y="0" fill="rgba(255,255,255, .2)">
-          </g>
-          <g class="wave3">
-              <use xlink:href="#wave-path" x="50" y="9" fill="#fff">
-          </g>
-      </svg>
+  <!-- Sticky Mobile Action Bar -->
+  <div id="mobile-bar" class="mobile-bar md:hidden fixed inset-x-0 bottom-0 z-40 grid grid-cols-[0.9fr_1.4fr] gap-2.5 px-4 py-2.5 pb-[calc(10px+env(safe-area-inset-bottom,0px))] bg-paper/95 dark:bg-ink/95 backdrop-blur-md border-t border-line dark:border-line-dark transition-transform duration-150" aria-label="Quick demo actions">
+    <a href="tel:+919871192979" class="btn-secondary !min-h-[44px] !py-2" data-track-contact="phone" data-contact-location="mobile_sticky_bar">Call us</a>
+    <a href="#demo" class="btn-primary !min-h-[44px] !py-2" data-track-cta="mobile_sticky_bar">Book a demo</a>
+  </div>
 
-</section>
-
-<main id="main">
-    <!-- ======= About Section ======= -->
-    <section id="about" class="about">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-xl-5 col-lg-6 video-box d-flex justify-content-center align-items-stretch" data-aos="fade-right">
-                    <a href="#" class="venobox play-btn mb-4" data-vbtype="video" data-autoplay="true"></a>
-                </div>
-
-                <div class="col-xl-7 col-lg-6 icon-boxes d-flex flex-column align-items-stretch justify-content-center py-5 px-lg-5" data-aos="fade-left">
-                    <h3>Elevate Every Aspect of Your Property</h3>
-                    <p></p>
-
-                    <div class="icon-box" data-aos="zoom-in" data-aos-delay="100">
-                        <div class="icon"><i class="bi bi-arrow-up-short"></i></div>
-                        <h4 class="title"><a href="">Your Business</a></h4>
-                        <p class="description">Automate and put your property in a winning position.</p>
-                        <p class="description"><span class="statCount">20%</span><br /> <b> increase in
-                                  reservations</b></p>
-                    </div>
-
-                    <div class="icon-box" data-aos="zoom-in" data-aos-delay="200">
-                        <div class="icon"><i class="bx bx-time"></i></div>
-                        <h4 class="title"><a href="">Your Staff</a></h4>
-                        <p class="description">Supercharge productivity with streamlined operations.</p>
-                        <p class="description"><span class="statCount">4 Hours</span><br /> <b></b>increase in reservations
-                            </b>
-                        </p>
-                    </div>
-
-                    <div class="icon-box" data-aos="zoom-in" data-aos-delay="300">
-                        <div class="icon"><i class="bx bx-message"></i></div>
-                        <h4 class="title"><a href="">Your Guests</a></h4>
-                        <p class="description">Increase satisfaction before, during, and after their stay.</p>
-                        <p class="description"><span class="statCount">32%</span><br /> <b></b>increase in reservations
-                            </b>
-                        </p>
-                    </div>
-
-                </div>
-            </div>
-
-        </div>
-    </section>
-    <!-- End About Section -->
-
-    <section id="counts" class="counts">
-        <div class="container">
-            <div class="row" data-aos="fade-up">
-                <div class="col-lg-5 col-md-5">
-                    <h3>More Powerful Together</h3>
-                    <p>With Cloudbeds, you have one login and one platform that's always in sync.</p>
-                    <img src="{% static 'assets/images/hero-img.png' %}" class="img-fluid animated" alt="">
-                </div>
-                <div class="col-lg-7 col-md-7 mt-5 mt-md-0">
-                    <div class="row" data-aos="fade-left">
-                        <div class="col-lg-6 col-md-6">
-                            <div class="together-box" data-aos="zoom-in" data-aos-delay="50">
-                                <img src="{% static 'assets/images/icons/buildings.png' %}" class="img-fluid animated" alt="">
-                                <h4> Property Management System </h4>
-                                <p>Manage your entire property from an easy-to-use interface.</p>
-                            </div>
-                        </div>
-                        <div class="col-lg-6 col-md-6">
-                            <div class="together-box" data-aos="zoom-in" data-aos-delay="50">
-                                <img src="{% static 'assets/images/icons/world.png' %}" class="img-fluid animated" alt="">
-                                <h4> Channel Manager </h4>
-                                <p> Effortlessly manage rates, availability, and all the details. </p>
-                            </div>
-                        </div>
-                        <div class="col-lg-6 col-md-6">
-                            <div class="together-box" data-aos="zoom-in" data-aos-delay="50">
-                                <img src="{% static 'assets/images/icons/date.png' %}" class="img-fluid animated" alt="">
-                                <h4>Booking Engine</h4>
-                                <p> Attract customers to your website and keep them. Goodbye commissions! </p>
-                            </div>
-                        </div>
-                        <div class="col-lg-6 col-md-6">
-                            <div class="together-box" data-aos="zoom-in" data-aos-delay="50">
-                                <img src="{% static 'assets/images/icons/cart.png' %}" class="img-fluid animated" alt="">
-                                <h4>Marketplace</h4>
-                                <p>Supercharge your business with hundreds of 3rd party apps and services.</p>
-                            </div>
-                        </div>
-                        <div class="col-lg-6 col-md-6">
-                            <div class="together-box" data-aos="zoom-in" data-aos-delay="50">
-                                <img src="{% static 'assets/images/icons/pie-chart.png' %}" class="img-fluid animated" alt="">
-                                <h4>Revenue Management</h4>
-                                <p> Our Pricing Intelligence Engine automates your rate management strategy to save time and make more profit. </p>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-6 col-md-6">
-                            <div class="together-box" data-aos="zoom-in" data-aos-delay="50">
-                                <img src="{% static 'assets/images/icons/secure-payment.png' %}" class="img-fluid animated" alt="">
-                                <h4>Finance & Payments</h4>
-                                <p>Keep your finances in check with best-in-class financial reporting and Cloudbeds Payments.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- ======= Counts Section ======= -->
-    <section id="features" class="features">
-        <div class="container">
-            <div class="row" data-aos="fade-up">
-                <div class="col-lg-4 col-md-4">
-                    <div class="">
-                        <h4>Ima Hotel fits properties of all shapes and sizes.</h4>
-                        <p>Which type of property are you</p>
-                    </div>
-                </div>
-                <div class="col-lg-8 col-md-8">
-                    <div class="row justify-content-end">
-                        <div class="col-lg-2 col-md-2">
-                            <div class="property-box">
-                                <img src="{% static 'assets/images/icons/hotel.png' %}" class="img-fluid animated" alt="">
-                                <p>Hotel</p>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-2 col-md-2">
-                            <div class="property-box">
-                                <img src="{% static 'assets/images/icons/group.png' %}" class="img-fluid animated" alt="">
-                                <p>Group</p>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-md-2">
-                            <div class="property-box">
-                                <img src="{% static 'assets/images/icons/hostel.png' %}" class="img-fluid animated" alt="">
-                                <p>Hostel</p>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-md-2">
-                            <div class="property-box">
-                                <img src="{% static 'assets/images/icons/bnb.png' %}" class="img-fluid animated" alt="">
-                                <p>PNB</p>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-md-2">
-                            <div class="property-box">
-                                <img src="{% static 'assets/images/icons/vacation-rental.png' %}" class="img-fluid animated" alt="">
-                                <p>Vacation Rental</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- ======= Contact Section ======= -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-title" data-aos="fade-up">
-                <h2>Contact</h2>
-                <p>Contact Us</p>
-            </div>
-            <div class="row">
-                <div class="col-lg-4" data-aos="fade-right" data-aos-delay="100">
-                    <div class="info">
-                        <div class="address">
-                            <i class="bi bi-geo-alt"></i>
-                            <h4>Location:</h4>
-                            <p>I-128, 2nd Floor, Mohammadpur Village Bhikaji Cama Place, New Delhi 110066.</p>
-                        </div>
-
-                        <div class="email">
-                            <i class="bi bi-envelope"></i>
-                            <h4>Email:</h4>
-                            <p>info@ima-appweb.com</p>
-                        </div>
-                        <div class="phone">
-                            <i class="bi bi-phone"></i>
-                            <h4>Call:</h4>
-                            <p>+91 9871 1929 79</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-8 mt-5 mt-lg-0" data-aos="fade-left" data-aos-delay="200">
-
-                    <form action="forms/contact.php" method="post" role="form" class="php-email-form">
-                        <div class="row">
-                            <div class="col-md-6 form-group">
-                                <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required>
-                            </div>
-                            <div class="col-md-6 form-group mt-3 mt-md-0">
-                                <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required>
-                            </div>
-                        </div>
-                        <div class="form-group mt-3">
-                            <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject" required>
-                        </div>
-                        <div class="form-group mt-3">
-                            <textarea class="form-control" name="message" rows="5" placeholder="Message" required></textarea>
-                        </div>
-                        <div class="my-3">
-                            <div class="loading">Loading</div>
-                            <div class="error-message"></div>
-                            <div class="sent-message">Your message has been sent. Thank you!</div>
-                        </div>
-                        <div class="text-center"><button type="submit">Send Message</button></div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-</main>
-
-{% endblock content %}
+  <script src="{% static 'assets/js/landing.js' %}" defer></script>
+</body>
+</html>

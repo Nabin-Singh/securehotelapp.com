@@ -4,18 +4,33 @@ from django.http.response import JsonResponse
 from rest_framework import status
 from rest_framework.decorators import api_view,permission_classes
 from django.contrib.auth import get_user_model
+from django.db.models import Q
 
 from .serializers import HotelChainSerializer,HotelChainUpdateSerializer
 from .models import HotelChain
 
 User = get_user_model()
 
+
+def _accessible_chains(user):
+    """Superuser sees all chains; owners and assigned staff_users see their own chains."""
+    if user.is_superuser:
+        return HotelChain.objects.all()
+    return HotelChain.objects.filter(Q(user=user) | Q(staff_users=user)).distinct()
+
+
+def _manageable_chains(user):
+    """Only superuser and chain owner can update/delete the chain record itself."""
+    if user.is_superuser:
+        return HotelChain.objects.all()
+    return HotelChain.objects.filter(user=user)
+
 @api_view(["DELETE"])
 @permission_classes([IsAuthenticated])
 def hotelchain_view_delete(request, pk):
     user_id = request.user.id
     try:
-        hotel_chains = HotelChain.objects.get(id=pk, user_id=user_id)
+        hotel_chains = _manageable_chains(request.user).get(id=pk)
         # serializer = HotelChainSerializer(instance=inst, data=request.data, partial=True)
         if request.method == "DELETE":
             if hotel_chains:
@@ -75,7 +90,7 @@ def hotelchain_view_update(request, pk):
     user_id = request.user.id
     try:   
         if request.method == "PUT":    
-            hotel_chains = HotelChain.objects.get(id=pk, user_id=user_id)
+            hotel_chains = _manageable_chains(request.user).get(id=pk)
             if hotel_chains:
                 serializer = HotelChainUpdateSerializer( instance=hotel_chains, data=request.data, partial=True)
                 # validate the serializer and save
@@ -136,7 +151,7 @@ def hotelchain_view_single(request, pk):
     user_id = request.user.id
     try:        
         if request.method == "GET":
-            hotel_chains = HotelChain.objects.filter(id=pk, user_id=user_id)
+            hotel_chains = _accessible_chains(request.user).filter(id=pk)
             if hotel_chains:
                 serializer = HotelChainSerializer(hotel_chains,many=True)
                 status_code = status.HTTP_200_OK
@@ -184,7 +199,7 @@ def hotelchain_view_single(request, pk):
 def hotelchain_view_all(request):    
     user_id = request.user.id
     try:
-        hotel_chains = HotelChain.objects.filter(user_id=user_id)
+        hotel_chains = _accessible_chains(request.user)
         if request.method == "GET":
             if hotel_chains:
                 serializer = HotelChainSerializer(hotel_chains, many=True)

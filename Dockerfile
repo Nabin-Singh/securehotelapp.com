@@ -55,6 +55,7 @@ COPY docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 COPY docker/seed_users.py /usr/local/bin/seed_users.py
 COPY docker/seed_demo_property.py /usr/local/bin/seed_demo_property.py
+COPY docker/seed_partner_clients.py /usr/local/bin/seed_partner_clients.py
 
 # Ensure LF line endings and executable permissions
 RUN sed -i 's/\r$//' /usr/local/bin/entrypoint.sh /etc/nginx/nginx.conf /etc/supervisor/conf.d/supervisord.conf /etc/redis/redis.conf /etc/mysql/mariadb.conf.d/99-ima-pms.cnf \

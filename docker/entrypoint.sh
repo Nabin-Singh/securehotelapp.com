@@ -112,6 +112,12 @@ if [ "${SEED_DEMO_PROPERTY:-false}" = "true" ]; then
     (cd /app/ImaHotel && DJANGO_SETTINGS_MODULE=ImaHotel.docker_settings python /usr/local/bin/seed_demo_property.py)
 fi
 
+# Optional idempotent master PartnerAPIClient for Ima CRM (access_all_hotels=True)
+if [ -n "${IMA_CRM_API_KEY:-}" ] && [ -n "${IMA_CRM_API_SECRET:-}" ]; then
+    echo "[Ima-PMS] Seeding master Ima CRM PartnerAPIClient..."
+    (cd /app/ImaHotel && DJANGO_SETTINGS_MODULE=ImaHotel.docker_settings python /usr/local/bin/seed_partner_clients.py)
+fi
+
 # Stop temporary MariaDB cleanly before handing off to supervisord
 echo "[Ima-PMS] Stopping temporary MariaDB instance..."
 mysqladmin -u root -p"${DB_ROOT_PASSWORD}" shutdown >/dev/null 2>&1 || mysqladmin -u root shutdown >/dev/null 2>&1 || kill "$TEMP_PID" || true

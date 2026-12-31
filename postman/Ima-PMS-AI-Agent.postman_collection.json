@@ -1,0 +1,375 @@
+{
+  "info": {
+    "name": "Ima PMS - AI Reservation Agent API",
+    "_postman_id": "a7f3e4c2-9d51-4b88-8c1a-ima-pms-ai-agent",
+    "description": "Multi-tenant Postman collection for Ima CRM WhatsApp/Voice AI Reservation Agent (/api/agent/).\n\nUses X-API-Key + X-API-Secret (PartnerAPIClient) OR Authorization: Token <jwt>.\nConfigure Collection Variables before sending:\n- base_url: http://localhost:8101 (or http://209.182.233.75:8101)\n- api_key: IMA_CRM_API_KEY\n- api_secret: IMA_CRM_API_SECRET\n- hotel_id: 1 (Grand Heritage Resort)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8101", "type": "string" },
+    { "key": "api_key", "value": "REPLACE_WITH_IMA_CRM_API_KEY", "type": "string" },
+    { "key": "api_secret", "value": "REPLACE_WITH_IMA_CRM_API_SECRET", "type": "string" },
+    { "key": "jwt_token", "value": "", "type": "string" },
+    { "key": "hotel_id", "value": "1", "type": "string" },
+    { "key": "room_type_id", "value": "1", "type": "string" },
+    { "key": "check_in", "value": "2027-02-12", "type": "string" },
+    { "key": "check_out", "value": "2027-02-15", "type": "string" },
+    { "key": "adults", "value": "2", "type": "string" },
+    { "key": "children", "value": "1", "type": "string" },
+    { "key": "child_ages", "value": "6", "type": "string" },
+    { "key": "meal_plan", "value": "CP", "type": "string" },
+    { "key": "service_id", "value": "4", "type": "string" },
+    { "key": "booking_id", "value": "", "type": "string" },
+    { "key": "auth_email", "value": "owner@grandheritageresort.demo", "type": "string" },
+    { "key": "auth_password", "value": "REPLACE_WITH_PASSWORD", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "00 - Optional: Get JWT Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "if (json.access) { pm.collectionVariables.set('jwt_token', json.access); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{auth_email}}\",\n  \"password\": \"{{auth_password}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/token/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "token", ""]
+        },
+        "description": "Optional alternative to X-API-Key + X-API-Secret. Saves access token to {{jwt_token}}."
+      }
+    },
+    {
+      "name": "01 - Property Info & Policies",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "if (j.data && j.data.add_on_services && j.data.add_on_services.length) {",
+              "  const transfer = j.data.add_on_services.find(s => /transfer|airport/i.test(s.name)) || j.data.add_on_services[0];",
+              "  pm.collectionVariables.set('service_id', String(transfer.id));",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "X-API-Key", "value": "{{api_key}}" },
+          { "key": "X-API-Secret", "value": "{{api_secret}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/agent/property/?hotel_id={{hotel_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "agent", "property", ""],
+          "query": [
+            { "key": "hotel_id", "value": "{{hotel_id}}" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "02 - Check Availability & Quotes",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "if (j.data && j.data.available_room_types && j.data.available_room_types.length) {",
+              "  pm.collectionVariables.set('room_type_id', String(j.data.available_room_types[0].room_type_id));",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "X-API-Key", "value": "{{api_key}}" },
+          { "key": "X-API-Secret", "value": "{{api_secret}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/agent/availability/?hotel_id={{hotel_id}}&check_in={{check_in}}&check_out={{check_out}}&adults={{adults}}&children={{children}}&child_ages={{child_ages}}&num_rooms=1&meal_plan={{meal_plan}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "agent", "availability", ""],
+          "query": [
+            { "key": "hotel_id", "value": "{{hotel_id}}" },
+            { "key": "check_in", "value": "{{check_in}}" },
+            { "key": "check_out", "value": "{{check_out}}" },
+            { "key": "adults", "value": "{{adults}}" },
+            { "key": "children", "value": "{{children}}" },
+            { "key": "child_ages", "value": "{{child_ages}}" },
+            { "key": "num_rooms", "value": "1" },
+            { "key": "meal_plan", "value": "{{meal_plan}}" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "03 - Calculate Quote (with Add-on Service)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "pm.test('Has quote breakdown', () => pm.expect(j.data.quote.total_incl_tax).to.be.above(0));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-API-Key", "value": "{{api_key}}" },
+          { "key": "X-API-Secret", "value": "{{api_secret}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hotel_id\": {{hotel_id}},\n  \"room_type_id\": {{room_type_id}},\n  \"check_in\": \"{{check_in}}\",\n  \"check_out\": \"{{check_out}}\",\n  \"adults\": {{adults}},\n  \"children\": {{children}},\n  \"child_ages\": [{{child_ages}}],\n  \"num_rooms\": 1,\n  \"extra_mattress_count\": 0,\n  \"meal_plan\": \"{{meal_plan}}\",\n  \"service_ids\": [{{service_id}}],\n  \"discount_pct\": 0\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/agent/quote/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "agent", "quote", ""]
+        }
+      }
+    },
+    {
+      "name": "03b - Quote Test: Unauthorized Discount (Expect 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Blocked unauthorized discount with HTTP 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-API-Key", "value": "{{api_key}}" },
+          { "key": "X-API-Secret", "value": "{{api_secret}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hotel_id\": {{hotel_id}},\n  \"room_type_id\": {{room_type_id}},\n  \"check_in\": \"{{check_in}}\",\n  \"check_out\": \"{{check_out}}\",\n  \"adults\": {{adults}},\n  \"children\": {{children}},\n  \"child_ages\": [{{child_ages}}],\n  \"meal_plan\": \"{{meal_plan}}\",\n  \"discount_pct\": 10\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/agent/quote/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "agent", "quote", ""]
+        }
+      }
+    },
+    {
+      "name": "04 - Reserve Room (Atomic, Pending 50% Advance)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201 Created', () => pm.response.to.have.status(201));",
+              "const j = pm.response.json();",
+              "if (j.data && j.data.bookings && j.data.bookings.length) {",
+              "  pm.collectionVariables.set('booking_id', String(j.data.bookings[0].booking_id));",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-API-Key", "value": "{{api_key}}" },
+          { "key": "X-API-Secret", "value": "{{api_secret}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hotel_id\": {{hotel_id}},\n  \"room_type_id\": {{room_type_id}},\n  \"check_in\": \"{{check_in}}\",\n  \"check_out\": \"{{check_out}}\",\n  \"adults\": {{adults}},\n  \"children\": {{children}},\n  \"child_ages\": [{{child_ages}}],\n  \"num_rooms\": 1,\n  \"extra_mattress_count\": 0,\n  \"meal_plan\": \"{{meal_plan}}\",\n  \"service_ids\": [{{service_id}}],\n  \"complimentary_perk\": \"Complimentary dinner once during stay\",\n  \"special_requests\": \"Room on the ground floor if possible\",\n  \"guest\": {\n    \"first_name\": \"Rahul\",\n    \"last_name\": \"Sharma\",\n    \"phone\": \"9811223344\",\n    \"email\": \"rahul.sharma@example.com\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/agent/reserve/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "agent", "reserve", ""]
+        }
+      }
+    },
+    {
+      "name": "05 - Get Booking Status & Cancellation Preview",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "X-API-Key", "value": "{{api_key}}" },
+          { "key": "X-API-Secret", "value": "{{api_secret}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/agent/bookings/{{booking_id}}/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "agent", "bookings", "{{booking_id}}", ""]
+        }
+      }
+    },
+    {
+      "name": "06 - Confirm Payment (50% Advance Webhook)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "pm.test('Status is CONFIRMED', () => pm.expect(j.data.payment_status).to.eql('CONFIRMED'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-API-Key", "value": "{{api_key}}" },
+          { "key": "X-API-Secret", "value": "{{api_secret}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"payment_ref\": \"pay_Rzp123456789\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/agent/bookings/{{booking_id}}/confirm-payment/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "agent", "bookings", "{{booking_id}}", "confirm-payment", ""]
+        }
+      }
+    },
+    {
+      "name": "07 - Cancel Booking & Release Room",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-API-Key", "value": "{{api_key}}" },
+          { "key": "X-API-Secret", "value": "{{api_secret}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/agent/bookings/{{booking_id}}/cancel/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "agent", "bookings", "{{booking_id}}", "cancel", ""]
+        }
+      }
+    },
+    {
+      "name": "08 - Property Info via JWT (Alternative Auth)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Token {{jwt_token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/agent/property/?hotel_id={{hotel_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "agent", "property", ""],
+          "query": [
+            { "key": "hotel_id", "value": "{{hotel_id}}" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "09 - Security Test: Wrong Secret (Expect 401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Blocked invalid secret with HTTP 401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "X-API-Key", "value": "{{api_key}}" },
+          { "key": "X-API-Secret", "value": "sec_invalid_wrong_secret" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/agent/property/?hotel_id={{hotel_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "agent", "property", ""],
+          "query": [
+            { "key": "hotel_id", "value": "{{hotel_id}}" }
+          ]
+        }
+      }
+    }
+  ]
+}

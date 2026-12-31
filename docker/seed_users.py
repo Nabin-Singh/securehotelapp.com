@@ -13,6 +13,7 @@ USERS = [
     {
         'username': 'superadmin',
         'email': 'superadmin@securehotelapp.com',
+        'legacy_email': None,
         'first_name': 'Super',
         'last_name': 'Admin',
         'phone_number': '9871192979',
@@ -24,7 +25,8 @@ USERS = [
     },
     {
         'username': 'owner',
-        'email': 'owner@securehotelapp.com',
+        'email': 'owner@grandheritageresort.demo',
+        'legacy_email': 'owner@securehotelapp.com',
         'first_name': 'Hotel',
         'last_name': 'Owner',
         'phone_number': '9871192979',
@@ -36,7 +38,8 @@ USERS = [
     },
     {
         'username': 'manager',
-        'email': 'manager@securehotelapp.com',
+        'email': 'manager@grandheritageresort.demo',
+        'legacy_email': 'manager@securehotelapp.com',
         'first_name': 'Property',
         'last_name': 'Manager',
         'phone_number': '9871192979',
@@ -48,7 +51,8 @@ USERS = [
     },
     {
         'username': 'frontdesk',
-        'email': 'frontdesk@securehotelapp.com',
+        'email': 'frontdesk@grandheritageresort.demo',
+        'legacy_email': 'frontdesk@securehotelapp.com',
         'first_name': 'Front',
         'last_name': 'Desk',
         'phone_number': '9871192979',
@@ -60,7 +64,8 @@ USERS = [
     },
     {
         'username': 'reservations',
-        'email': 'reservations@securehotelapp.com',
+        'email': 'reservations@grandheritageresort.demo',
+        'legacy_email': 'reservations@securehotelapp.com',
         'first_name': 'Reservations',
         'last_name': 'Agent',
         'phone_number': '9871192979',
@@ -72,7 +77,8 @@ USERS = [
     },
     {
         'username': 'accounts',
-        'email': 'accounts@securehotelapp.com',
+        'email': 'accounts@grandheritageresort.demo',
+        'legacy_email': 'accounts@securehotelapp.com',
         'first_name': 'Accounts',
         'last_name': 'Finance',
         'phone_number': '9871192979',
@@ -97,14 +103,25 @@ def seed_imahotel(password):
 
     for spec in USERS:
         group, _ = Group.objects.get_or_create(name=spec['group'])
-        user, created = CustomUser.objects.get_or_create(
-            email=spec['email'],
-            defaults={
-                'is_superuser': spec['is_superuser'],
-                'is_staff': spec['is_staff'],
-                'is_active': True,
-            },
-        )
+        # Rename legacy @securehotelapp.com account in place to preserve FKs (e.g., HotelChain.user)
+        user = CustomUser.objects.filter(email=spec['email']).first()
+        created = False
+        if not user and spec.get('legacy_email'):
+            legacy_user = CustomUser.objects.filter(email=spec['legacy_email']).first()
+            if legacy_user:
+                EmailAddress.objects.filter(user=legacy_user).exclude(email=spec['email']).delete()
+                legacy_user.email = spec['email']
+                legacy_user.save(update_fields=['email'])
+                user = legacy_user
+                print(f"[seed_users][ImaHotel] Renamed {spec['legacy_email']} -> {spec['email']}")
+        if not user:
+            user = CustomUser.objects.create(
+                email=spec['email'],
+                is_superuser=spec['is_superuser'],
+                is_staff=spec['is_staff'],
+                is_active=True,
+            )
+            created = True
         user.is_superuser = spec['is_superuser']
         user.is_staff = spec['is_staff']
         user.is_active = True
@@ -122,6 +139,7 @@ def seed_imahotel(password):
                 'gender': spec['gender'],
             },
         )
+        EmailAddress.objects.filter(user=user).exclude(email=spec['email']).delete()
         EmailAddress.objects.update_or_create(
             user=user,
             email=spec['email'],

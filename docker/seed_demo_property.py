@@ -173,9 +173,9 @@ DEMO_GUESTS = [
 
 
 def seed():
-    owner = CustomUser.objects.filter(email='owner@securehotelapp.com').first()
+    owner = CustomUser.objects.filter(email='owner@grandheritageresort.demo').first()
     if not owner:
-        raise RuntimeError('owner@securehotelapp.com not found. Run seed_users.py first.')
+        raise RuntimeError('owner@grandheritageresort.demo not found. Run seed_users.py first.')
 
     # 1. Hotel Chain
     chain, _ = HotelChain.objects.update_or_create(
@@ -184,7 +184,7 @@ def seed():
             'user': owner,
             'hotel_chain_name': 'Grand Heritage Group',
             'hotel_chain_contact_number': '9871192979',
-            'hotel_chain_website': 'https://securehotelapp.com',
+            'hotel_chain_website': 'https://grandheritageresort.demo',
             'address_line1': 'Village Choi, Ramnagar',
             'address_line2': 'Jim Corbett National Park Road',
             'city': 'Ramnagar',
@@ -193,6 +193,15 @@ def seed():
             'zipcode': '244715',
         },
     )
+    # Assign all Grand Heritage Resort staff accounts to this chain so they see the property
+    staff_emails = [
+        'manager@grandheritageresort.demo',
+        'frontdesk@grandheritageresort.demo',
+        'reservations@grandheritageresort.demo',
+        'accounts@grandheritageresort.demo',
+    ]
+    staff_qs = CustomUser.objects.filter(email__in=staff_emails)
+    chain.staff_users.set(staff_qs)
 
     # 2. Amenities
     prop_amenities = []
@@ -211,7 +220,7 @@ def seed():
         defaults={
             'hotel_name': 'Grand Heritage Resort',
             'hotel_contact_number': '9871192979',
-            'hotel_website': 'https://securehotelapp.com',
+            'hotel_website': 'https://grandheritageresort.demo',
             'hotel_description': (
                 'Grand Heritage Resort is a 4-star luxury wilderness retreat located at Choi, '
                 'Jim Corbett, Uttarakhand. Set amidst lush manicured gardens, the resort offers '

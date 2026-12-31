@@ -29,7 +29,7 @@ from rate_mapping.models import RateMapping
 from rooms.models import RoomType
 from tax_setup.models import Taxes_Setup
 
-from .auth import AgentAPIKeyOrJWT, SafeJWTAuthentication
+from .auth import PartnerKeyOrJWT, SafeJWTAuthentication, ensure_hotel_allowed
 from .services import (
     calculate_quote,
     get_cancellation_penalty,
@@ -67,7 +67,7 @@ def _get_hotel(hotel_id):
 
 @api_view(['GET'])
 @authentication_classes([SafeJWTAuthentication])
-@permission_classes([AgentAPIKeyOrJWT])
+@permission_classes([PartnerKeyOrJWT])
 def property_info(request):
     """Return full property profile, amenities, add-on services, taxes, meal plans & policies."""
     try:
@@ -75,6 +75,7 @@ def property_info(request):
     except (TypeError, ValueError):
         return _err('Invalid hotel_id')
 
+    ensure_hotel_allowed(request, hotel_id, scope='read')
     hotel = _get_hotel(hotel_id)
     if not hotel:
         return _err('Hotel not found', code=status.HTTP_404_NOT_FOUND)
@@ -138,7 +139,7 @@ def property_info(request):
 
 @api_view(['GET'])
 @authentication_classes([SafeJWTAuthentication])
-@permission_classes([AgentAPIKeyOrJWT])
+@permission_classes([PartnerKeyOrJWT])
 def check_availability(request):
     """
     Search live availability with exact weekday-aware pricing, occupancy fit,
@@ -160,6 +161,7 @@ def check_availability(request):
     except Exception as e:
         return _err('Invalid query parameters', e)
 
+    ensure_hotel_allowed(request, hotel_id, scope='read')
     hotel = _get_hotel(hotel_id)
     if not hotel:
         return _err('Hotel not found', code=status.HTTP_404_NOT_FOUND)
@@ -219,7 +221,7 @@ def check_availability(request):
 
 @api_view(['POST'])
 @authentication_classes([SafeJWTAuthentication])
-@permission_classes([AgentAPIKeyOrJWT])
+@permission_classes([PartnerKeyOrJWT])
 def get_quote(request):
     """Deterministic itemized quote including GST, extra mattress, add-on services & 50% advance."""
     payload = request.data
@@ -240,6 +242,7 @@ def get_quote(request):
     except Exception as e:
         return _err('Invalid quote payload', e)
 
+    ensure_hotel_allowed(request, hotel_id, scope='quote')
     hotel = _get_hotel(hotel_id)
     if not hotel:
         return _err('Hotel not found', code=status.HTTP_404_NOT_FOUND)
@@ -280,7 +283,7 @@ def get_quote(request):
 
 @api_view(['POST'])
 @authentication_classes([SafeJWTAuthentication])
-@permission_classes([AgentAPIKeyOrJWT])
+@permission_classes([PartnerKeyOrJWT])
 def reserve_room(request):
     """
     Atomic reservation creation for the AI agent (double-booking protected).
@@ -315,6 +318,7 @@ def reserve_room(request):
     except Exception as e:
         return _err('Invalid reservation payload', e)
 
+    ensure_hotel_allowed(request, hotel_id, scope='reserve')
     prefer_ground_floor = 'ground' in special_requests.lower() or 'lower' in special_requests.lower()
 
     with transaction.atomic():
@@ -446,12 +450,13 @@ def reserve_room(request):
 
 @api_view(['GET'])
 @authentication_classes([SafeJWTAuthentication])
-@permission_classes([AgentAPIKeyOrJWT])
+@permission_classes([PartnerKeyOrJWT])
 def get_booking_status(request, booking_id):
     """Fetch booking and payment status by booking ID."""
     booking = Booking.objects.select_related('guests', 'hotel_id').filter(id=booking_id).first()
     if not booking:
         return _err('Booking not found', code=status.HTTP_404_NOT_FOUND)
+    ensure_hotel_allowed(request, booking.hotel_id_id, scope='read')
     order = OrderDetail.objects.filter(guests=booking.guests).order_by('-id').first()
     policies = get_property_policies(booking.hotel_id)
     penalty, penalty_note = get_cancellation_penalty(booking, policies)
@@ -489,7 +494,7 @@ def get_booking_status(request, booking_id):
 
 @api_view(['POST'])
 @authentication_classes([SafeJWTAuthentication])
-@permission_classes([AgentAPIKeyOrJWT])
+@permission_classes([PartnerKeyOrJWT])
 def confirm_payment(request, booking_id):
     """Mark advance payment as received (called by Ima CRM after payment webhook)."""
     payment_ref = str(request.data.get('payment_ref', '')).strip()
@@ -500,6 +505,7 @@ def confirm_payment(request, booking_id):
         booking = Booking.objects.select_related('guests').filter(id=booking_id).first()
         if not booking:
             return _err('Booking not found', code=status.HTTP_404_NOT_FOUND)
+        ensure_hotel_allowed(request, booking.hotel_id_id, scope='confirm_payment')
         order = OrderDetail.objects.select_for_update().filter(guests=booking.guests).order_by('-id').first()
         if not order:
             return _err('No payment order found for this booking', code=status.HTTP_404_NOT_FOUND)
@@ -520,13 +526,14 @@ def confirm_payment(request, booking_id):
 
 @api_view(['POST'])
 @authentication_classes([SafeJWTAuthentication])
-@permission_classes([AgentAPIKeyOrJWT])
+@permission_classes([PartnerKeyOrJWT])
 def cancel_booking(request, booking_id):
     """Cancel a booking, compute cancellation penalty, and immediately release room inventory."""
     with transaction.atomic():
         booking = Booking.objects.select_related('hotel_id', 'guests').filter(id=booking_id).first()
         if not booking:
             return _err('Booking not found', code=status.HTTP_404_NOT_FOUND)
+        ensure_hotel_allowed(request, booking.hotel_id_id, scope='cancel')
         policies = get_property_policies(booking.hotel_id)
         penalty, note = get_cancellation_penalty(booking, policies)
         room_num = booking.room_number
