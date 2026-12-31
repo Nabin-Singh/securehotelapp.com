@@ -12,7 +12,7 @@ def bookingConfirmed(request):
     hotel_id = propertyData[0]['id']
 
     node = API_URL + "/bookingDatabase/paymentConfirmed/?hotel_id=" + str(hotel_id)
-    headers = {'Content-Type':'application/json'}
+    headers = {'Content-Type':'application/json', 'Authorization': 'Token ' + request.session['AuthToken']}
     detailRequest = requests.get(node,headers=headers,json=None)
     detailsResponse = detailRequest.json()
     if detailsResponse['success'] == "True":
@@ -27,7 +27,7 @@ def bookingFailure(request):
     propertyData = getAllPropertyDetailsUsingPropertyChainID(request, pk)
     hotel_id = propertyData[0]['id']
     node = API_URL + "/bookingDatabase/PaymentFailure/?hotel_id=" + str(hotel_id)
-    headers = {'Content-Type':'application/json'}
+    headers = {'Content-Type':'application/json', 'Authorization': 'Token ' + request.session['AuthToken']}
     detailRequest = requests.get(node,headers=headers,json=None)
     detailsResponse = detailRequest.json()
     if detailsResponse['success'] == "True":

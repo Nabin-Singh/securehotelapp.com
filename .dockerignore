@@ -1,0 +1,36 @@
+# Version control & agent knowledge graphs
+.git
+.gitignore
+graphify-out/
+.graphify_python
+.graphify_root
+.graphify_cache/
+.cbm/
+.codebase-memory/
+.codebase-memory-mcp/
+
+# Environment files with secrets
+.env
+.env.*
+!.env.example
+
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# Local SQL dumps (mounted at runtime via docker-compose, not baked into image)
+docker/initdb/*.sql
+docker/initdb/*.sql.gz
+docker/data/
+docker/volumes/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

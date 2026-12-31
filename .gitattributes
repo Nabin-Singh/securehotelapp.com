@@ -1,0 +1,8 @@
+# Force LF line endings for Docker, shell scripts, and server configs
+# so files edited on Windows work cleanly inside Linux containers & Ubuntu servers.
+*.sh text eol=lf
+*.conf text eol=lf
+*.cnf text eol=lf
+Dockerfile text eol=lf
+docker-compose*.yml text eol=lf
+.env.example text eol=lf

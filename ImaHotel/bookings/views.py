@@ -7,6 +7,7 @@ from django.http.response import JsonResponse
 from .models import Booking
 from hotel.models import Hotel
 from rest_framework.response import Response
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.decorators import authentication_classes, permission_classes
 
 @api_view(["POST",])
@@ -61,8 +62,7 @@ def bookings(request):
     return JsonResponse(response, status=status_code)
 
 @api_view(["GET"])
-@authentication_classes([])
-@permission_classes([])
+@permission_classes([IsAuthenticated])
 def getSingleBooking(request, pk):
     try:
         bookings = Booking.objects.filter(id=pk)
@@ -102,8 +102,7 @@ def getSingleBooking(request, pk):
     return Response(response, status=status_code)
 
 @api_view(["GET"])
-@authentication_classes([])
-@permission_classes([])
+@permission_classes([IsAuthenticated])
 def getAllBooking(request, pk):
     try:
         bookings = Booking.objects.filter(hotel_id=pk)
@@ -143,8 +142,7 @@ def getAllBooking(request, pk):
     return Response(response, status=status_code)
 
 @api_view(["GET"])
-@authentication_classes([])
-@permission_classes([])
+@permission_classes([IsAuthenticated])
 def getAllBookingDareWise(request, pk):
     try:
         start_date = request.GET.getlist("start_date")
@@ -186,8 +184,7 @@ def getAllBookingDareWise(request, pk):
     return Response(response, status=status_code)
 
 @api_view(['PUT'])
-@authentication_classes([])
-@permission_classes([])
+@permission_classes([IsAuthenticated])
 def bookingUpdate(request,pk):
     try:
         if request.method == "PUT":
@@ -240,8 +237,7 @@ def bookingUpdate(request,pk):
     return JsonResponse(response,status=status_code)
 
 @api_view(['DELETE'])
-@authentication_classes([])
-@permission_classes([])
+@permission_classes([IsAuthenticated])
 def bookingsDelete(request,pk):
     try:
         bookings = Booking.objects.filter(id=pk)
@@ -287,8 +283,7 @@ def bookingsDelete(request,pk):
 
 
 @api_view(['DELETE'])
-@authentication_classes([])
-@permission_classes([])
+@permission_classes([IsAuthenticated])
 def bookingsGuestDelete(request,pk):
     try:
         bookings = Booking.objects.filter(guests=pk)

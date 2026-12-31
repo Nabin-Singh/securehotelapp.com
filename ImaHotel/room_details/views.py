@@ -1,167 +1,92 @@
-from rest_framework import generics,status
-from rooms.models import RoomType
-from .serializers import RoomTypeSerializer
+import datetime
+from rest_framework import generics, status
 from rest_framework.response import Response
+
+from bookings.models import Booking
 from hotel.models import Hotel
-from hotel.serializers import HotelShowSerializer
-from rooms.models import RoomNumber
+from rooms.models import RoomNumber, RoomType
 from rooms.serializers import RoomNumberSerializer
+from .serializers import RoomTypeSerializer
 
-from json import loads
-import json
 
-# Create your views here.
+def _parse_availability_params(request):
+    hotel_id = int(request.GET.get('hotel_id', ''))
+    check_in = datetime.datetime.strptime(request.GET.get('check_in_date', ''), '%Y-%m-%d').date()
+    check_out = datetime.datetime.strptime(request.GET.get('check_out_date', ''), '%Y-%m-%d').date()
+    if check_out <= check_in:
+        raise ValueError('check_out_date must be after check_in_date')
+    return hotel_id, check_in, check_out
+
+
+def _get_available_room_numbers(hotel_id, check_in, check_out):
+    booked_nums = set()
+    raw_booked = Booking.objects.filter(
+        hotel_id_id=hotel_id,
+        check_in_date__lt=check_out,
+        check_out_date__gt=check_in,
+    ).values_list('room_number', flat=True).distinct()
+    for val in raw_booked:
+        if val is None:
+            continue
+        try:
+            booked_nums.add(int(str(val).strip()))
+        except ValueError:
+            continue
+    return RoomNumber.objects.filter(hotels_id=hotel_id).exclude(room_number__in=booked_nums)
 
 
 class CheckAvailableHotelInRooms(generics.ListCreateAPIView):
-    authentication_classes = []  # disables authentication
-    permission_classes = []  # disables permission
+    authentication_classes = []  # Public booking engine search
+    permission_classes = []
+
     def get(self, request, *args, **kwargs):
         try:
-            hotel_id = request.GET.getlist('hotel_id')
-            checkIn = request.GET.getlist('check_in_date')
-            checkOut = request.GET.getlist('check_out_date')
+            hotel_id, check_in, check_out = _parse_availability_params(request)
 
-            hotel = Hotel.objects.filter(id=hotel_id[0])
-            if hotel:
-                hotel_serializer = HotelShowSerializer(hotel, many=True)
+            if not Hotel.objects.filter(id=hotel_id).exists():
+                return Response({
+                    "success": "False",
+                    "status_code": status.HTTP_400_BAD_REQUEST,
+                    "message": "Room Number Details this id can not be Fetched",
+                    "data": [],
+                    "error": "",
+                }, status=status.HTTP_400_BAD_REQUEST)
 
-                room_number = RoomNumber.objects.raw("SELECT *FROM room_number WHERE room_number NOT IN (SELECT DISTINCT room_number FROM bookings WHERE check_in_date < '" + str(checkOut[0]) + "' AND check_out_date > '" + str(checkIn[0]) + "' AND hotel_id_id ='" + hotel_id[0] + "') AND hotels_id='" + hotel_id[0] + "'")
-                room_number_serializer = RoomNumberSerializer(room_number,many=True)
+            room_number = _get_available_room_numbers(hotel_id, check_in, check_out)
+            room_number_serializer = RoomNumberSerializer(room_number, many=True)
 
-                room_numbers = loads(json.dumps(room_number_serializer.data))
-
-                if len(room_numbers) > 0:
-
-                    room_type = RoomType.objects.filter(hotel_id=hotel_id[0])
-                    room_type_serializer = RoomTypeSerializer(room_type, many=True)
-
-                    room_details = {
+            if room_number_serializer.data:
+                room_type = RoomType.objects.filter(hotel_id=hotel_id)
+                room_type_serializer = RoomTypeSerializer(room_type, many=True)
+                return Response({
+                    "success": "True",
+                    "status_code": status.HTTP_200_OK,
+                    "message": "Room Number details are Fetched Successfully",
+                    "data": {
                         "room_number": room_number_serializer.data,
                         "room_type": room_type_serializer.data,
-                    }
-                    if room_details:
-                        status_code = status.HTTP_200_OK
-                        response = {
-                            "success":"True",
-                            "status_code":status_code,
-                            "message":"Room Number details are Fetched Successfully",
-                            "data":room_details,
-                            "error":"",
-                        }
-                    else:
-                        status_code = status.HTTP_200_OK
-                        response = {
-                            "success":"False",
-                            "status_code":status_code,
-                            "message":"Room Number Details are not fetched",
-                            "data":[],
-                            "error": "",
-                        }
-                else:
-                    status_code = status.HTTP_200_OK
-                    response = {
-                        "success":"False",
-                        "status_code":status_code,
-                        "message":"When I arrived at my hotel to check in they advised there was no room available and they had contacted the agent to let them know as the hotel was full",
-                        "data":[],
-                        "error":"",
-                    }
-            else:
-                status_code = status.HTTP_400_BAD_REQUEST
-                response = {
-                    "success":"False",
-                    "status_code":status_code,
-                    "message":"Room Number Details this id can not be Fetched",
-                    "data":[],
-                    "error":""
-                }
+                    },
+                    "error": "",
+                }, status=status.HTTP_200_OK)
+
+            return Response({
+                "success": "False",
+                "status_code": status.HTTP_200_OK,
+                "message": "No rooms are available for the selected dates.",
+                "data": [],
+                "error": "",
+            }, status=status.HTTP_200_OK)
 
         except Exception as e:
-            status_code = status.HTTP_400_BAD_REQUEST
-            response = {
-                "success":"False",
-                "status_code":status_code,
-                "message":"Room Details are not fetched",
-                "data":[],
-                "error":str(e),
-            }
-
-        return Response(response,status=status_code)
+            return Response({
+                "success": "False",
+                "status_code": status.HTTP_400_BAD_REQUEST,
+                "message": "Room Details are not fetched",
+                "data": [],
+                "error": str(e),
+            }, status=status.HTTP_400_BAD_REQUEST)
 
 
-class CheckAvailableHotelInRooms2(generics.ListCreateAPIView):
-    authentication_classes = []  # disables authentication
-    permission_classes = []  # disables permission
-    def get(self, request, *args, **kwargs):
-        try:
-            hotel_id = request.GET.getlist('hotel_id')
-            checkIn = request.GET.getlist('check_in_date')
-            checkOut = request.GET.getlist('check_out_date')
-
-            hotel = Hotel.objects.filter(id=hotel_id[0])
-            if hotel:
-                hotel_serializer = HotelShowSerializer(hotel, many=True)
-
-                room_number = RoomNumber.objects.raw("SELECT *FROM room_number WHERE room_number NOT IN (SELECT DISTINCT room_number FROM bookings WHERE check_in_date < '" + str(checkOut[0]) + "' AND check_out_date > '" + str(checkIn[0]) + "' AND hotel_id_id ='" + hotel_id[0] + "') AND hotels_id='" + hotel_id[0] + "'")
-                room_number_serializer = RoomNumberSerializer(room_number,many=True)
-
-                room_numbers = loads(json.dumps(room_number_serializer.data))
-                print("room_numbers",room_numbers)
-
-                if len(room_numbers) > 0:
-                    room_type = RoomType.objects.filter(hotel_id=hotel_id[0])
-                    room_type_serializer = RoomTypeSerializer(room_type, many=True)
-
-                    room_details = {
-                        "room_number": room_number_serializer.data,
-                        "room_type": room_type_serializer.data,
-                    }
-                    if room_details:
-                        status_code = status.HTTP_200_OK
-                        response = {
-                            "success":"True",
-                            "status_code":status_code,
-                            "message":"Room Number details are Fetched Successfully",
-                            "data":room_details,
-                            "error":"",
-                        }
-                    else:
-                        status_code = status.HTTP_200_OK
-                        response = {
-                            "success":"False",
-                            "status_code":status_code,
-                            "message":"Room Number Details are not fetched",
-                            "data":[],
-                            "error": "",
-                        }
-                else:
-                    status_code = status.HTTP_200_OK
-                    response = {
-                        "success":"False",
-                        "status_code":status_code,
-                        "message":"When I arrived at my hotel to check in they advised there was no room available and they had contacted the agent to let them know as the hotel was full",
-                        "data":[],
-                        "error":"",
-                    }
-            else:
-                status_code = status.HTTP_400_BAD_REQUEST
-                response = {
-                    "success":"False",
-                    "status_code":status_code,
-                    "message":"Room Number Details this id can not be Fetched",
-                    "data":[],
-                    "error":""
-                }
-
-        except Exception as e:
-            status_code = status.HTTP_400_BAD_REQUEST
-            response = {
-                "success":"False",
-                "status_code":status_code,
-                "message":"Room Details are not fetched",
-                "data":[],
-                "error":str(e),
-            }
-
-        return Response(response,status=status_code)
+class CheckAvailableHotelInRooms2(CheckAvailableHotelInRooms):
+    """Safe alias of CheckAvailableHotelInRooms (no raw SQL)."""
+    pass

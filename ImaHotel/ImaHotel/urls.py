@@ -29,7 +29,7 @@ urlpatterns = [
     path('api/user/', include('rest_auth.urls')),
     path('api/user/registration/', include('rest_auth.registration.urls')),
     path('api/account/', include('allauth.urls')),
-    path('api/accounts-rest/registration/account-confirm-email/<key/', confirm_email, name='account_confirm_email'),
+    path('api/accounts-rest/registration/account-confirm-email/<key>/', confirm_email, name='account_confirm_email'),
     path('api/user/', include('user.urls')),
     path('api/hotelchain/', include('hotelchain.urls')),
     path('api/amenities/', include('amenities.urls')),
@@ -48,5 +48,6 @@ urlpatterns = [
     path('api/guests/',include('guests.urls')),
     path('api/payment/',include('payments.urls')),
     path('api/bookingDatabase/',include('bookingDatabase.urls')),
+    path('api/agent/', include('ai_agent.urls')),
 
 ]+static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)

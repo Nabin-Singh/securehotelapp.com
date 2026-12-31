@@ -10,10 +10,10 @@ from bookings.serializers import BookingSerializer
 from payments.serializers import PaymentSerializer
 from rest_framework import status
 from rest_framework.response import Response
+from rest_framework.permissions import IsAuthenticated
 # Create your views here.
 class PaymentConfirmed(generics.ListCreateAPIView):
-    authentication_classes = []
-    permission_classes = []
+    permission_classes = [IsAuthenticated]
     def get(self, request, *args, **kwargs):
         try:
             hotel_id = request.GET.getlist("hotel_id")
@@ -61,8 +61,7 @@ class PaymentConfirmed(generics.ListCreateAPIView):
 
 
 class PaymentFailure(generics.ListCreateAPIView):
-    authentication_classes = []
-    permission_classes = []
+    permission_classes = [IsAuthenticated]
     def get(self, request, *args, **kwargs):
         try:
             hotel_id = request.GET.getlist("hotel_id")
@@ -110,8 +109,7 @@ class PaymentFailure(generics.ListCreateAPIView):
 
 
 class PaymentConfirmedSearchDateWise(generics.ListCreateAPIView):
-    authentication_classes = []
-    permission_classes = []
+    permission_classes = [IsAuthenticated]
     def get(self, request, *args, **kwargs):
         try:
             hotel_id = request.GET.getlist("hotel_id")
@@ -160,8 +158,7 @@ class PaymentConfirmedSearchDateWise(generics.ListCreateAPIView):
 
 
 class PaymentFailureSearchDateWise(generics.ListCreateAPIView):
-    authentication_classes = []
-    permission_classes = []
+    permission_classes = [IsAuthenticated]
     def get(self, request, *args, **kwargs):
         try:
             hotel_id = request.GET.getlist("hotel_id")
@@ -209,8 +206,7 @@ class PaymentFailureSearchDateWise(generics.ListCreateAPIView):
         return Response(response,status=status_code)
 
 class InvoiceReservation(generics.ListCreateAPIView):
-    authentication_classes = []
-    permission_classes = []
+    permission_classes = [IsAuthenticated]
     def get(self, request, *args, **kwargs):
         try:
             guest_id = request.GET.getlist("guest_id")

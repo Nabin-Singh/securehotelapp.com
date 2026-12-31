@@ -141,7 +141,7 @@ def addGuestDetails(request):
         "hotel_id":hotels_id
     }
     node = API_URL + "/guests/add"
-    headers = {"Content-Type": 'application/json', 'Authorization': 'Token' + request.session['AuthToken']}
+    headers = {"Content-Type": 'application/json', 'Authorization': 'Token ' + request.session['AuthToken']}
     requestData = requests.post(node,json=jsonData,headers=headers)
     responseData = requestData.json()
     if responseData['success'] == 'True':

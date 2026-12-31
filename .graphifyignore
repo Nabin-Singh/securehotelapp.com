@@ -1,0 +1,13 @@
+# Ignore vendored static assets, uploaded media, build/cache artifacts, and DB files
+bookingEnginePms/static/
+ImaHotel/media/
+**/__pycache__/
+*.pyc
+*.sqlite3
+graphify-out/
+.cbm/
+.codebase-memory/
+.git/
+node_modules/
+venv/
+.venv/

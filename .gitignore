@@ -1,0 +1,48 @@
+# Graphify outputs and cache
+graphify-out/
+.graphify_python
+.graphify_root
+.graphify_cache/
+
+# Codebase Memory MCP local indexes and artifacts
+.cbm/
+.codebase-memory/
+.codebase-memory-mcp/
+codebase-memory/
+codebase-memory-out/
+*.cbm
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.env
+.env.*
+!.env.example
+pip-log.txt
+*.egg-info/
+
+# Django / local runtime
+*.log
+*.pot
+*.sqlite3-journal
+# Keep track of whether db.sqlite3 is already tracked; ignore newly created ones
+bookingEnginePms/staticfiles/
+ImaHotel/staticfiles/
+docker/data/
+docker/volumes/
+docker/initdb/*.sql
+docker/initdb/*.sql.gz
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

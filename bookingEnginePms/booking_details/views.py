@@ -47,7 +47,7 @@ def getAllBooking(request,pk):
         end_date = str(tomorrow)
 
     node = API_URL + "/bookings/getAllBookingDateWise/" + str(pk) + "?" + "start_date=" + start_date + "&" + "end_date=" + end_date
-    headers = {'Content-Type': 'application/json', 'Authentication': 'Token ' + request.session['AuthToken']}
+    headers = {'Content-Type': 'application/json', 'Authorization': 'Token ' + request.session['AuthToken']}
     requestData = requests.get(node,json=None,headers=headers)
     responseData = requestData.json()
 

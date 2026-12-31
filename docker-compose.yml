@@ -1,0 +1,37 @@
+services:
+  ima-pms:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ima-pms:latest
+    container_name: Ima-PMS
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      # Same ports on Windows local & Ubuntu server (209.182.233.75); 8103 stays free/reserved
+      - "${APP_PORT:-8101}:8101"
+      - "${API_PORT:-8102}:8102"
+    volumes:
+      # Persistent MariaDB data (db_ima_hotel)
+      - ima-pms-mysql-data:/var/lib/mysql
+      # Persistent Redis data (AOF/RDB)
+      - ima-pms-redis-data:/var/lib/redis
+      # Persistent SQLite database for bookingEnginePms
+      - ima-pms-sqlite-data:/data/sqlite
+      # Persistent uploaded media for ImaHotel
+      - ima-pms-media-data:/app/ImaHotel/media
+      # Optional one-time SQL seed dumps (.sql / .sql.gz)
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8101/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+volumes:
+  ima-pms-mysql-data:
+  ima-pms-redis-data:
+  ima-pms-sqlite-data:
+  ima-pms-media-data:
