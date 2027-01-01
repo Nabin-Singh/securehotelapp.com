@@ -6,22 +6,86 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "base_url", "value": "http://localhost:8101", "type": "string" },
-    { "key": "api_key", "value": "REPLACE_WITH_IMA_CRM_API_KEY", "type": "string" },
-    { "key": "api_secret", "value": "REPLACE_WITH_IMA_CRM_API_SECRET", "type": "string" },
-    { "key": "jwt_token", "value": "", "type": "string" },
-    { "key": "hotel_id", "value": "1", "type": "string" },
-    { "key": "room_type_id", "value": "1", "type": "string" },
-    { "key": "check_in", "value": "2027-02-12", "type": "string" },
-    { "key": "check_out", "value": "2027-02-15", "type": "string" },
-    { "key": "adults", "value": "2", "type": "string" },
-    { "key": "children", "value": "1", "type": "string" },
-    { "key": "child_ages", "value": "6", "type": "string" },
-    { "key": "meal_plan", "value": "CP", "type": "string" },
-    { "key": "service_id", "value": "4", "type": "string" },
-    { "key": "booking_id", "value": "", "type": "string" },
-    { "key": "auth_email", "value": "owner@grandheritageresort.demo", "type": "string" },
-    { "key": "auth_password", "value": "REPLACE_WITH_PASSWORD", "type": "string" }
+    {
+      "key": "base_url",
+      "value": "http://localhost:8101",
+      "type": "string"
+    },
+    {
+      "key": "api_key",
+      "value": "REPLACE_WITH_IMA_CRM_API_KEY",
+      "type": "string"
+    },
+    {
+      "key": "api_secret",
+      "value": "REPLACE_WITH_IMA_CRM_API_SECRET",
+      "type": "string"
+    },
+    {
+      "key": "jwt_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "hotel_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "room_type_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "check_in",
+      "value": "2027-02-12",
+      "type": "string"
+    },
+    {
+      "key": "check_out",
+      "value": "2027-02-15",
+      "type": "string"
+    },
+    {
+      "key": "adults",
+      "value": "2",
+      "type": "string"
+    },
+    {
+      "key": "children",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "child_ages",
+      "value": "6",
+      "type": "string"
+    },
+    {
+      "key": "meal_plan",
+      "value": "CP",
+      "type": "string"
+    },
+    {
+      "key": "service_id",
+      "value": "4",
+      "type": "string"
+    },
+    {
+      "key": "booking_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "auth_email",
+      "value": "owner@grandheritageresort.demo",
+      "type": "string"
+    },
+    {
+      "key": "auth_password",
+      "value": "REPLACE_WITH_PASSWORD",
+      "type": "string"
+    }
   ],
   "item": [
     {
@@ -42,7 +106,10 @@
       "request": {
         "method": "POST",
         "header": [
-          { "key": "Content-Type", "value": "application/json" }
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
         ],
         "body": {
           "mode": "raw",
@@ -50,8 +117,14 @@
         },
         "url": {
           "raw": "{{base_url}}/api/token/",
-          "host": ["{{base_url}}"],
-          "path": ["api", "token", ""]
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "token",
+            ""
+          ]
         },
         "description": "Optional alternative to X-API-Key + X-API-Secret. Saves access token to {{jwt_token}}."
       }
@@ -77,17 +150,198 @@
       "request": {
         "method": "GET",
         "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "X-API-Secret",
+            "value": "{{api_secret}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/agent/property/?hotel_id={{hotel_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "agent",
+            "property",
+            ""
+          ],
+          "query": [
+            {
+              "key": "hotel_id",
+              "value": "{{hotel_id}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "01b - Get Hotel & All Room Images (Tool Calling)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "pm.test('Has room images', () => pm.expect(j.data.room_images.length).to.be.above(0));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "X-API-Secret",
+            "value": "{{api_secret}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/agent/media/?hotel_id={{hotel_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "agent",
+            "media",
+            ""
+          ],
+          "query": [
+            {
+              "key": "hotel_id",
+              "value": "{{hotel_id}}"
+            }
+          ]
+        },
+        "description": "Lightweight LLM tool call to fetch banner, logo, and all room images WITHOUT requiring dates or meal plans."
+      }
+    },
+    {
+      "name": "01c - Get Single Room Image by Name (e.g. Cheetal)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "pm.test('Returns matching room image', () => pm.expect(j.data.room_images[0].image_url).to.include('https://'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "X-API-Secret",
+            "value": "{{api_secret}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/agent/media/?hotel_id={{hotel_id}}&room_name=Cheetal",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "agent",
+            "media",
+            ""
+          ],
+          "query": [
+            {
+              "key": "hotel_id",
+              "value": "{{hotel_id}}"
+            },
+            {
+              "key": "room_name",
+              "value": "Cheetal"
+            }
+          ]
+        },
+        "description": "Use when a guest asks 'Show me the image of Cheetal Room' (supports room_name or room_type_id). Returns image_url + markdown_image."
+      }
+    },
+    {
+      "name": "01b - Get Hotel & All Room Images (Tool Calling)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "pm.test('Has room images', () => pm.expect(j.data.room_images.length).to.be.above(0));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
           { "key": "X-API-Key", "value": "{{api_key}}" },
           { "key": "X-API-Secret", "value": "{{api_secret}}" }
         ],
         "url": {
-          "raw": "{{base_url}}/api/agent/property/?hotel_id={{hotel_id}}",
+          "raw": "{{base_url}}/api/agent/media/?hotel_id={{hotel_id}}",
           "host": ["{{base_url}}"],
-          "path": ["api", "agent", "property", ""],
+          "path": ["api", "agent", "media", ""],
           "query": [
             { "key": "hotel_id", "value": "{{hotel_id}}" }
           ]
+        },
+        "description": "Lightweight LLM tool call to fetch banner, logo, and all room images WITHOUT requiring dates or meal plans."
+      }
+    },
+    {
+      "name": "01c - Get Single Room Image by Name (e.g. Cheetal)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "pm.test('Returns matching room image', () => pm.expect(j.data.room_images[0].image_url).to.include('https://'));"
+            ]
+          }
         }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "X-API-Key", "value": "{{api_key}}" },
+          { "key": "X-API-Secret", "value": "{{api_secret}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/agent/media/?hotel_id={{hotel_id}}&room_name=Cheetal",
+          "host": ["{{base_url}}"],
+          "path": ["api", "agent", "media", ""],
+          "query": [
+            { "key": "hotel_id", "value": "{{hotel_id}}" },
+            { "key": "room_name", "value": "Cheetal" }
+          ]
+        },
+        "description": "Use when a guest asks 'Show me the image of Cheetal Room' (supports room_name or room_type_id). Returns image_url + markdown_image."
       }
     },
     {
@@ -110,22 +364,59 @@
       "request": {
         "method": "GET",
         "header": [
-          { "key": "X-API-Key", "value": "{{api_key}}" },
-          { "key": "X-API-Secret", "value": "{{api_secret}}" }
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "X-API-Secret",
+            "value": "{{api_secret}}"
+          }
         ],
         "url": {
           "raw": "{{base_url}}/api/agent/availability/?hotel_id={{hotel_id}}&check_in={{check_in}}&check_out={{check_out}}&adults={{adults}}&children={{children}}&child_ages={{child_ages}}&num_rooms=1&meal_plan={{meal_plan}}",
-          "host": ["{{base_url}}"],
-          "path": ["api", "agent", "availability", ""],
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "agent",
+            "availability",
+            ""
+          ],
           "query": [
-            { "key": "hotel_id", "value": "{{hotel_id}}" },
-            { "key": "check_in", "value": "{{check_in}}" },
-            { "key": "check_out", "value": "{{check_out}}" },
-            { "key": "adults", "value": "{{adults}}" },
-            { "key": "children", "value": "{{children}}" },
-            { "key": "child_ages", "value": "{{child_ages}}" },
-            { "key": "num_rooms", "value": "1" },
-            { "key": "meal_plan", "value": "{{meal_plan}}" }
+            {
+              "key": "hotel_id",
+              "value": "{{hotel_id}}"
+            },
+            {
+              "key": "check_in",
+              "value": "{{check_in}}"
+            },
+            {
+              "key": "check_out",
+              "value": "{{check_out}}"
+            },
+            {
+              "key": "adults",
+              "value": "{{adults}}"
+            },
+            {
+              "key": "children",
+              "value": "{{children}}"
+            },
+            {
+              "key": "child_ages",
+              "value": "{{child_ages}}"
+            },
+            {
+              "key": "num_rooms",
+              "value": "1"
+            },
+            {
+              "key": "meal_plan",
+              "value": "{{meal_plan}}"
+            }
           ]
         }
       }
@@ -148,9 +439,18 @@
       "request": {
         "method": "POST",
         "header": [
-          { "key": "X-API-Key", "value": "{{api_key}}" },
-          { "key": "X-API-Secret", "value": "{{api_secret}}" },
-          { "key": "Content-Type", "value": "application/json" }
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "X-API-Secret",
+            "value": "{{api_secret}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
         ],
         "body": {
           "mode": "raw",
@@ -158,8 +458,15 @@
         },
         "url": {
           "raw": "{{base_url}}/api/agent/quote/",
-          "host": ["{{base_url}}"],
-          "path": ["api", "agent", "quote", ""]
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "agent",
+            "quote",
+            ""
+          ]
         }
       }
     },
@@ -179,9 +486,18 @@
       "request": {
         "method": "POST",
         "header": [
-          { "key": "X-API-Key", "value": "{{api_key}}" },
-          { "key": "X-API-Secret", "value": "{{api_secret}}" },
-          { "key": "Content-Type", "value": "application/json" }
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "X-API-Secret",
+            "value": "{{api_secret}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
         ],
         "body": {
           "mode": "raw",
@@ -189,8 +505,15 @@
         },
         "url": {
           "raw": "{{base_url}}/api/agent/quote/",
-          "host": ["{{base_url}}"],
-          "path": ["api", "agent", "quote", ""]
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "agent",
+            "quote",
+            ""
+          ]
         }
       }
     },
@@ -214,9 +537,18 @@
       "request": {
         "method": "POST",
         "header": [
-          { "key": "X-API-Key", "value": "{{api_key}}" },
-          { "key": "X-API-Secret", "value": "{{api_secret}}" },
-          { "key": "Content-Type", "value": "application/json" }
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "X-API-Secret",
+            "value": "{{api_secret}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
         ],
         "body": {
           "mode": "raw",
@@ -224,8 +556,15 @@
         },
         "url": {
           "raw": "{{base_url}}/api/agent/reserve/",
-          "host": ["{{base_url}}"],
-          "path": ["api", "agent", "reserve", ""]
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "agent",
+            "reserve",
+            ""
+          ]
         }
       }
     },
@@ -245,13 +584,27 @@
       "request": {
         "method": "GET",
         "header": [
-          { "key": "X-API-Key", "value": "{{api_key}}" },
-          { "key": "X-API-Secret", "value": "{{api_secret}}" }
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "X-API-Secret",
+            "value": "{{api_secret}}"
+          }
         ],
         "url": {
           "raw": "{{base_url}}/api/agent/bookings/{{booking_id}}/",
-          "host": ["{{base_url}}"],
-          "path": ["api", "agent", "bookings", "{{booking_id}}", ""]
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "agent",
+            "bookings",
+            "{{booking_id}}",
+            ""
+          ]
         }
       }
     },
@@ -273,9 +626,18 @@
       "request": {
         "method": "POST",
         "header": [
-          { "key": "X-API-Key", "value": "{{api_key}}" },
-          { "key": "X-API-Secret", "value": "{{api_secret}}" },
-          { "key": "Content-Type", "value": "application/json" }
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "X-API-Secret",
+            "value": "{{api_secret}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
         ],
         "body": {
           "mode": "raw",
@@ -283,8 +645,17 @@
         },
         "url": {
           "raw": "{{base_url}}/api/agent/bookings/{{booking_id}}/confirm-payment/",
-          "host": ["{{base_url}}"],
-          "path": ["api", "agent", "bookings", "{{booking_id}}", "confirm-payment", ""]
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "agent",
+            "bookings",
+            "{{booking_id}}",
+            "confirm-payment",
+            ""
+          ]
         }
       }
     },
@@ -304,13 +675,28 @@
       "request": {
         "method": "POST",
         "header": [
-          { "key": "X-API-Key", "value": "{{api_key}}" },
-          { "key": "X-API-Secret", "value": "{{api_secret}}" }
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "X-API-Secret",
+            "value": "{{api_secret}}"
+          }
         ],
         "url": {
           "raw": "{{base_url}}/api/agent/bookings/{{booking_id}}/cancel/",
-          "host": ["{{base_url}}"],
-          "path": ["api", "agent", "bookings", "{{booking_id}}", "cancel", ""]
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "agent",
+            "bookings",
+            "{{booking_id}}",
+            "cancel",
+            ""
+          ]
         }
       }
     },
@@ -330,16 +716,94 @@
       "request": {
         "method": "GET",
         "header": [
-          { "key": "Authorization", "value": "Token {{jwt_token}}" }
+          {
+            "key": "Authorization",
+            "value": "Token {{jwt_token}}"
+          }
         ],
         "url": {
           "raw": "{{base_url}}/api/agent/property/?hotel_id={{hotel_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "agent",
+            "property",
+            ""
+          ],
+          "query": [
+            {
+              "key": "hotel_id",
+              "value": "{{hotel_id}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "01b - Get Hotel & All Room Images (Tool Calling)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "pm.test('Has room images', () => pm.expect(j.data.room_images.length).to.be.above(0));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "X-API-Key", "value": "{{api_key}}" },
+          { "key": "X-API-Secret", "value": "{{api_secret}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/agent/media/?hotel_id={{hotel_id}}",
           "host": ["{{base_url}}"],
-          "path": ["api", "agent", "property", ""],
+          "path": ["api", "agent", "media", ""],
           "query": [
             { "key": "hotel_id", "value": "{{hotel_id}}" }
           ]
+        },
+        "description": "Lightweight LLM tool call to fetch banner, logo, and all room images WITHOUT requiring dates or meal plans."
+      }
+    },
+    {
+      "name": "01c - Get Single Room Image by Name (e.g. Cheetal)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "pm.test('Returns matching room image', () => pm.expect(j.data.room_images[0].image_url).to.include('https://'));"
+            ]
+          }
         }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "X-API-Key", "value": "{{api_key}}" },
+          { "key": "X-API-Secret", "value": "{{api_secret}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/agent/media/?hotel_id={{hotel_id}}&room_name=Cheetal",
+          "host": ["{{base_url}}"],
+          "path": ["api", "agent", "media", ""],
+          "query": [
+            { "key": "hotel_id", "value": "{{hotel_id}}" },
+            { "key": "room_name", "value": "Cheetal" }
+          ]
+        },
+        "description": "Use when a guest asks 'Show me the image of Cheetal Room' (supports room_name or room_type_id). Returns image_url + markdown_image."
       }
     },
     {
@@ -358,15 +822,31 @@
       "request": {
         "method": "GET",
         "header": [
-          { "key": "X-API-Key", "value": "{{api_key}}" },
-          { "key": "X-API-Secret", "value": "sec_invalid_wrong_secret" }
+          {
+            "key": "X-API-Key",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "X-API-Secret",
+            "value": "sec_invalid_wrong_secret"
+          }
         ],
         "url": {
           "raw": "{{base_url}}/api/agent/property/?hotel_id={{hotel_id}}",
-          "host": ["{{base_url}}"],
-          "path": ["api", "agent", "property", ""],
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "agent",
+            "property",
+            ""
+          ],
           "query": [
-            { "key": "hotel_id", "value": "{{hotel_id}}" }
+            {
+              "key": "hotel_id",
+              "value": "{{hotel_id}}"
+            }
           ]
         }
       }

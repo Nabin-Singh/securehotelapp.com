@@ -33,22 +33,18 @@ def getAvailableRooms(request):
     group_id = request.GET["group_id"]
     property_id = request.GET['property_id']
 
-    global createNoOfRoomsJson
     no_of_list_view = []
     if len(getRoomsDeatils) > 0:
         for roomTypeId in getRoomsDeatils['room_type']:
-            view_list = []
-            global room_type
-            for noOfRooms in getRoomsDeatils['room_number']:
-                if noOfRooms['room_type'] == roomTypeId['id']:
-                    view_list.append(noOfRooms['room_type'])
-                    room_type = noOfRooms['room_type']
-                else:
-                    pass
-            createNoOfRoomsJson = {"no_of_rooms_categories": len(view_list), "room_type": room_type}
-            no_of_list_view.append(createNoOfRoomsJson)
-    else:
-        pass
+            view_list = [
+                noOfRooms['room_type']
+                for noOfRooms in getRoomsDeatils['room_number']
+                if noOfRooms['room_type'] == roomTypeId['id']
+            ]
+            no_of_list_view.append({
+                "no_of_rooms_categories": len(view_list),
+                "room_type": roomTypeId['id'],
+            })
 
     return render(request, "bookingEngine/available-rooms.html",{"hotelData": hotelDetails, "roomDetails": getRoomsDeatils,"bestAvailableRatesPlan": getBestAvailableRatePlan, "num_of_nights": num_of_nights,"checkin_date_format":checkin_date,"checkout_date_format":checkout_date,"createNoOfRoomsJson":no_of_list_view,"group_id":group_id,"property_id":property_id})
     #,"createNoOfRoomsJson":no_of_list_view

@@ -165,6 +165,58 @@ def get_rate_mapping(hotel_id, rate_mapping_id=None):
     return RateMapping.objects.filter(hotel_id=hotel_id).order_by('default_status', 'id').first()
 
 
+MEAL_PLAN_ALIASES = {
+    'ep': 'EP',
+    'room only': 'EP',
+    'roomonly': 'EP',
+    'european plan': 'EP',
+    'no meals': 'EP',
+    'cp': 'CP',
+    'breakfast': 'CP',
+    'breakfast only': 'CP',
+    'breakfast included': 'CP',
+    'bed & breakfast': 'CP',
+    'bed and breakfast': 'CP',
+    'bnb': 'CP',
+    'continental plan': 'CP',
+    'map': 'MAP',
+    'half board': 'MAP',
+    'halfboard': 'MAP',
+    'breakfast & dinner': 'MAP',
+    'breakfast and dinner': 'MAP',
+    'breakfast + dinner': 'MAP',
+    'modified american plan': 'MAP',
+    'ap': 'AP',
+    'full board': 'AP',
+    'fullboard': 'AP',
+    'all meals': 'AP',
+    'all inclusive': 'AP',
+    'american plan': 'AP',
+}
+
+
+def normalize_meal_plan(raw, hotel_id=None):
+    """
+    Normalize friendly meal plan names (e.g. 'Full board', 'Breakfast only')
+    to canonical codes (EP, CP, MAP, AP). Raises ValueError on unknown input.
+    """
+    text = re.sub(r'\s+', ' ', str(raw or 'CP').strip().lower())
+    if text in MEAL_PLAN_ALIASES:
+        return MEAL_PLAN_ALIASES[text]
+    if hotel_id is not None:
+        mp = MealPlan.objects.filter(hotel_id=hotel_id).filter(
+            short_display_name__iexact=text
+        ).first() or MealPlan.objects.filter(hotel_id=hotel_id).filter(
+            display_name__iexact=text
+        ).first()
+        if mp and mp.short_display_name:
+            return mp.short_display_name.upper().strip()
+    raise ValueError(
+        f"Unknown meal_plan '{raw}'. Use one of: EP (Room Only), CP (Bed & Breakfast), "
+        f"MAP (Half Board / Breakfast & Dinner), or AP (Full Board / All Meals)."
+    )
+
+
 def _round_inr(value):
     return int(Decimal(str(value)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
 
@@ -203,7 +255,7 @@ def calculate_quote(
         )
 
     rm = get_rate_mapping(hotel.id, rate_mapping_id)
-    meal_plan_code = str(meal_plan or 'CP').upper().strip()
+    meal_plan_code = normalize_meal_plan(meal_plan, hotel_id=hotel.id)
 
     # Load all RatePlan rows for this room_type & meal plan keyed by weekday
     rate_rows = {}

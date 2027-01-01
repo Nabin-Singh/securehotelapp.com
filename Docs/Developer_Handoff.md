@@ -47,7 +47,8 @@ securehotelapp.com/
 │   │   ├── docker_settings.py    # Env-var override wrapper used by Docker
 │   │   └── urls.py               # API route table (/api/...)
 │   ├── user/                     # CustomUser auth & profiles
-│   ├── hotelchain/, hotel/       # Chains & properties (core Hotel model)
+│   ├── ai_agent/                 # Multi-tenant PartnerAPIClient + /api/agent/ reservation APIs
+│   ├── hotelchain/, hotel/       # Chains (with staff_users M2M) & properties (core Hotel model)
 │   ├── rooms/, room_details/     # RoomType, RoomNumber, availability
 │   ├── amenities/, mealplan/     # Amenities & meal plan catalogs
 │   ├── rate_plan/, rate_mapping/, rate_planner/, tax_setup/
@@ -70,14 +71,23 @@ securehotelapp.com/
 │   └── db.sqlite3                # Seed SQLite DB (copied to volume on first start)
 ├── docker/
 │   ├── apache2.conf              # Apache2 reverse-proxy VirtualHosts for 209.182.233.75
-│   ├── entrypoint.sh             # Bootstrap MariaDB, SQL seeds, SQLite seed, migrations, supervisord
-│   ├── seed_users.py             # Idempotent role-based user seeder
+│   ├── entrypoint.sh             # Bootstrap MariaDB, SQL seeds, SQLite seed, migrations, seeders, supervisord
+│   ├── seed_users.py             # Idempotent role-based user seeder (superadmin + @grandheritageresort.demo)
+│   ├── seed_demo_property.py     # Idempotent Grand Heritage Resort seeder (50% open inventory 2027)
+│   ├── seed_partner_clients.py   # Idempotent master Ima CRM PartnerAPIClient seeder
 │   ├── supervisord.conf          # Process manager for MariaDB, Redis, 2× Gunicorn, Nginx
-│   ├── nginx.conf                # Single-port (:8080) & api.securehotelapp.com routing
+│   ├── nginx.conf                # Single-port (:8101 Web+API) & dedicated API (:8102) routing
 │   ├── mariadb.cnf               # MariaDB config (127.0.0.1, utf8mb4)
 │   ├── redis.conf                # Redis config (127.0.0.1, AOF persistence)
 │   ├── requirements-docker.txt   # Combined pinned Python dependencies
 │   └── initdb/                   # Optional drop-in folder for .sql / .sql.gz seed dumps
+├── Docs/
+│   ├── AGENTS.md                 # Mandatory rules for graphify & codebase-memory usage
+│   ├── AI_AGENT_INTEGRATION.md   # AI agent API docs, curl examples & multi-tenant key guide
+│   ├── Developer_Handoff.md      # This file
+│   └── How_To_Work_with_application.md  # Plain-English training guide for staff & junior devs
+├── postman/
+│   └── Ima-PMS-AI-Agent.postman_collection.json  # Ready-to-import Postman v2.1 collection
 ├── Dockerfile                    # All-in-one image (python:3.9-slim-bookworm)
 ├── docker-compose.yml            # Single service `ima-pms`, container_name `Ima-PMS`
 ├── .env.example                  # Environment variable template
@@ -85,13 +95,12 @@ securehotelapp.com/
 ├── .dockerignore
 ├── .gitignore                    # Ignores graphify-out/, codebase-memory folders, .env, SQL dumps
 ├── .graphifyignore               # Excludes vendored static/media assets from Graphify
-├── AGENTS.md                     # Mandatory rules for graphify & codebase-memory usage
-└── Developer_Handoff.md          # This file
+└── README.md                     # Quick start, URLs, roles & Apache2 summary
 ```
 
 ### Core Abstractions (from Graphify Knowledge Graph)
 - **God nodes:** `Hotel`, `getAllPropertyChainDetails()`, `RoomType`, `getAllPropertyDetailsUsingPropertyChainID()`, `Guest`, `RoomNumber`, `Booking`, `RatePlan`, `PropertyDetail`, `HotelShowSerializer`.
-- **No circular imports detected** across 992 nodes and 2,240 edges.
+- **No circular imports detected** (latest incremental build: **1,262 nodes, 2,681 edges, 162 communities**).
 - Existing `settings.py` files were intentionally left **untouched**; Docker uses `ImaHotel.docker_settings` and `bookingEnginePms.docker_settings`.
 
 ---
@@ -164,9 +173,14 @@ IMAHOTEL_SECRET_KEY=<generate-different-50-char-random-string>
 ALLOWED_HOSTS=209.182.233.75,securehotelapp.com,www.securehotelapp.com,localhost,127.0.0.1
 IMAHOTEL_ALLOWED_HOSTS=209.182.233.75,api.securehotelapp.com,securehotelapp.com,www.securehotelapp.com,localhost,127.0.0.1
 APIURL=http://127.0.0.1:8001/api
-BASE_URL=http://209.182.233.75:8101
+BASE_URL=https://api.securehotelapp.com
 DB_PASSWORD=<strong-db-password>
 DB_ROOT_PASSWORD=<strong-root-password>
+SEED_USERS=true
+SEED_USER_PASSWORD=<strong-initial-password>
+SEED_DEMO_PROPERTY=true
+IMA_CRM_API_KEY=<imapms_live_...>
+IMA_CRM_API_SECRET=<sec_...>
 STRIPE_PUBLISHABLE_KEY=<live-key>
 STRIPE_SECRET_KEY=<live-key>
 EMAIL_HOST_USER=<smtp-user>
@@ -197,25 +211,21 @@ docker logs -f Ima-PMS
 ```
 All data in MariaDB, Redis, SQLite, and `ImaHotel/media` lives in named Docker volumes and survives rebuilds.
 
-### Ubuntu Host Nginx Reverse Proxy (SSL Termination Example)
-If you terminate HTTPS on the Ubuntu host (e.g. Certbot/Let's Encrypt), proxy both domains to `http://127.0.0.1:8101`. The container's internal Nginx automatically routes `Host: api.securehotelapp.com` directly to `ImaHotel` and `securehotelapp.com` to `bookingEnginePms`:
-
-```nginx
-server {
-    listen 80;
-    server_name securehotelapp.com www.securehotelapp.com api.securehotelapp.com;
-    client_max_body_size 50M;
-
-    location / {
-        proxy_pass http://127.0.0.1:8101;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-}
-```
-*(Run `sudo certbot --nginx -d securehotelapp.com -d www.securehotelapp.com -d api.securehotelapp.com` to enable HTTPS.)*
+### Production Deployment Notes (`dtcrportal` / `209.182.233.75`)
+- **Path:** `/var/www/securehotelapp.com` (owned by `pm2user:pm2user`, Docker Compose v2 plugin installed at `/home/pm2user/.docker/cli-plugins/docker-compose`).
+- **Coexisting containers:** `gtm-live` (`127.0.0.1:9080->8080/tcp`) and `gtm-preview` (`127.0.0.1:9081->8080/tcp`). Never run `docker system prune -a` or modify ports `9080`/`9081`.
+- **Apache2 + Certbot SSL (LIVE):** Config at [`../docker/apache2.conf`](../docker/apache2.conf), enabled as `/etc/apache2/sites-available/ima-pms.conf` and `ima-pms-le-ssl.conf`:
+  - `https://securehotelapp.com` / `www.securehotelapp.com` → `http://209.182.233.75:8101/`
+  - `https://api.securehotelapp.com` → `http://209.182.233.75:8102/`
+  - *(Note: Apache2 proxies to `209.182.233.75:8101`/`8102` rather than `127.0.0.1` because host loopback to `0.0.0.0`-bound Compose bridge ports timed out on `dtcrportal`, while the public IP responded HTTP 200 immediately.)*
+- **Live Booking Engine URLs (Grand Heritage Resort, `group_id=1`, `property_id=1` → Base64 `MQ==`):**
+  - Home: `https://securehotelapp.com/bookingEngine/indexpackdetail/?group_id=MQ==&property_id=MQ==`
+  - Availability search: `https://securehotelapp.com/bookingEngine/AvailableRooms/?group_id=MQ==&property_id=MQ==&checkin=2027-02-12&checkout=2027-02-15`
+- **Multi-Tenant Access:**
+  - `PartnerAPIClient` table (`X-API-Key` + `X-API-Secret`, PBKDF2-hashed secret): `Ima CRM Production` has `access_all_hotels=True`; external partners get scoped `allowed_chains` / `allowed_hotels` via `https://api.securehotelapp.com/admin/ai_agent/partnerapiclient/`.
+  - `HotelChain.staff_users` M2M: `manager`, `frontdesk`, `reservations`, and `accounts` (`@grandheritageresort.demo`) are assigned to **Grand Heritage Group** (`https://grandheritageresort.demo`). `superadmin@securehotelapp.com` sees all chains.
+  - See [`AI_AGENT_INTEGRATION.md`](./AI_AGENT_INTEGRATION.md) for full `curl` specs and [`How_To_Work_with_application.md`](./How_To_Work_with_application.md) for staff/developer onboarding.
+- **Raw IP Hygiene:** `000-default.conf` (port `80`) and `ip-ssl.conf` (port `443`) on `dtcrportal` serve `/var/www/html` and a self-signed cert respectively; recommend returning `403` for unknown-host / raw-IP requests.
 
 ---
 
@@ -269,33 +279,39 @@ graphify export html
 
 ## 7. Known Issues & Technical Debt Found During Handoff
 
-Fixes already applied so Docker boots cleanly:
+Fixes already applied:
 - Switched base image from `python:3.9-slim-bullseye` (archived Debian 11 security repo returned 404) to `python:3.9-slim-bookworm`.
 - Pinned `pip<25`, `setuptools<65`, and `wheel<0.44` with `--no-build-isolation` in `Dockerfile` (required by `django-allauth==0.45.0`).
 - Pinned `reportlab==3.5.68` in `docker/requirements-docker.txt` (required by `xhtml2pdf==0.2.5`, since `reportlab>=3.6` removed `getStringIO`).
-- Removed stale duplicate migration `ImaHotel/bookings/migrations/0002_initial.py` (dated `2021-08-24`, conflicted with the `2021-09-22` migration set and duplicated `hotel_id` + removed `payments_id`).
+- Removed stale duplicate migration `ImaHotel/bookings/migrations/0002_initial.py` (dated `2021-08-24`, conflicted with the `2021-09-22` migration set).
+- **Fixed SQL injection** in `ImaHotel/room_details/views.py` and `ImaHotel/nsroom_hotelproject/views.py` (replaced raw string-concatenated `.raw(...)` SQL with parameterized Django ORM queries + strict validation).
+- **Locked down unauthenticated booking/PII endpoints** in `ImaHotel/bookings/views.py` and `ImaHotel/bookingDatabase/views.py` (`IsAuthenticated`; kept guest checkout `POST /bookings/booking/` public) and fixed 4 caller `Authorization` header typos in `bookingEnginePms` (`booking_details`, `bookingDatabase`, `payment_details`, `guest_details`).
+- **Fixed `Taxes_Setup.hotels` bug** in `ImaHotel/tax_setup/models.py` (`on_delete=models.CharField` → `on_delete=models.CASCADE`).
+- **Fixed broken URL pattern** in `ImaHotel/ImaHotel/urls.py:32` (`<key/` → `<key>/`).
+- **Fixed `AvailableRooms/` HTTP 500 bug** in `bookingEnginePms/bookingEngine/views.py` (`NameError: name 'room_type' is not defined` when a room category had 0 available rooms).
+- **Added `HotelChain.staff_users` M2M** (`hotelchain.0003_hotelchain_staff_users`) so assigned staff and `superadmin` can view chains/hotels while maintaining tenant isolation.
+- **Added `ImaHotel/ai_agent/`** (`ai_agent.0001_initial`) with `PartnerAPIClient` (`X-API-Key` + `X-API-Secret`), `ensure_hotel_allowed()`, atomic reservation locking (`select_for_update`), and deterministic weekday/GST/advance quoting.
 
 Remaining pre-existing codebase issues (**not** auto-modified — plan to address in upcoming hardening tasks):
 
-1. **Broken URL pattern in `ImaHotel/ImaHotel/urls.py` (line 32):**
-   ```python
-   path('api/accounts-rest/registration/account-confirm-email/<key/', confirm_email, name='account_confirm_email'),
-   ```
-   Missing closing `>` on `<key>`. Should be `<key>/`.
-2. **`STATIC_ROOT` bug in `ImaHotel/ImaHotel/settings.py` (line 153):**
+1. **`STATIC_ROOT` bug in `ImaHotel/ImaHotel/settings.py` (line 153):**
    `os.path.join(BASE_DIR, '/static')` resolves to filesystem root `/static` due to the leading slash. *(Already overridden safely in `docker_settings.py`.)*
-3. **Production hardening defaults in original `settings.py`:**
+2. **Production hardening defaults in original `settings.py`:**
    Both `ImaHotel/settings.py` and `bookingEnginePms/settings.py` hardcode `DEBUG = True` and default fallback `SECRET_KEY = 'change-me-in-production'`. *(Overridden via `.env` in `docker_settings.py`.)*
-4. **Redis not yet wired into app code:**
+3. **Redis not yet wired into app code:**
    Redis is installed, persisted, and running inside `Ima-PMS`, ready for future use. Set `USE_REDIS_CACHE=True` in `.env` to enable Django's Redis cache backend immediately (and wire sessions/Celery as needed).
+4. **No native daily inventory/allotment calendar:**
+   `ImaHotel/rate_planner/models.py` is empty; availability is computed by subtracting overlapping `bookings` rows from `room_number`. Demo 50% inventory uses synthetic `demo.hold.*` bookings for Jan–Dec 2027.
 5. **External/missing import in `ImaHotel/bookings/testing.py`:**
    Line 9 imports `roomdetailsfetch`, which does not exist in `ImaHotel/requirements.txt` or this repository.
 6. **Missing files in initial git working tree:**
    `bookingEnginePms/static/BookingEngine/images/{bg,login,mm-col-bg,pro-bg,search}.html` show as deleted (`D`) in `git status`.
 7. **Legacy dependency versions:**
-   This project targets **Django 3.2.6** / **Python 3.9** (`python:3.9-slim-bookworm`). Note that Django 3.2 and Python 3.9 are EOL — schedule an upgrade path after stabilizing the Docker deployment.
+   This project targets **Django 3.2.6** / **Python 3.9** (`python:3.9-slim-bookworm`). Note that Django 3.2 and Python 3.9 are EOL — schedule an upgrade path after stabilizing the deployment.
 8. **Missing `bookingEnginePms/requirements.txt`:**
    `bookingEnginePms` imports `django-mathfilters`, `stripe`, `xhtml2pdf`, `xlwt`, and `requests`, which were not listed in `ImaHotel/requirements.txt`. All of them are included in `docker/requirements-docker.txt`.
+9. **Default demo passwords & keys:**
+   Production currently reuses demo passwords (`9871192979@securehotel`) and local `IMA_CRM_API_KEY` / `IMA_CRM_API_SECRET` — rotate before onboarding live paying customers.
 
 ---
 

@@ -34,6 +34,7 @@ from .services import (
     calculate_quote,
     get_cancellation_penalty,
     get_property_policies,
+    normalize_meal_plan,
     parse_child_ages,
     parse_date,
     pick_available_rooms,
@@ -140,6 +141,79 @@ def property_info(request):
 @api_view(['GET'])
 @authentication_classes([SafeJWTAuthentication])
 @permission_classes([PartnerKeyOrJWT])
+def get_media(request):
+    """
+    Lightweight LLM tool-calling endpoint to fetch property and room images
+    WITHOUT requiring check-in/check-out dates or meal plans.
+
+    Query params:
+      - hotel_id (default 1)
+      - room_type_id (optional int)
+      - room_name (optional case-insensitive substring, e.g. 'cheetal')
+    """
+    try:
+        hotel_id = int(request.GET.get('hotel_id', 1))
+        room_type_id = int(request.GET['room_type_id']) if request.GET.get('room_type_id') else None
+    except (TypeError, ValueError):
+        return _err('Invalid hotel_id or room_type_id')
+
+    ensure_hotel_allowed(request, hotel_id, scope='read')
+    hotel = _get_hotel(hotel_id)
+    if not hotel:
+        return _err('Hotel not found', code=status.HTTP_404_NOT_FOUND)
+
+    room_name_q = (request.GET.get('room_name') or '').strip()
+    detail = PropertyDetail.objects.filter(hotel_id=hotel.id).first()
+    base = settings.BASE_URL.rstrip('/')
+
+    rt_qs = RoomType.objects.filter(hotel_id=hotel.id).prefetch_related(
+        'roomtypedetail', 'roomtypeinclusion', 'room_amenities'
+    ).order_by('id')
+    if room_type_id:
+        rt_qs = rt_qs.filter(id=room_type_id)
+    if room_name_q:
+        rt_qs = rt_qs.filter(room_type_name__icontains=room_name_q)
+
+    rooms_media = []
+    for rt in rt_qs:
+        rd = rt.roomtypedetail.first()
+        img_url = (base + rt.room_image_url.url) if rt.room_image_url else ''
+        rooms_media.append({
+            'room_type_id': rt.id,
+            'name': rt.room_type_name,
+            'abbreviation': rt.room_type_abbreviation,
+            'image_url': img_url,
+            'markdown_image': f'![{rt.room_type_name}]({img_url})' if img_url else '',
+            'room_size': rd.room_size if rd else None,
+            'base_cost': rt.room_cost,
+            'description': rt.room_type_description,
+            'amenities': [a.amenities_name for a in rt.room_amenities.all()],
+        })
+
+    if (room_type_id or room_name_q) and not rooms_media:
+        return _err('No matching room type found for this hotel', code=status.HTTP_404_NOT_FOUND)
+
+    logo_url = (base + detail.hotel_logo.url) if (detail and detail.hotel_logo) else ''
+    banner_url = (base + detail.banner_image.url) if (detail and detail.banner_image) else ''
+
+    data = {
+        'hotel_id': hotel.id,
+        'hotel_name': hotel.hotel_name,
+        'property_images': [
+            item for item in [
+                {'type': 'banner', 'label': f'{hotel.hotel_name} Banner', 'image_url': banner_url, 'markdown_image': f'![{hotel.hotel_name}]({banner_url})'} if banner_url else None,
+                {'type': 'logo', 'label': f'{hotel.hotel_name} Logo', 'image_url': logo_url, 'markdown_image': f'![{hotel.hotel_name} Logo]({logo_url})'} if logo_url else None,
+            ] if item
+        ],
+        'room_images': rooms_media,
+        'total_room_images': len(rooms_media),
+    }
+    return _ok('Media fetched', data)
+
+
+@api_view(['GET'])
+@authentication_classes([SafeJWTAuthentication])
+@permission_classes([PartnerKeyOrJWT])
 def check_availability(request):
     """
     Search live availability with exact weekday-aware pricing, occupancy fit,
@@ -165,6 +239,11 @@ def check_availability(request):
     hotel = _get_hotel(hotel_id)
     if not hotel:
         return _err('Hotel not found', code=status.HTTP_404_NOT_FOUND)
+
+    try:
+        meal_plan = normalize_meal_plan(meal_plan, hotel_id=hotel.id)
+    except ValueError as e:
+        return _err(str(e), code=status.HTTP_400_BAD_REQUEST)
 
     room_types = RoomType.objects.filter(hotel_id=hotel.id).prefetch_related(
         'roomtypedetail', 'roomtypeinclusion', 'room_terms_condition', 'room_amenities', 'meal_plan'

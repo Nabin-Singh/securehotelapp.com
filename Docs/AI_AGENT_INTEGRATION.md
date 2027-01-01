@@ -102,7 +102,25 @@ curl -sS -X GET "$BASE_URL/api/agent/property/?hotel_id=1" \
   -H "X-API-Secret: $API_SECRET"
 ```
 
+### 4.2b `GET /api/agent/media/` — Hotel & Room Images (LLM Tool Calling, scope: `read`)
+Use this endpoint when a guest asks *"show me the image of Cheetal Room"* **without** providing dates or meal plans. Returns `property_images[]` (`banner`, `logo`) and `room_images[]` with both `image_url` and ready-to-render `markdown_image`.
+
+```bash
+# All hotel + room images
+curl -sS -X GET "$BASE_URL/api/agent/media/?hotel_id=1" \
+  -H "X-API-Key: $API_KEY" \
+  -H "X-API-Secret: $API_SECRET"
+
+# Filter by room_name (case-insensitive substring) or room_type_id
+curl -sS -G "$BASE_URL/api/agent/media/" \
+  -H "X-API-Key: $API_KEY" \
+  -H "X-API-Secret: $API_SECRET" \
+  --data-urlencode "hotel_id=1" \
+  --data-urlencode "room_name=Cheetal"
+```
+
 ### 4.3 `GET /api/agent/availability/` (scope: `read`)
+> **Friendly `meal_plan` names supported:** Accepts canonical codes (`EP`, `CP`, `MAP`, `AP`) **and** natural phrases (`"Room Only"`, `"Breakfast only"`, `"Bed & Breakfast"`, `"Half board"`, `"Full board"`, `"All meals"`). Unknown values return **`HTTP 400`** instead of falling back to base rates.
 ```bash
 curl -sS -G "$BASE_URL/api/agent/availability/" \
   -H "X-API-Key: $API_KEY" \

@@ -16,12 +16,24 @@ Including another URLconf
 from allauth.account.views import confirm_email
 from django import urls
 from django.contrib import admin
+from django.http import JsonResponse
 from django.urls import path,include
 from rest_framework_simplejwt import views
 from django.conf import settings
 from django.conf.urls.static import static
 
+
+def api_root(request):
+    return JsonResponse({
+        'service': 'Ima PMS API',
+        'status': 'ok',
+        'health': '/healthz',
+        'admin': '/admin/',
+        'agent_api': '/api/agent/',
+    })
+
 urlpatterns = [
+    path('', api_root, name='api_root'),
     path('admin/', admin.site.urls),
     path('api/token/', views.TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/token/refresh/', views.TokenRefreshView.as_view(), name='token_refresh'),

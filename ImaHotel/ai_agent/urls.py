@@ -3,6 +3,7 @@ from . import views
 
 urlpatterns = [
     path('property/', views.property_info, name='agent_property_info'),
+    path('media/', views.get_media, name='agent_media'),
     path('availability/', views.check_availability, name='agent_availability'),
     path('quote/', views.get_quote, name='agent_quote'),
     path('reserve/', views.reserve_room, name='agent_reserve'),
